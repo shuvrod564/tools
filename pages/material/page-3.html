@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GRAND Building Materials | Premium Building Materials Supplier in Dubai, UAE</title>
+<meta name="description" content="GRAND Building Materials — Dubai's trusted premium building materials supplier since 2009. MDF, timber, paints, power tools, doors, hardware, flooring & plywood from 50+ global brands." />
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+<!-- Tailwind CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          gold: { light: '#E6B331', DEFAULT: '#D4A017', dark: '#B8860B' },
+          noir: { deep: '#0A0A0A', DEFAULT: '#1A1A1A', card: '#141414', soft: '#1F1F1F' },
+          cream: '#F7F7F7',
+        },
+        fontFamily: {
+          serif: ['"Playfair Display"', 'serif'],
+          sans: ['Inter', 'system-ui', 'sans-serif'],
+        },
+        letterSpacing: {
+          'ultra': '0.3em',
+        },
+      },
+    },
+  }
+</script>
+
+<style>
+  html { scroll-behavior: smooth; }
+  body { background-color: #0A0A0A; color: #F7F7F7; font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+
+  .gold-text {
+    background: linear-gradient(135deg, #E6B331 0%, #D4A017 50%, #B8860B 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+  .gold-bg { background: linear-gradient(135deg, #E6B331 0%, #D4A017 50%, #B8860B 100%); }
+  .gold-border { border-color: rgba(212, 160, 23, 0.4); }
+  .hairline { border-color: rgba(255,255,255,0.08); }
+
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1); }
+  .reveal.is-visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.08s; }
+  .reveal-delay-2 { transition-delay: 0.16s; }
+  .reveal-delay-3 { transition-delay: 0.24s; }
+  .reveal-delay-4 { transition-delay: 0.32s; }
+
+  .hero-overlay {
+    background:
+      linear-gradient(180deg, rgba(10,10,10,0.55) 0%, rgba(10,10,10,0.7) 45%, rgba(10,10,10,0.95) 100%),
+      linear-gradient(90deg, rgba(10,10,10,0.85) 0%, rgba(10,10,10,0.4) 50%, rgba(10,10,10,0.1) 100%);
+  }
+
+  .cta-overlay {
+    background:
+      linear-gradient(180deg, rgba(10,10,10,0.85) 0%, rgba(10,10,10,0.92) 100%);
+  }
+
+  .card-hover {
+    transition: transform 0.6s cubic-bezier(0.16,1,0.3,1), border-color 0.6s cubic-bezier(0.16,1,0.3,1), box-shadow 0.6s cubic-bezier(0.16,1,0.3,1);
+  }
+  .card-hover:hover {
+    transform: translateY(-8px);
+    border-color: rgba(212,160,23,0.55);
+    box-shadow: 0 24px 60px -20px rgba(212,160,23,0.25), 0 0 0 1px rgba(212,160,23,0.15);
+  }
+
+  .img-zoom { transition: transform 1.2s cubic-bezier(0.16,1,0.3,1); }
+  .card-hover:hover .img-zoom { transform: scale(1.08); }
+
+  .nav-link { position: relative; }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: -6px;
+    height: 1px; width: 0;
+    background: linear-gradient(90deg, #E6B331, #B8860B);
+    transition: width 0.4s cubic-bezier(0.16,1,0.3,1);
+  }
+  .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+  .btn-gold {
+    background: linear-gradient(135deg, #E6B331 0%, #D4A017 50%, #B8860B 100%);
+    color: #0A0A0A;
+    transition: transform 0.4s cubic-bezier(0.16,1,0.3,1), box-shadow 0.4s cubic-bezier(0.16,1,0.3,1);
+  }
+  .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 14px 40px -12px rgba(212,160,23,0.6); }
+
+  .btn-outline-gold {
+    border: 1px solid rgba(212,160,23,0.55);
+    color: #E6B331;
+    transition: background 0.4s cubic-bezier(0.16,1,0.3,1), color 0.4s cubic-bezier(0.16,1,0.3,1), border-color 0.4s cubic-bezier(0.16,1,0.3,1);
+  }
+  .btn-outline-gold:hover { background: linear-gradient(135deg, #E6B331 0%, #D4A017 50%, #B8860B 100%); color: #0A0A0A; border-color: transparent; }
+
+  .scroll-indicator { animation: scrollBob 2.2s ease-in-out infinite; }
+  @keyframes scrollBob {
+    0%, 100% { transform: translateY(0); opacity: 0.6; }
+    50% { transform: translateY(8px); opacity: 1; }
+  }
+
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+  .faq-item.open .faq-content { max-height: 320px; opacity: 1; }
+  .faq-content { max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.5s cubic-bezier(0.16,1,0.3,1), opacity 0.5s cubic-bezier(0.16,1,0.3,1); }
+
+  .brand-tile { transition: color 0.4s cubic-bezier(0.16,1,0.3,1), border-color 0.4s cubic-bezier(0.16,1,0.3,1); }
+  .brand-tile:hover { color: #E6B331; border-color: rgba(212,160,23,0.5); }
+
+  .glass { background: rgba(20,20,20,0.6); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+
+  .input-dark {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: #F7F7F7;
+    transition: border-color 0.3s ease, background 0.3s ease;
+  }
+  .input-dark:focus { outline: none; border-color: rgba(212,160,23,0.6); background: rgba(255,255,255,0.05); }
+  .input-dark::placeholder { color: rgba(247,247,247,0.35); }
+
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: #0A0A0A; }
+  ::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 8px; }
+  ::-webkit-scrollbar-thumb:hover { background: #D4A017; }
+
+  .top-bar-link { transition: color 0.3s ease; }
+  .top-bar-link:hover { color: #E6B331; }
+
+  .social-icon { transition: color 0.3s ease, transform 0.3s ease; }
+  .social-icon:hover { color: #E6B331; transform: translateY(-2px); }
+
+  .back-to-top { opacity: 0; pointer-events: none; transition: opacity 0.4s ease, transform 0.4s ease; transform: translateY(12px); }
+  .back-to-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    .mobile-menu { display: none; }
+    .mobile-menu.open { display: block; }
+  }
+</style>
+</head>
+
+<body class="bg-noir-deep text-cream font-sans">
+
+<!-- ============== 1. TOP BAR ============== -->
+<div class="bg-black border-b border-white/5 text-[12px] text-white/60 hidden md:block">
+  <div class="max-w-[1400px] mx-auto px-6 lg:px-10 h-10 flex items-center justify-between">
+    <div class="flex items-center gap-6">
+      <a href="tel:+97140000000" class="top-bar-link flex items-center gap-2">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#D4A017" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        +971 4 000 0000
+      </a>
+      <a href="mailto:info@grandbm.ae" class="top-bar-link flex items-center gap-2">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#D4A017" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        info@grandbm.ae
+      </a>
+      <span class="flex items-center gap-2">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#D4A017" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Al Quoz Industrial Area 3, Street 17, Dubai, UAE
+      </span>
+    </div>
+    <div class="flex items-center gap-5">
+      <span class="text-white/40 tracking-widest uppercase">Follow</span>
+      <div class="flex items-center gap-4">
+        <a href="#" aria-label="Instagram" class="social-icon text-white/55"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+        <a href="#" aria-label="Facebook" class="social-icon text-white/55"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        <a href="#" aria-label="LinkedIn" class="social-icon text-white/55"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+        <a href="https://wa.me/97140000000" aria-label="WhatsApp" class="social-icon text-white/55"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============== 2. HEADER ============== -->
+<header id="header" class="sticky top-0 z-50 transition-all duration-500">
+  <div class="bg-noir-deep/80 backdrop-blur-md border-b border-white/5">
+    <div class="max-w-[1400px] mx-auto px-6 lg:px-10 h-20 flex items-center justify-between">
+
+      <!-- Logo -->
+      <a href="#home" class="flex items-center gap-3 group">
+        <svg viewBox="0 0 44 44" width="42" height="42" fill="none" class="transition-transform duration-500 group-hover:scale-105">
+          <defs>
+            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#E6B331"/>
+              <stop offset="50%" stop-color="#D4A017"/>
+              <stop offset="100%" stop-color="#B8860B"/>
+            </linearGradient>
+          </defs>
+          <rect x="1" y="1" width="42" height="42" rx="10" fill="#0A0A0A" stroke="url(#goldGrad)" stroke-width="1"/>
+          <!-- architectural G -->
+          <path d="M 31 15 A 11 11 0 1 0 31 31 L 31 23 L 23 23" stroke="url(#goldGrad)" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <!-- building accent -->
+          <rect x="13" y="20" width="2.5" height="10" fill="url(#goldGrad)"/>
+          <rect x="17" y="16" width="2.5" height="14" fill="url(#goldGrad)"/>
+        </svg>
+        <div class="flex flex-col leading-none">
+          <span class="font-serif text-2xl font-bold tracking-wide text-white">GR<span class="gold-text">A</span>ND</span>
+          <span class="text-[9px] tracking-[0.35em] text-white/45 uppercase mt-1">Building Materials</span>
+        </div>
+      </a>
+
+      <!-- Nav -->
+      <nav class="hidden lg:flex items-center gap-9 text-[13px] tracking-wide uppercase font-medium text-white/70">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#categories" class="nav-link">Collections</a>
+        <a href="#products" class="nav-link">Products</a>
+        <a href="#why" class="nav-link">Why GRAND</a>
+        <a href="#brands" class="nav-link">Brands</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-4">
+        <a href="#quote" class="btn-gold hidden sm:inline-flex items-center gap-2 px-6 py-3 text-[12px] font-semibold tracking-[0.15em] uppercase rounded-sm">
+          Request Quote
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <button id="menuBtn" class="lg:hidden text-white/80 p-2" aria-label="Open menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobileMenu" class="mobile-menu lg:hidden bg-noir-deep border-b border-white/5">
+    <nav class="px-6 py-5 flex flex-col gap-4 text-sm uppercase tracking-wider text-white/75">
+      <a href="#home" class="mobile-link py-1">Home</a>
+      <a href="#categories" class="mobile-link py-1">Collections</a>
+      <a href="#products" class="mobile-link py-1">Products</a>
+      <a href="#why" class="mobile-link py-1">Why GRAND</a>
+      <a href="#brands" class="mobile-link py-1">Brands</a>
+      <a href="#faq" class="mobile-link py-1">FAQ</a>
+      <a href="#quote" class="mobile-link btn-gold px-6 py-3 text-center text-[12px] font-semibold tracking-[0.15em] uppercase rounded-sm mt-2">Request Quote</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============== 3. HERO ============== -->
+<section id="home" class="relative min-h-screen flex items-center overflow-hidden">
+  <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/720a61a4038d.jpeg" alt="Construction steel framework" class="absolute inset-0 w-full h-full object-cover" />
+  <div class="absolute inset-0 hero-overlay"></div>
+
+  <!-- Side vertical accent -->
+  <div class="absolute left-6 lg:left-10 top-1/2 -translate-y-1/2 hidden md:flex flex-col items-center gap-4 z-10">
+    <span class="text-[10px] tracking-[0.35em] uppercase text-white/40 [writing-mode:vertical-rl] rotate-180">Est. 2009 — Dubai</span>
+    <div class="w-px h-16 bg-gradient-to-b from-gold/60 to-transparent"></div>
+  </div>
+
+  <div class="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-10 w-full pt-24 pb-32">
+    <div class="max-w-3xl">
+      <!-- Eyebrow badge -->
+      <div class="reveal inline-flex items-center gap-3 mb-8 px-4 py-2 border border-gold/40 rounded-full bg-white/[0.03] backdrop-blur-sm">
+        <span class="w-1.5 h-1.5 rounded-full gold-bg animate-pulse"></span>
+        <span class="text-[11px] tracking-[0.25em] uppercase text-white/80">Dubai's Trusted Building Materials Supplier Since 2009</span>
+      </div>
+
+      <h1 class="reveal reveal-delay-1 font-serif font-bold text-white leading-[1.02] text-5xl sm:text-6xl lg:text-7xl xl:text-[88px] tracking-tight">
+        Premium Materials.<br/>
+        <span class="gold-text">Built for Professionals.</span>
+      </h1>
+
+      <p class="reveal reveal-delay-2 mt-8 text-lg lg:text-xl text-white/65 max-w-2xl leading-relaxed font-light">
+        From MDF and marine plywood to premium paints and professional power tools — GRAND supplies the UAE's leading contractors, architects, and developers with materials engineered to perform.
+      </p>
+
+      <div class="reveal reveal-delay-3 mt-10 flex flex-wrap items-center gap-4">
+        <a href="#quote" class="btn-gold inline-flex items-center gap-3 px-8 py-4 text-[13px] font-semibold tracking-[0.18em] uppercase rounded-sm">
+          Request a Quote
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#categories" class="btn-outline-gold inline-flex items-center gap-3 px-8 py-4 text-[13px] font-semibold tracking-[0.18em] uppercase rounded-sm">
+          Explore Collections
+        </a>
+      </div>
+
+      <!-- Quick category chips -->
+      <div class="reveal reveal-delay-4 mt-14 flex flex-wrap gap-3">
+        <span class="text-[11px] tracking-[0.3em] uppercase text-white/35 mr-2 self-center">Quick Access</span>
+        <a href="#categories" class="text-[12px] px-4 py-2 border border-white/10 rounded-full text-white/70 hover:border-gold/50 hover:text-gold-light transition-all duration-300">MDF & Plywood</a>
+        <a href="#categories" class="text-[12px] px-4 py-2 border border-white/10 rounded-full text-white/70 hover:border-gold/50 hover:text-gold-light transition-all duration-300">Timber</a>
+        <a href="#categories" class="text-[12px] px-4 py-2 border border-white/10 rounded-full text-white/70 hover:border-gold/50 hover:text-gold-light transition-all duration-300">Paints</a>
+        <a href="#categories" class="text-[12px] px-4 py-2 border border-white/10 rounded-full text-white/70 hover:border-gold/50 hover:text-gold-light transition-all duration-300">Power Tools</a>
+        <a href="#categories" class="text-[12px] px-4 py-2 border border-white/10 rounded-full text-white/70 hover:border-gold/50 hover:text-gold-light transition-all duration-300">Doors</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 scroll-indicator">
+    <span class="text-[10px] tracking-[0.35em] uppercase text-white/40">Scroll</span>
+    <svg width="16" height="24" viewBox="0 0 16 24" fill="none" stroke="#D4A017" stroke-width="1.5"><rect x="0.75" y="0.75" width="14.5" height="22.5" rx="7.25"/><line x1="8" y1="6" x2="8" y2="10" stroke-linecap="round"/></svg>
+  </div>
+</section>
+
+<!-- ============== 4. STATS STRIP ============== -->
+<section class="relative bg-noir-card border-y border-white/5">
+  <div class="max-w-[1400px] mx-auto px-6 lg:px-10 py-16 lg:py-20">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-y-12 gap-x-6">
+      <div class="reveal text-center lg:border-r border-white/10 px-4">
+        <div class="font-serif font-bold text-5xl lg:text-7xl gold-text leading-none stat-number" data-target="15" data-suffix="">0</div>
+        <div class="mt-4 text-[11px] tracking-[0.3em] uppercase text-white/55">Years in Dubai</div>
+      </div>
+      <div class="reveal reveal-delay-1 text-center lg:border-r border-white/10 px-4">
+        <div class="font-serif font-bold text-5xl lg:text-7xl gold-text leading-none stat-number" data-target="10000" data-suffix="+">0</div>
+        <div class="mt-4 text-[11px] tracking-[0.3em] uppercase text-white/55">Products in Stock</div>
+      </div>
+      <div class="reveal reveal-delay-2 text-center lg:border-r border-white/10 px-4">
+        <div class="font-serif font-bold text-5xl lg:text-7xl gold-text leading-none stat-number" data-target="50" data-suffix="+">0</div>
+        <div class="mt-4 text-[11px] tracking-[0.3em] uppercase text-white/55">Global Brands</div>
+      </div>
+      <div class="reveal reveal-delay-3 text-center px-4">
+        <div class="font-serif font-bold text-5xl lg:text-7xl gold-text leading-none stat-number" data-target="5000" data-suffix="+">0</div>
+        <div class="mt-4 text-[11px] tracking-[0.3em] uppercase text-white/55">B2B Clients Served</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== 5. CATEGORIES ============== -->
+<section id="categories" class="bg-noir-deep py-28 lg:py-32">
+  <div class="max-w-[1400px] mx-auto px-6 lg:px-10">
+    <!-- Section header -->
+    <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 mb-16 lg:mb-20">
+      <div class="reveal max-w-2xl">
+        <div class="flex items-center gap-3 mb-5">
+          <span class="text-[11px] tracking-[0.35em] uppercase text-gold-light">01 — Collections</span>
+          <span class="w-10 h-px gold-bg"></span>
+        </div>
+        <h2 class="font-serif font-bold text-4xl lg:text-6xl text-white leading-[1.05]">Shop by <span class="gold-text">Collection</span></h2>
+        <div class="w-16 h-0.5 gold-bg mt-7"></div>
+      </div>
+      <p class="reveal reveal-delay-1 text-white/55 text-base lg:text-lg max-w-md leading-relaxed">
+        Eight curated material categories, each chosen for performance, certification, and value — sourced from the world's most respected manufacturers.
+      </p>
+    </div>
+
+    <!-- Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+      <!-- Card template -->
+      <a href="#products" class="card-hover reveal group relative h-72 rounded-sm overflow-hidden border border-white/8 block">
+        <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/321bb1292da7.jpg" alt="MDF Boards" class="img-zoom w-full h-full object-cover absolute inset-0" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+        <div class="relative z-10 h-full flex flex-col justify-end p-6">
+          <span class="text-[10px] tracking-[0.3em] uppercase text-gold-light mb-2">Engineered Panels</span>
+          <div class="flex items-end justify-between">
+            <h3 class="font-serif font-bold text-2xl text-white">MDF Boards</h3>
+            <span class="opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-500 text-gold-light">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <a href="#products" class="card-hover reveal reveal-delay-1 group relative h-72 rounded-sm overflow-hidden border border-white/8 block">
+        <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4ae0799e205b.jpg" alt="Flooring" class="img-zoom w-full h-full object-cover absolute inset-0" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+        <div class="relative z-10 h-full flex flex-col justify-end p-6">
+          <span class="text-[10px] tracking-[0.3em] uppercase text-gold-light mb-2">Surfaces & Finishes</span>
+          <div class="flex items-end justify-between">
+            <h3 class="font-serif font-bold text-2xl text-white">Flooring</h3>
+            <span class="opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-500 text-gold-light">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <a href="#products" class="card-hover reveal reveal-delay-2 group relative h-72 rounded-sm overflow-hidden border border-white/8 block">
+        <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/be88a12d6edc.jpg" alt="Timber" class="img-zoom w-full h-full object-cover absolute inset-0" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+        <div class="relative z-10 h-full flex flex-col justify-end p-6">
+          <span class="text-[10px] tracking-[0.3em] uppercase text-gold-light mb-2">Structural Wood</span>
+          <div class="flex items-end justify-between">
+            <h3 class="font-serif font-bold text-2xl text-white">Timber</h3>
+            <span class="opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-500 text-gold-light">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <a href="#products" class="card-hover reveal reveal-delay-3 group relative h-72 rounded-sm overflow-hidden border border-white/8 block">
+        <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/007d37b16d5c.jpg" alt="Paints" class="img-zoom w-full h-full object-cover absolute inset-0" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+        <div class="relative z-10 h-full flex flex-col justify-end p-6">
+          <span class="text-[10px] tracking-[0.3em] uppercase text-gold-light mb-2">Coatings & Color</span>
+          <div class="flex items-end justify-between">
+            <h3 class="font-serif font-bold text-2xl text-white">Paints</h3>
+            <span class="opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-500 text-gold-light">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <a href="#products" class="card-hover reveal group relative h-72 rounded-sm overflow-hidden border border-white/8 block">
+        <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/e78e66858852.jpg" alt="Hardware" class="img-zoom w-full h-full object-cover absolute inset-0" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+        <div class="relative z-10 h-full flex flex-col justify-end p-6">
+          <span class="text-[10px] tracking-[0.3em] uppercase text-gold-light mb-2">Fittings & Fixings</span>
+          <div class="flex items-end justify-between">
+            <h3 class="font-serif font-bold text-2xl text-white">Hardware</h3>
+            <span class="opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-500 text-gold-light">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <a href="#products" class="card-hover reveal reveal-delay-1 group relative h-72 rounded-sm overflow-hidden border border-white/8 block">
+        <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/6104e97b6097.jpg" alt="Power Tools" class="img-zoom w-full h-full object-cover absolute inset-0" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+        <div class="relative z-10 h-full flex flex-col justify-end p-6">
+          <span class="text-[10px] tracking-[0.3em] uppercase text-gold-light mb-2">Professional Gear</span>
+          <div class="flex items-end justify-between">
+            <h3 class="font-serif font-bold text-2xl text-white">Power Tools</h3>
+            <span class="opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-500 text-gold-light">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <a href="#products" class="card-hover reveal reveal-delay-2 group relative h-72 rounded-sm overflow-hidden border border-white/8 block">
+        <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/f881b230abd5.jpg" alt="Doors" class="img-zoom w-full h-full object-cover absolute inset-0" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+        <div class="relative z-10 h-full flex flex-col justify-end p-6">
+          <span class="text-[10px] tracking-[0.3em] uppercase text-gold-light mb-2">Interior & Security</span>
+          <div class="flex items-end justify-between">
+            <h3 class="font-serif font-bold text-2xl text-white">Doors</h3>
+            <span class="opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-500 text-gold-light">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <a href="#products" class="card-hover reveal reveal-delay-3 group relative h-72 rounded-sm overflow-hidden border border-white/8 block">
+        <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/9c6768f0dca3.jpg" alt="Plywood" class="img-zoom w-full h-full object-cover absolute inset-0" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+        <div class="relative z-10 h-full flex flex-col justify-end p-6">
+          <span class="text-[10px] tracking-[0.3em] uppercase text-gold-light mb-2">Specialty Panels</span>
+          <div class="flex items-end justify-between">
+            <h3 class="font-serif font-bold text-2xl text-white">Plywood</h3>
+            <span class="opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-500 text-gold-light">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </span>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============== 6. FEATURED PRODUCTS ============== -->
+<section id="products" class="bg-noir-card py-28 lg:py-32">
+  <div class="max-w-[1400px] mx-auto px-6 lg:px-10">
+    <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 mb-16 lg:mb-20">
+      <div class="reveal max-w-2xl">
+        <div class="flex items-center gap-3 mb-5">
+          <span class="text-[11px] tracking-[0.35em] uppercase text-gold-light">02 — Selection</span>
+          <span class="w-10 h-px gold-bg"></span>
+        </div>
+        <h2 class="font-serif font-bold text-4xl lg:text-6xl text-white leading-[1.05]">Curated <span class="gold-text">Selection</span></h2>
+        <div class="w-16 h-0.5 gold-bg mt-7"></div>
+      </div>
+      <p class="reveal reveal-delay-1 text-white/55 text-base lg:text-lg max-w-md leading-relaxed">
+        A handpicked range of high-demand, specification-grade products trusted across the UAE's most demanding construction and interior projects.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+      <!-- P1 -->
+      <div class="card-hover reveal group bg-noir-deep border border-white/8 rounded-sm overflow-hidden">
+        <div class="relative h-56 overflow-hidden">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/321bb1292da7.jpg" alt="Melamine MDF Board 18mm White" class="img-zoom w-full h-full object-cover" />
+          <div class="absolute top-3 left-3 px-3 py-1 bg-black/60 backdrop-blur-sm border border-gold/30 text-[9px] tracking-[0.25em] uppercase text-gold-light">MDF Boards</div>
+        </div>
+        <div class="p-5">
+          <h3 class="font-serif font-bold text-lg text-white leading-snug min-h-[3.2rem]">Melamine MDF Board 18mm White</h3>
+          <div class="mt-2 text-[11px] tracking-[0.2em] uppercase text-white/45">Kronospan</div>
+          <button class="quote-trigger mt-5 w-full py-2.5 text-[11px] tracking-[0.2em] uppercase border border-white/15 text-white/70 rounded-sm hover:border-transparent hover:text-black transition-all duration-400">Request Quote</button>
+        </div>
+      </div>
+
+      <!-- P2 -->
+      <div class="card-hover reveal reveal-delay-1 group bg-noir-deep border border-white/8 rounded-sm overflow-hidden">
+        <div class="relative h-56 overflow-hidden">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4ae0799e205b.jpg" alt="Anti-Slip PVC Flooring Roll 2mm" class="img-zoom w-full h-full object-cover" />
+          <div class="absolute top-3 left-3 px-3 py-1 bg-black/60 backdrop-blur-sm border border-gold/30 text-[9px] tracking-[0.25em] uppercase text-gold-light">Flooring</div>
+        </div>
+        <div class="p-5">
+          <h3 class="font-serif font-bold text-lg text-white leading-snug min-h-[3.2rem]">Anti-Slip PVC Flooring Roll 2mm</h3>
+          <div class="mt-2 text-[11px] tracking-[0.2em] uppercase text-white/45">mFlor</div>
+          <button class="quote-trigger mt-5 w-full py-2.5 text-[11px] tracking-[0.2em] uppercase border border-white/15 text-white/70 rounded-sm hover:border-transparent hover:text-black transition-all duration-400">Request Quote</button>
+        </div>
+      </div>
+
+      <!-- P3 -->
+      <div class="card-hover reveal reveal-delay-2 group bg-noir-deep border border-white/8 rounded-sm overflow-hidden">
+        <div class="relative h-56 overflow-hidden">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/007d37b16d5c.jpg" alt="Asian Paints Apex Ultima 20L" class="img-zoom w-full h-full object-cover" />
+          <div class="absolute top-3 left-3 px-3 py-1 bg-black/60 backdrop-blur-sm border border-gold/30 text-[9px] tracking-[0.25em] uppercase text-gold-light">Paints</div>
+        </div>
+        <div class="p-5">
+          <h3 class="font-serif font-bold text-lg text-white leading-snug min-h-[3.2rem]">Asian Paints Apex Ultima 20L</h3>
+          <div class="mt-2 text-[11px] tracking-[0.2em] uppercase text-white/45">Asian Paints</div>
+          <button class="quote-trigger mt-5 w-full py-2.5 text-[11px] tracking-[0.2em] uppercase border border-white/15 text-white/70 rounded-sm hover:border-transparent hover:text-black transition-all duration-400">Request Quote</button>
+        </div>
+      </div>
+
+      <!-- P4 -->
+      <div class="card-hover reveal reveal-delay-3 group bg-noir-deep border border-white/8 rounded-sm overflow-hidden">
+        <div class="relative h-56 overflow-hidden">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/6104e97b6097.jpg" alt="DeWalt 20V MAX Cordless Hammer Drill" class="img-zoom w-full h-full object-cover" />
+          <div class="absolute top-3 left-3 px-3 py-1 bg-black/60 backdrop-blur-sm border border-gold/30 text-[9px] tracking-[0.25em] uppercase text-gold-light">Power Tools</div>
+        </div>
+        <div class="p-5">
+          <h3 class="font-serif font-bold text-lg text-white leading-snug min-h-[3.2rem]">DeWalt 20V MAX Cordless Hammer Drill</h3>
+          <div class="mt-2 text-[11px] tracking-[0.2em] uppercase text-white/45">DeWalt</div>
+          <button class="quote-trigger mt-5 w-full py-2.5 text-[11px] tracking-[0.2em] uppercase border border-white/15 text-white/70 rounded-sm hover:border-transparent hover:text-black transition-all duration-400">Request Quote</button>
+        </div>
+      </div>
+
+      <!-- P5 -->
+      <div class="card-hover reveal group bg-noir-deep border border-white/8 rounded-sm overflow-hidden">
+        <div class="relative h-56 overflow-hidden">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/f881b230abd5.jpg" alt="Solid Oak Interior Door" class="img-zoom w-full h-full object-cover" />
+          <div class="absolute top-3 left-3 px-3 py-1 bg-black/60 backdrop-blur-sm border border-gold/30 text-[9px] tracking-[0.25em] uppercase text-gold-light">Doors</div>
+        </div>
+        <div class="p-5">
+          <h3 class="font-serif font-bold text-lg text-white leading-snug min-h-[3.2rem]">Solid Oak Interior Door</h3>
+          <div class="mt-2 text-[11px] tracking-[0.2em] uppercase text-white/45">Krosswood</div>
+          <button class="quote-trigger mt-5 w-full py-2.5 text-[11px] tracking-[0.2em] uppercase border border-white/15 text-white/70 rounded-sm hover:border-transparent hover:text-black transition-all duration-400">Request Quote</button>
+        </div>
+      </div>
+
+      <!-- P6 -->
+      <div class="card-hover reveal reveal-delay-1 group bg-noir-deep border border-white/8 rounded-sm overflow-hidden">
+        <div class="relative h-56 overflow-hidden">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/be88a12d6edc.jpg" alt="Treated Softwood Timber 50x100mm" class="img-zoom w-full h-full object-cover" />
+          <div class="absolute top-3 left-3 px-3 py-1 bg-black/60 backdrop-blur-sm border border-gold/30 text-[9px] tracking-[0.25em] uppercase text-gold-light">Timber</div>
+        </div>
+        <div class="p-5">
+          <h3 class="font-serif font-bold text-lg text-white leading-snug min-h-[3.2rem]">Treated Softwood Timber 50x100mm</h3>
+          <div class="mt-2 text-[11px] tracking-[0.2em] uppercase text-white/45">GRAND Select</div>
+          <button class="quote-trigger mt-5 w-full py-2.5 text-[11px] tracking-[0.2em] uppercase border border-white/15 text-white/70 rounded-sm hover:border-transparent hover:text-black transition-all duration-400">Request Quote</button>
+        </div>
+      </div>
+
+      <!-- P7 -->
+      <div class="card-hover reveal reveal-delay-2 group bg-noir-deep border border-white/8 rounded-sm overflow-hidden">
+        <div class="relative h-56 overflow-hidden">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/9c6768f0dca3.jpg" alt="Marine Plywood BWP 18mm" class="img-zoom w-full h-full object-cover" />
+          <div class="absolute top-3 left-3 px-3 py-1 bg-black/60 backdrop-blur-sm border border-gold/30 text-[9px] tracking-[0.25em] uppercase text-gold-light">Plywood</div>
+        </div>
+        <div class="p-5">
+          <h3 class="font-serif font-bold text-lg text-white leading-snug min-h-[3.2rem]">Marine Plywood BWP 18mm</h3>
+          <div class="mt-2 text-[11px] tracking-[0.2em] uppercase text-white/45">Century</div>
+          <button class="quote-trigger mt-5 w-full py-2.5 text-[11px] tracking-[0.2em] uppercase border border-white/15 text-white/70 rounded-sm hover:border-transparent hover:text-black transition-all duration-400">Request Quote</button>
+        </div>
+      </div>
+
+      <!-- P8 -->
+      <div class="card-hover reveal reveal-delay-3 group bg-noir-deep border border-white/8 rounded-sm overflow-hidden">
+        <div class="relative h-56 overflow-hidden">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/e78e66858852.jpg" alt="Stainless Steel Bolt & Nut Kit M6/M8" class="img-zoom w-full h-full object-cover" />
+          <div class="absolute top-3 left-3 px-3 py-1 bg-black/60 backdrop-blur-sm border border-gold/30 text-[9px] tracking-[0.25em] uppercase text-gold-light">Hardware</div>
+        </div>
+        <div class="p-5">
+          <h3 class="font-serif font-bold text-lg text-white leading-snug min-h-[3.2rem]">Stainless Steel Bolt & Nut Kit M6/M8</h3>
+          <div class="mt-2 text-[11px] tracking-[0.2em] uppercase text-white/45">GRAND Pro</div>
+          <button class="quote-trigger mt-5 w-full py-2.5 text-[11px] tracking-[0.2em] uppercase border border-white/15 text-white/70 rounded-sm hover:border-transparent hover:text-black transition-all duration-400">Request Quote</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============== 7. WHY CHOOSE US ============== -->
+<section id="why" class="bg-noir-deep py-28 lg:py-32">
+  <div class="max-w-[1400px] mx-auto px-6 lg:px-10">
+    <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 mb-16 lg:mb-24">
+      <div class="reveal max-w-2xl">
+        <div class="flex items-center gap-3 mb-5">
+          <span class="text-[11px] tracking-[0.35em] uppercase text-gold-light">03 — The GRAND Difference</span>
+          <span class="w-10 h-px gold-bg"></span>
+        </div>
+        <h2 class="font-serif font-bold text-4xl lg:text-6xl text-white leading-[1.05]">Why Professionals <span class="gold-text">Choose GRAND</span></h2>
+        <div class="w-16 h-0.5 gold-bg mt-7"></div>
+      </div>
+      <p class="reveal reveal-delay-1 text-white/55 text-base lg:text-lg max-w-md leading-relaxed">
+        Fifteen years of focused expertise, an unwavering commitment to certified quality, and a logistics network built for the UAE's pace.
+      </p>
+    </div>
+
+    <!-- Features -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-white/5 border border-white/5">
+      <div class="reveal bg-noir-deep p-8 lg:p-10 group">
+        <div class="font-serif font-bold text-6xl gold-text leading-none mb-6">01</div>
+        <h3 class="font-serif font-bold text-xl text-white mb-3">Certified Quality</h3>
+        <p class="text-white/55 text-sm leading-relaxed">Every product is sourced from authorised distributors and backed by manufacturer certifications and compliance documentation.</p>
+      </div>
+      <div class="reveal reveal-delay-1 bg-noir-deep p-8 lg:p-10">
+        <div class="font-serif font-bold text-6xl gold-text leading-none mb-6">02</div>
+        <h3 class="font-serif font-bold text-xl text-white mb-3">Rapid UAE Delivery</h3>
+        <p class="text-white/55 text-sm leading-relaxed">Daily dispatch across Dubai, Sharjah, Abu Dhabi and the Northern Emirates — same-day and next-day options for project-critical needs.</p>
+      </div>
+      <div class="reveal reveal-delay-2 bg-noir-deep p-8 lg:p-10">
+        <div class="font-serif font-bold text-6xl gold-text leading-none mb-6">03</div>
+        <h3 class="font-serif font-bold text-xl text-white mb-3">Trade Pricing</h3>
+        <p class="text-white/55 text-sm leading-relaxed">Transparent volume-based B2B pricing with credit terms for verified contractors, developers, and trade accounts.</p>
+      </div>
+      <div class="reveal reveal-delay-3 bg-noir-deep p-8 lg:p-10">
+        <div class="font-serif font-bold text-6xl gold-text leading-none mb-6">04</div>
+        <h3 class="font-serif font-bold text-xl text-white mb-3">Technical Expertise</h3>
+        <p class="text-white/55 text-sm leading-relaxed">Our team includes former site engineers and interior specialists — real specification guidance, not just order-taking.</p>
+      </div>
+    </div>
+
+    <!-- Industries we serve -->
+    <div class="reveal mt-20 lg:mt-24 pt-12 border-t border-white/8">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+        <div>
+          <span class="text-[11px] tracking-[0.35em] uppercase text-gold-light">Industries We Serve</span>
+          <h3 class="font-serif font-bold text-2xl lg:text-3xl text-white mt-3 max-w-md leading-tight">Trusted across the full project lifecycle.</h3>
+        </div>
+        <div class="flex flex-wrap gap-3 lg:max-w-2xl lg:justify-end">
+          <span class="px-5 py-2.5 border border-white/12 rounded-full text-[12px] tracking-[0.15em] uppercase text-white/70 hover:border-gold/50 hover:text-gold-light transition-all duration-300 cursor-default">Contractors</span>
+          <span class="px-5 py-2.5 border border-white/12 rounded-full text-[12px] tracking-[0.15em] uppercase text-white/70 hover:border-gold/50 hover:text-gold-light transition-all duration-300 cursor-default">Interior Designers</span>
+          <span class="px-5 py-2.5 border border-white/12 rounded-full text-[12px] tracking-[0.15em] uppercase text-white/70 hover:border-gold/50 hover:text-gold-light transition-all duration-300 cursor-default">Architects</span>
+          <span class="px-5 py-2.5 border border-white/12 rounded-full text-[12px] tracking-[0.15em] uppercase text-white/70 hover:border-gold/50 hover:text-gold-light transition-all duration-300 cursor-default">Developers</span>
+          <span class="px-5 py-2.5 border border-white/12 rounded-full text-[12px] tracking-[0.15em] uppercase text-white/70 hover:border-gold/50 hover:text-gold-light transition-all duration-300 cursor-default">Facility Managers</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== 8. BRANDS ============== -->
+<section id="brands" class="bg-noir-card py-28 lg:py-32">
+  <div class="max-w-[1400px] mx-auto px-6 lg:px-10">
+    <div class="text-center mb-16 lg:mb-20">
+      <div class="reveal flex items-center justify-center gap-3 mb-5">
+        <span class="w-10 h-px gold-bg"></span>
+        <span class="text-[11px] tracking-[0.35em] uppercase text-gold-light">04 — Partners</span>
+        <span class="w-10 h-px gold-bg"></span>
+      </div>
+      <h2 class="reveal reveal-delay-1 font-serif font-bold text-4xl lg:text-6xl text-white leading-[1.05]">Authorised <span class="gold-text">Distributor</span></h2>
+      <p class="reveal reveal-delay-2 mt-6 text-white/55 text-base lg:text-lg max-w-xl mx-auto leading-relaxed">Twelve of the world's most respected building materials brands — supplied with full warranty and traceability.</p>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-px bg-white/5 border border-white/5">
+      <div class="brand-tile bg-noir-deep flex items-center justify-center h-28 text-white/45 font-serif text-xl tracking-wide cursor-pointer">Asian Paints</div>
+      <div class="brand-tile bg-noir-deep flex items-center justify-center h-28 text-white/45 font-serif text-xl tracking-wide cursor-pointer">JOTUN</div>
+      <div class="brand-tile bg-noir-deep flex items-center justify-center h-28 text-white/45 font-serif text-xl tracking-wide cursor-pointer">DEWALT</div>
+      <div class="brand-tile bg-noir-deep flex items-center justify-center h-28 text-white/45 font-serif text-xl tracking-wide cursor-pointer">ARISTON</div>
+      <div class="brand-tile bg-noir-deep flex items-center justify-center h-28 text-white/45 font-serif text-xl tracking-wide cursor-pointer">GROHE</div>
+      <div class="brand-tile bg-noir-deep flex items-center justify-center h-28 text-white/45 font-serif text-xl tracking-wide cursor-pointer">RAK</div>
+      <div class="brand-tile bg-noir-deep flex items-center justify-center h-28 text-white/45 font-serif text-xl tracking-wide cursor-pointer">MAS Paints</div>
+      <div class="brand-tile bg-noir-deep flex items-center justify-center h-28 text-white/45 font-serif text-xl tracking-wide cursor-pointer">National Paints</div>
+      <div class="brand-tile bg-noir-deep flex items-center justify-center h-28 text-white/45 font-serif text-xl tracking-wide cursor-pointer">BOSCH</div>
+      <div class="brand-tile bg-noir-deep flex items-center justify-center h-28 text-white/45 font-serif text-xl tracking-wide cursor-pointer">MAKITA</div>
+      <div class="brand-tile bg-noir-deep flex items-center justify-center h-28 text-white/45 font-serif text-xl tracking-wide cursor-pointer">STANLEY</div>
+      <div class="brand-tile bg-noir-deep flex items-center justify-center h-28 text-white/45 font-serif text-xl tracking-wide cursor-pointer">Kronospan</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== 9. QUOTE CTA ============== -->
+<section id="quote" class="relative py-28 lg:py-32 overflow-hidden">
+  <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/fa7fc419211c.jpg" alt="Construction worker with drill" class="absolute inset-0 w-full h-full object-cover" />
+  <div class="absolute inset-0 cta-overlay"></div>
+
+  <div class="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-10">
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+
+      <!-- Left -->
+      <div class="reveal">
+        <div class="flex items-center gap-3 mb-5">
+          <span class="text-[11px] tracking-[0.35em] uppercase text-gold-light">05 — Get Started</span>
+          <span class="w-10 h-px gold-bg"></span>
+        </div>
+        <h2 class="font-serif font-bold text-4xl lg:text-6xl text-white leading-[1.05]">Request a <span class="gold-text">Quote</span></h2>
+        <div class="w-16 h-0.5 gold-bg mt-7 mb-8"></div>
+        <p class="text-white/65 text-base lg:text-lg leading-relaxed max-w-lg mb-10">
+          Tell us what your project needs. Our trade team typically responds within one business hour during opening hours with pricing, availability, and lead times.
+        </p>
+
+        <ul class="space-y-5 max-w-lg">
+          <li class="flex items-start gap-4">
+            <span class="mt-1 w-5 h-5 rounded-full gold-bg flex items-center justify-center flex-shrink-0">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            <div>
+              <div class="font-serif font-semibold text-white text-lg">Volume-based trade pricing</div>
+              <div class="text-white/50 text-sm mt-1">Tiered rates for project-scale orders.</div>
+            </div>
+          </li>
+          <li class="flex items-start gap-4">
+            <span class="mt-1 w-5 h-5 rounded-full gold-bg flex items-center justify-center flex-shrink-0">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            <div>
+              <div class="font-serif font-semibold text-white text-lg">Same-day Dubai dispatch</div>
+              <div class="text-white/50 text-sm mt-1">Order before 2pm, receive the same day.</div>
+            </div>
+          </li>
+          <li class="flex items-start gap-4">
+            <span class="mt-1 w-5 h-5 rounded-full gold-bg flex items-center justify-center flex-shrink-0">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            <div>
+              <div class="font-serif font-semibold text-white text-lg">Certified materials & documentation</div>
+              <div class="text-white/50 text-sm mt-1">Full traceability on every shipment.</div>
+            </div>
+          </li>
+          <li class="flex items-start gap-4">
+            <span class="mt-1 w-5 h-5 rounded-full gold-bg flex items-center justify-center flex-shrink-0">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            <div>
+              <div class="font-serif font-semibold text-white text-lg">Dedicated account manager</div>
+              <div class="text-white/50 text-sm mt-1">One contact for all your project needs.</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Right: form card -->
+      <div class="reveal reveal-delay-1">
+        <div class="glass border border-gold/30 rounded-sm p-8 lg:p-10 shadow-2xl">
+          <h3 class="font-serif font-bold text-2xl text-white mb-2">Project Enquiry</h3>
+          <p class="text-white/50 text-sm mb-7">Fields marked with <span class="text-gold-light">*</span> are required.</p>
+
+          <form id="quoteForm" class="space-y-5">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-[10px] tracking-[0.25em] uppercase text-white/55 mb-2">Full Name *</label>
+                <input type="text" required class="input-dark w-full px-4 py-3 rounded-sm text-sm" placeholder="Your name" />
+              </div>
+              <div>
+                <label class="block text-[10px] tracking-[0.25em] uppercase text-white/55 mb-2">Company</label>
+                <input type="text" class="input-dark w-full px-4 py-3 rounded-sm text-sm" placeholder="Company name" />
+              </div>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-[10px] tracking-[0.25em] uppercase text-white/55 mb-2">Email *</label>
+                <input type="email" required class="input-dark w-full px-4 py-3 rounded-sm text-sm" placeholder="you@company.com" />
+              </div>
+              <div>
+                <label class="block text-[10px] tracking-[0.25em] uppercase text-white/55 mb-2">Phone *</label>
+                <input type="tel" required class="input-dark w-full px-4 py-3 rounded-sm text-sm" placeholder="+971 ..." />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[10px] tracking-[0.25em] uppercase text-white/55 mb-2">Material Category *</label>
+              <select required class="input-dark w-full px-4 py-3 rounded-sm text-sm">
+                <option value="">Select a category</option>
+                <option>MDF Boards</option>
+                <option>Flooring</option>
+                <option>Timber</option>
+                <option>Paints</option>
+                <option>Hardware</option>
+                <option>Power Tools</option>
+                <option>Doors</option>
+                <option>Plywood</option>
+                <option>Multiple / Other</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] tracking-[0.25em] uppercase text-white/55 mb-2">Project Details</label>
+              <textarea rows="3" class="input-dark w-full px-4 py-3 rounded-sm text-sm resize-none" placeholder="Quantities, specifications, timeline..."></textarea>
+            </div>
+            <button type="submit" class="btn-gold w-full py-4 text-[13px] font-semibold tracking-[0.18em] uppercase rounded-sm flex items-center justify-center gap-3">
+              Submit Enquiry
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+            <p id="quoteSuccess" class="hidden text-center text-gold-light text-sm py-3 border border-gold/30 rounded-sm bg-gold/5"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== 10. FAQ ============== -->
+<section id="faq" class="bg-noir-deep py-28 lg:py-32">
+  <div class="max-w-[1100px] mx-auto px-6 lg:px-10">
+    <div class="text-center mb-16 lg:mb-20">
+      <div class="reveal flex items-center justify-center gap-3 mb-5">
+        <span class="w-10 h-px gold-bg"></span>
+        <span class="text-[11px] tracking-[0.35em] uppercase text-gold-light">06 — Questions</span>
+        <span class="w-10 h-px gold-bg"></span>
+      </div>
+      <h2 class="reveal reveal-delay-1 font-serif font-bold text-4xl lg:text-6xl text-white leading-[1.05]">Frequently <span class="gold-text">Asked</span></h2>
+    </div>
+
+    <div class="reveal reveal-delay-2 space-y-4">
+      <div class="faq-item border border-white/10 rounded-sm bg-noir-card/60">
+        <button class="faq-toggle w-full flex items-center justify-between gap-4 px-6 py-5 text-left">
+          <span class="font-serif font-semibold text-lg text-white">Do you deliver across the entire UAE?</span>
+          <span class="faq-icon flex-shrink-0 w-6 h-6 flex items-center justify-center text-gold-light transition-transform duration-400">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </span>
+        </button>
+        <div class="faq-content">
+          <p class="px-6 pb-6 text-white/60 text-sm leading-relaxed">Yes. We deliver daily across Dubai, Sharjah, Abu Dhabi, Ajman, Ras Al Khaimah, Fujairah, and Umm Al Quwain. Same-day delivery is available for Dubai-based orders placed before 2pm; next-day delivery is standard for the other emirates.</p>
+        </div>
+      </div>
+
+      <div class="faq-item border border-white/10 rounded-sm bg-noir-card/60">
+        <button class="faq-toggle w-full flex items-center justify-between gap-4 px-6 py-5 text-left">
+          <span class="font-serif font-semibold text-lg text-white">Can I get bulk or B2B pricing?</span>
+          <span class="faq-icon flex-shrink-0 w-6 h-6 flex items-center justify-center text-gold-light transition-transform duration-400">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </span>
+        </button>
+        <div class="faq-content">
+          <p class="px-6 pb-6 text-white/60 text-sm leading-relaxed">Absolutely. We operate a tiered trade pricing structure designed for contractors, developers, and interior fit-out firms. Submit a quote request with your project quantities and we'll respond with a tailored rate card, usually within one business hour.</p>
+        </div>
+      </div>
+
+      <div class="faq-item border border-white/10 rounded-sm bg-noir-card/60">
+        <button class="faq-toggle w-full flex items-center justify-between gap-4 px-6 py-5 text-left">
+          <span class="font-serif font-semibold text-lg text-white">Do you offer credit terms for businesses?</span>
+          <span class="faq-icon flex-shrink-0 w-6 h-6 flex items-center justify-center text-gold-light transition-transform duration-400">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </span>
+        </button>
+        <div class="faq-content">
+          <p class="px-6 pb-6 text-white/60 text-sm leading-relaxed">Yes. Verified trade accounts can apply for 30-day and 60-day credit terms. Required documents include a valid trade licence, company bank details, and two trade references. Approval typically takes 3–5 business days.</p>
+        </div>
+      </div>
+
+      <div class="faq-item border border-white/10 rounded-sm bg-noir-card/60">
+        <button class="faq-toggle w-full flex items-center justify-between gap-4 px-6 py-5 text-left">
+          <span class="font-serif font-semibold text-lg text-white">What are your opening hours?</span>
+          <span class="faq-icon flex-shrink-0 w-6 h-6 flex items-center justify-center text-gold-light transition-transform duration-400">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </span>
+        </button>
+        <div class="faq-content">
+          <p class="px-6 pb-6 text-white/60 text-sm leading-relaxed">We are open Saturday through Thursday, 8:00 AM to 7:00 PM. We are closed on Fridays and UAE public holidays. Online quote enquiries can be submitted at any time and are processed during opening hours.</p>
+        </div>
+      </div>
+
+      <div class="faq-item border border-white/10 rounded-sm bg-noir-card/60">
+        <button class="faq-toggle w-full flex items-center justify-between gap-4 px-6 py-5 text-left">
+          <span class="font-serif font-semibold text-lg text-white">Do you provide technical specifications and datasheets?</span>
+          <span class="faq-icon flex-shrink-0 w-6 h-6 flex items-center justify-center text-gold-light transition-transform duration-400">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </span>
+        </button>
+        <div class="faq-content">
+          <p class="px-6 pb-6 text-white/60 text-sm leading-relaxed">Yes. All products come with full manufacturer technical datasheets, certification documents, and compliance statements where applicable. Our team can also advise on application suitability and alternative specification options.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== 11. FOOTER ============== -->
+<footer class="bg-noir-card border-t border-white/8 pt-20 pb-8">
+  <div class="max-w-[1400px] mx-auto px-6 lg:px-10">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-12">
+
+      <!-- Brand col -->
+      <div class="lg:col-span-2">
+        <a href="#home" class="flex items-center gap-3 mb-6">
+          <svg viewBox="0 0 44 44" width="42" height="42" fill="none">
+            <defs>
+              <linearGradient id="goldGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#E6B331"/>
+                <stop offset="50%" stop-color="#D4A017"/>
+                <stop offset="100%" stop-color="#B8860B"/>
+              </linearGradient>
+            </defs>
+            <rect x="1" y="1" width="42" height="42" rx="10" fill="#0A0A0A" stroke="url(#goldGrad2)" stroke-width="1"/>
+            <path d="M 31 15 A 11 11 0 1 0 31 31 L 31 23 L 23 23" stroke="url(#goldGrad2)" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <rect x="13" y="20" width="2.5" height="10" fill="url(#goldGrad2)"/>
+            <rect x="17" y="16" width="2.5" height="14" fill="url(#goldGrad2)"/>
+          </svg>
+          <div class="flex flex-col leading-none">
+            <span class="font-serif text-2xl font-bold tracking-wide text-white">GR<span class="gold-text">A</span>ND</span>
+            <span class="text-[9px] tracking-[0.35em] text-white/45 uppercase mt-1">Building Materials</span>
+          </div>
+        </a>
+        <p class="text-white/55 text-sm leading-relaxed max-w-sm mb-6">
+          Dubai's trusted premium building materials supplier since 2009. Serving contractors, architects, developers, and interior specialists across the UAE with certified materials and rapid delivery.
+        </p>
+        <div class="flex items-center gap-4">
+          <a href="#" aria-label="Instagram" class="social-icon text-white/45"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+          <a href="#" aria-label="Facebook" class="social-icon text-white/45"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="#" aria-label="LinkedIn" class="social-icon text-white/45"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a href="https://wa.me/97140000000" aria-label="WhatsApp" class="social-icon text-white/45"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
+        </div>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <h4 class="font-serif font-semibold text-white text-lg mb-5">Contact</h4>
+        <ul class="space-y-3 text-sm text-white/55">
+          <li class="flex items-start gap-3">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#D4A017" stroke-width="2" class="mt-1 flex-shrink-0"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <a href="tel:+97140000000" class="top-bar-link">+971 4 000 0000</a>
+          </li>
+          <li class="flex items-start gap-3">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#D4A017" stroke-width="2" class="mt-1 flex-shrink-0"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <a href="mailto:info@grandbm.ae" class="top-bar-link">info@grandbm.ae</a>
+          </li>
+          <li class="flex items-start gap-3">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#D4A017" stroke-width="2" class="mt-1 flex-shrink-0"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Al Quoz Industrial Area 3,<br/>Street 17, Dubai, UAE</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Quick links -->
+      <div>
+        <h4 class="font-serif font-semibold text-white text-lg mb-5">Quick Links</h4>
+        <ul class="space-y-3 text-sm text-white/55">
+          <li><a href="#home" class="top-bar-link">Home</a></li>
+          <li><a href="#categories" class="top-bar-link">Collections</a></li>
+          <li><a href="#products" class="top-bar-link">Featured Products</a></li>
+          <li><a href="#why" class="top-bar-link">Why GRAND</a></li>
+          <li><a href="#brands" class="top-bar-link">Our Brands</a></li>
+          <li><a href="#quote" class="top-bar-link">Request a Quote</a></li>
+          <li><a href="#faq" class="top-bar-link">FAQ</a></li>
+        </ul>
+      </div>
+
+      <!-- Categories + hours -->
+      <div>
+        <h4 class="font-serif font-semibold text-white text-lg mb-5">Opening Hours</h4>
+        <ul class="space-y-2 text-sm text-white/55 mb-6">
+          <li class="flex justify-between"><span>Sat – Thu</span><span class="text-white/75">8:00 – 19:00</span></li>
+          <li class="flex justify-between"><span>Friday</span><span class="text-gold-light">Closed</span></li>
+        </ul>
+
+        <a href="https://wa.me/97140000000" class="btn-outline-gold inline-flex items-center gap-2 px-5 py-3 text-[11px] font-semibold tracking-[0.18em] uppercase rounded-sm w-full justify-center">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          Chat on WhatsApp
+        </a>
+
+        <!-- Newsletter -->
+        <div class="mt-6">
+          <h5 class="text-[10px] tracking-[0.3em] uppercase text-white/45 mb-3">Trade Newsletter</h5>
+          <form id="newsletterForm" class="flex">
+            <input type="email" required placeholder="Your email" class="input-dark flex-1 px-3 py-2.5 rounded-l-sm text-xs" />
+            <button type="submit" class="gold-bg text-black px-4 rounded-r-sm text-xs font-semibold tracking-wide uppercase">Join</button>
+          </form>
+          <p id="newsletterSuccess" class="hidden text-gold-light text-xs mt-2"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Copyright bar -->
+    <div class="mt-16 pt-8 border-t border-white/8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <p class="text-white/40 text-xs tracking-wide">© 2024 GRAND Building Materials. All rights reserved. Dubai, UAE.</p>
+      <div class="flex items-center gap-6 text-white/40 text-xs">
+        <a href="#" class="top-bar-link">Privacy Policy</a>
+        <a href="#" class="top-bar-link">Terms of Service</a>
+        <a href="#" class="top-bar-link">Trade Terms</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<button id="backToTop" class="back-to-top fixed bottom-8 right-8 z-50 w-12 h-12 gold-bg rounded-sm flex items-center justify-center shadow-2xl" aria-label="Back to top">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2.5"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+  // ===== Mobile menu toggle =====
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  });
+
+  // ===== Sticky header shadow on scroll =====
+  const header = document.getElementById('header');
+  const headerInner = header.querySelector('div');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 30) {
+      headerInner.classList.add('shadow-2xl');
+      headerInner.style.background = 'rgba(10,10,10,0.92)';
+    } else {
+      headerInner.classList.remove('shadow-2xl');
+      headerInner.style.background = '';
+    }
+  });
+
+  // ===== Scroll reveal with IntersectionObserver + 2s fallback =====
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('is-visible'));
+  }
+  // Safety fallback: force-reveal anything still hidden after 2s
+  setTimeout(() => {
+    revealEls.forEach(el => {
+      if (!el.classList.contains('is-visible')) el.classList.add('is-visible');
+    });
+  }, 2000);
+
+  // ===== Stat count-up =====
+  function countUp(el) {
+    const target = parseInt(el.dataset.target, 10);
+    const suffix = el.dataset.suffix || '';
+    const duration = 1800;
+    const startTime = performance.now();
+    function step(now) {
+      const progress = Math.min((now - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const value = Math.floor(target * eased);
+      el.textContent = value.toLocaleString() + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+      else el.textContent = target.toLocaleString() + suffix;
+    }
+    requestAnimationFrame(step);
+  }
+  const statNumbers = document.querySelectorAll('.stat-number');
+  if ('IntersectionObserver' in window) {
+    const statObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          countUp(entry.target);
+          statObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    statNumbers.forEach(el => statObserver.observe(el));
+  } else {
+    statNumbers.forEach(el => countUp(el));
+  }
+  // Fallback: count up after 2.2s if not already
+  setTimeout(() => {
+    statNumbers.forEach(el => {
+      if (el.textContent === '0') countUp(el);
+    });
+  }, 2200);
+
+  // ===== FAQ accordion (one open at a time) =====
+  const faqItems = document.querySelectorAll('.faq-item');
+  faqItems.forEach(item => {
+    const toggle = item.querySelector('.faq-toggle');
+    toggle.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      faqItems.forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+  // ===== Quote form =====
+  const quoteForm = document.getElementById('quoteForm');
+  const quoteSuccess = document.getElementById('quoteSuccess');
+  quoteForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    quoteSuccess.textContent = 'Thank you — your enquiry has been received. Our trade team will respond within one business hour.';
+    quoteSuccess.classList.remove('hidden');
+    quoteForm.querySelectorAll('input, select, textarea').forEach(f => f.value = '');
+    setTimeout(() => quoteSuccess.classList.add('hidden'), 6000);
+  });
+
+  // ===== Product "Request Quote" buttons scroll to form =====
+  document.querySelectorAll('.quote-trigger').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.getElementById('quote').scrollIntoView({ behavior: 'smooth' });
+    });
+    // hover fills gold
+    btn.addEventListener('mouseenter', () => {
+      btn.style.background = 'linear-gradient(135deg, #E6B331 0%, #D4A017 50%, #B8860B 100%)';
+    });
+    btn.addEventListener('mouseleave', () => {
+      btn.style.background = '';
+    });
+  });
+
+  // ===== Newsletter form =====
+  const newsletterForm = document.getElementById('newsletterForm');
+  const newsletterSuccess = document.getElementById('newsletterSuccess');
+  newsletterForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    newsletterSuccess.textContent = 'Subscribed — welcome to the GRAND trade circle.';
+    newsletterSuccess.classList.remove('hidden');
+    newsletterForm.querySelector('input').value = '';
+    setTimeout(() => newsletterSuccess.classList.add('hidden'), 5000);
+  });
+
+  // ===== Back to top =====
+  const backToTop = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 600) backToTop.classList.add('visible');
+    else backToTop.classList.remove('visible');
+  });
+  backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // ===== Active nav link on scroll =====
+  const navLinks = document.querySelectorAll('.nav-link');
+  const sections = ['home','categories','products','why','brands','faq'].map(id => document.getElementById(id));
+  window.addEventListener('scroll', () => {
+    let current = 'home';
+    const scrollY = window.scrollY + 120;
+    sections.forEach(sec => {
+      if (sec && sec.offsetTop <= scrollY) current = sec.id;
+    });
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+    });
+  });
+
+  // ===== Smooth scroll for anchor links (graceful fallback handled by CSS) =====
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', (e) => {
+      const href = anchor.getAttribute('href');
+      if (href.length > 1) {
+        const target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
