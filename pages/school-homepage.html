@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="[School Name] Primary School — a joyful, safe and inspiring learning environment from Kindergarten to Grade 5.">
+  <title>[School Name] Primary School | Where Curiosity Meets Foundation</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#effaf8', 100: '#d8f3ee', 500: '#159987',
+              600: '#0d8274', 700: '#0b685f', 900: '#123d3a'
+            },
+            sunshine: '#ffbf47',
+            ink: '#20313b'
+          },
+          fontFamily: {
+            sans: ['Nunito Sans', 'ui-sans-serif', 'system-ui'],
+            display: ['Nunito', 'ui-sans-serif', 'system-ui']
+          },
+          boxShadow: {
+            soft: '0 18px 55px rgba(25, 65, 60, .10)'
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Nunito Sans', sans-serif; color: #20313b; }
+    h1, h2, h3, .font-display { font-family: 'Nunito', sans-serif; }
+    .hero-pattern {
+      background-image: radial-gradient(rgba(255,255,255,.34) 1.2px, transparent 1.2px);
+      background-size: 22px 22px;
+    }
+    .section-kicker { letter-spacing: .16em; }
+    .nav-link { transition: color .2s ease; }
+    .nav-link:hover { color: #159987; }
+    .blob { border-radius: 42% 58% 63% 37% / 43% 39% 61% 57%; }
+    [x-cloak] { display: none !important; }
+  </style>
+</head>
+
+<body class="bg-white antialiased" x-data="{ mobileMenu: false, activeFaq: 0 }">
+  <!-- Header -->
+  <header class="sticky top-0 z-50 border-b border-slate-100 bg-white/95 backdrop-blur">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5 lg:px-8">
+      <a href="#home" class="flex items-center gap-3" aria-label="School homepage">
+        <span class="grid h-12 w-12 place-items-center rounded-2xl bg-brand-600 text-white shadow-lg shadow-brand-600/20">
+          <svg viewBox="0 0 48 48" class="h-7 w-7" fill="none" aria-hidden="true">
+            <path d="M7 19.5 24 10l17 9.5L24 29 7 19.5Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M14 24v9c6.7 5.1 13.3 5.1 20 0v-9M41 20v12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="41" cy="35" r="2.5" fill="#ffbf47"/>
+          </svg>
+        </span>
+        <span class="leading-tight">
+          <span class="block font-display text-lg font-extrabold text-ink">[School Name]</span>
+          <span class="block text-xs font-bold uppercase tracking-[.18em] text-brand-600">Primary School</span>
+        </span>
+      </a>
+
+      <nav class="hidden items-center gap-7 xl:flex" aria-label="Main navigation">
+        <a class="nav-link text-sm font-bold text-slate-600" href="#home">Home</a>
+        <a class="nav-link text-sm font-bold text-slate-600" href="#about">About Us</a>
+        <a class="nav-link text-sm font-bold text-slate-600" href="#academics">Academics</a>
+        <a class="nav-link text-sm font-bold text-slate-600" href="#admissions">Admissions</a>
+        <a class="nav-link text-sm font-bold text-slate-600" href="#campus">Campus Life</a>
+        <a class="nav-link text-sm font-bold text-slate-600" href="#events">News & Events</a>
+        <a class="nav-link text-sm font-bold text-slate-600" href="#contact">Contact</a>
+      </nav>
+
+      <div class="hidden xl:block">
+        <a href="#admissions" class="rounded-full bg-brand-600 px-6 py-3 text-sm font-extrabold text-white shadow-lg shadow-brand-600/20 transition hover:-translate-y-0.5 hover:bg-brand-700">Apply Now <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <button @click="mobileMenu = !mobileMenu" class="grid h-11 w-11 place-items-center rounded-xl border border-slate-200 text-ink xl:hidden" :aria-expanded="mobileMenu.toString()" aria-label="Toggle navigation">
+        <svg x-show="!mobileMenu" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg x-show="mobileMenu" x-cloak class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <nav x-show="mobileMenu" x-cloak x-transition class="border-t border-slate-100 bg-white px-5 py-4 xl:hidden" aria-label="Mobile navigation">
+      <div class="mx-auto grid max-w-7xl gap-1">
+        <template x-for="item in [{name:'Home',url:'#home'},{name:'About Us',url:'#about'},{name:'Academics',url:'#academics'},{name:'Admissions',url:'#admissions'},{name:'Campus Life',url:'#campus'},{name:'News & Events',url:'#events'},{name:'Contact',url:'#contact'}]" :key="item.name">
+          <a :href="item.url" @click="mobileMenu=false" class="rounded-lg px-3 py-2.5 font-bold text-slate-700 hover:bg-brand-50 hover:text-brand-700" x-text="item.name"></a>
+        </template>
+        <a href="#admissions" @click="mobileMenu=false" class="mt-2 rounded-full bg-brand-600 px-5 py-3 text-center font-extrabold text-white">Apply Now</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="home" class="relative overflow-hidden bg-[#eaf8f4]">
+      <div class="hero-pattern absolute inset-0 opacity-70"></div>
+      <div class="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-sunshine/25 blur-2xl"></div>
+      <div class="absolute -bottom-28 -left-24 h-96 w-96 rounded-full bg-brand-500/10 blur-3xl"></div>
+      <div class="relative mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 md:py-24 lg:grid-cols-[1.02fr_.98fr] lg:px-8 lg:py-28">
+        <div class="max-w-2xl">
+          <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-brand-100 bg-white/80 px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-brand-700">
+            <span class="h-2 w-2 rounded-full bg-sunshine"></span> A brighter beginning starts here
+          </div>
+          <h1 class="font-display text-5xl font-black leading-[1.08] tracking-tight text-ink sm:text-6xl lg:text-[4.35rem]">Where Curiosity <span class="relative inline-block text-brand-600">Meets Foundation<span class="absolute -bottom-1 left-0 h-2 w-full rounded-full bg-sunshine/70"></span></span></h1>
+          <p class="mt-7 max-w-xl text-lg leading-8 text-slate-600">Nurturing young minds from Kindergarten to Grade 5 in a safe, joyful, and inspiring learning environment.</p>
+          <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+            <a href="#contact" class="inline-flex items-center justify-center gap-2 rounded-full bg-brand-600 px-7 py-4 font-extrabold text-white shadow-xl shadow-brand-600/20 transition hover:-translate-y-1 hover:bg-brand-700">Book a Campus Tour <span>→</span></a>
+            <a href="#prospectus" class="inline-flex items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-7 py-4 font-extrabold text-ink transition hover:-translate-y-1 hover:border-brand-300 hover:text-brand-700">Download Prospectus <span>↓</span></a>
+          </div>
+          <div class="mt-9 flex items-center gap-4">
+            <div class="flex -space-x-3">
+              <img class="h-10 w-10 rounded-full border-2 border-white object-cover" src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=100&h=100&fit=crop&crop=faces" alt="Student portrait">
+              <img class="h-10 w-10 rounded-full border-2 border-white object-cover" src="https://images.unsplash.com/photo-1503919005314-30d93d07d823?w=100&h=100&fit=crop&crop=faces" alt="Student portrait">
+              <img class="h-10 w-10 rounded-full border-2 border-white object-cover" src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=100&h=100&fit=crop&crop=faces" alt="Student portrait">
+            </div>
+            <p class="text-sm font-semibold text-slate-600"><span class="font-extrabold text-ink">A community that cares</span><br>Every child known, valued and encouraged.</p>
+          </div>
+        </div>
+        <div class="relative mx-auto w-full max-w-xl">
+          <div class="absolute -left-5 top-12 h-24 w-24 blob bg-sunshine"></div>
+          <div class="absolute -bottom-6 -right-5 h-32 w-32 blob bg-brand-500/20"></div>
+          <div class="relative overflow-hidden rounded-[2.5rem] border-[10px] border-white shadow-soft">
+            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=1100&h=1000&fit=crop" alt="Children learning together in a bright classroom" class="h-[430px] w-full object-cover sm:h-[530px]">
+            <div class="absolute bottom-5 left-5 right-5 rounded-2xl bg-white/95 p-4 shadow-lg backdrop-blur sm:bottom-7 sm:left-7 sm:right-7 sm:p-5">
+              <div class="flex items-center gap-4">
+                <span class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-sunshine/25 text-2xl">✦</span>
+                <div><p class="font-display text-lg font-extrabold text-ink">A place to learn, grow & belong</p><p class="text-sm text-slate-500">Small steps today. Big possibilities tomorrow.</p></div>
+              </div>
+            </div>
+          </div>
+          <div class="absolute -right-2 top-8 hidden rounded-2xl bg-white px-4 py-3 shadow-soft sm:block">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Learning is</p><p class="font-display text-lg font-black text-brand-700">an adventure!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="relative z-10 mx-auto -mt-1 max-w-7xl px-5 lg:px-8">
+      <div class="grid grid-cols-2 overflow-hidden rounded-3xl bg-white shadow-soft md:grid-cols-4">
+        <div class="border-b border-r border-slate-100 p-6 text-center md:border-b-0"><p class="font-display text-4xl font-black text-brand-600">15:1</p><p class="mt-1 text-sm font-bold text-slate-500">Student-to-Teacher Ratio</p></div>
+        <div class="border-b border-slate-100 p-6 text-center md:border-b-0 md:border-r"><p class="font-display text-4xl font-black text-brand-600">100%</p><p class="mt-1 text-sm font-bold text-slate-500">Safe & Secure Campus</p></div>
+        <div class="border-r border-slate-100 p-6 text-center"><p class="font-display text-4xl font-black text-brand-600">25+</p><p class="mt-1 text-sm font-bold text-slate-500">Years of Excellence</p></div>
+        <div class="p-6 text-center"><p class="font-display text-4xl font-black text-brand-600">12+</p><p class="mt-1 text-sm font-bold text-slate-500">Clubs & Sports</p></div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="mx-auto grid max-w-7xl items-center gap-14 px-5 py-24 lg:grid-cols-2 lg:px-8 lg:py-28">
+      <div class="relative">
+        <div class="grid grid-cols-2 gap-4">
+          <img class="mt-10 h-64 w-full rounded-[2rem] object-cover shadow-soft" src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=700&h=850&fit=crop" alt="Students reading and learning">
+          <img class="h-64 w-full rounded-[2rem] object-cover shadow-soft" src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=700&h=850&fit=crop" alt="Teacher helping students in class">
+        </div>
+        <div class="absolute -bottom-7 left-1/2 -translate-x-1/2 rounded-2xl bg-sunshine px-6 py-4 text-center shadow-lg sm:left-auto sm:right-3 sm:translate-x-0">
+          <p class="font-display text-3xl font-black text-ink">25+</p><p class="text-xs font-extrabold uppercase tracking-wider text-ink/70">Years inspiring minds</p>
+        </div>
+      </div>
+      <div>
+        <p class="section-kicker text-xs font-black uppercase text-brand-600">Welcome to [School Name]</p>
+        <h2 class="mt-4 font-display text-4xl font-black leading-tight text-ink sm:text-5xl">Building Bright Futures, One Child at a Time</h2>
+        <p class="mt-6 text-base leading-8 text-slate-600">At [School Name] Primary School, we believe the early years of education shape a child’s lifelong love for learning. Our dedicated educators combine foundational academics with hands-on exploration, creativity, and strong moral values to help every student thrive socially, emotionally, and intellectually.</p>
+        <div class="mt-7 grid gap-4 sm:grid-cols-2">
+          <div class="flex gap-3"><span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-xl">🌱</span><div><p class="font-extrabold text-ink">Grow with confidence</p><p class="mt-1 text-sm text-slate-500">A supportive space for every learner.</p></div></div>
+          <div class="flex gap-3"><span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-orange-50 text-xl">💡</span><div><p class="font-extrabold text-ink">Learn by exploring</p><p class="mt-1 text-sm text-slate-500">Curiosity-led, meaningful experiences.</p></div></div>
+        </div>
+        <a href="#contact" class="mt-9 inline-flex items-center gap-2 font-extrabold text-brand-700 hover:text-brand-900">Read Our Full Story <span>→</span></a>
+      </div>
+    </section>
+
+    <!-- Academics -->
+    <section id="academics" class="bg-[#f6faf9] py-24 lg:py-28">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <p class="section-kicker text-xs font-black uppercase text-brand-600">Our academics</p>
+          <h2 class="mt-4 font-display text-4xl font-black text-ink sm:text-5xl">Age-Appropriate Learning Pathways</h2>
+          <p class="mt-5 leading-7 text-slate-600">A thoughtfully designed journey that helps children build skills, confidence and a lifelong love of discovery.</p>
+        </div>
+        <div class="mt-14 grid gap-6 md:grid-cols-3">
+          <article class="group rounded-3xl border border-slate-100 bg-white p-7 shadow-sm transition hover:-translate-y-2 hover:shadow-soft">
+            <div class="flex items-center justify-between"><span class="grid h-14 w-14 place-items-center rounded-2xl bg-orange-50 text-3xl">🧸</span><span class="rounded-full bg-orange-50 px-3 py-1 text-xs font-extrabold text-orange-700">Ages 4–5</span></div>
+            <p class="mt-7 text-xs font-black uppercase tracking-widest text-orange-600">01 / Early years</p>
+            <h3 class="mt-2 font-display text-2xl font-extrabold text-ink">Kindergarten</h3>
+            <p class="mt-4 leading-7 text-slate-500">Play-based learning focused on early literacy, numeracy, motor skills, and social confidence.</p>
+            <a href="#admissions" class="mt-7 inline-flex font-extrabold text-brand-700">Explore program <span class="ml-2">→</span></a>
+          </article>
+          <article class="group rounded-3xl border border-slate-100 bg-white p-7 shadow-sm transition hover:-translate-y-2 hover:shadow-soft">
+            <div class="flex items-center justify-between"><span class="grid h-14 w-14 place-items-center rounded-2xl bg-brand-50 text-3xl">📚</span><span class="rounded-full bg-brand-50 px-3 py-1 text-xs font-extrabold text-brand-700">Ages 6–7</span></div>
+            <p class="mt-7 text-xs font-black uppercase tracking-widest text-brand-600">02 / Lower primary</p>
+            <h3 class="mt-2 font-display text-2xl font-extrabold text-ink">Grades 1–2</h3>
+            <p class="mt-4 leading-7 text-slate-500">Structured exploration in reading, writing, mathematics, environmental studies, and creative arts.</p>
+            <a href="#admissions" class="mt-7 inline-flex font-extrabold text-brand-700">Explore program <span class="ml-2">→</span></a>
+          </article>
+          <article class="group rounded-3xl border border-slate-100 bg-white p-7 shadow-sm transition hover:-translate-y-2 hover:shadow-soft">
+            <div class="flex items-center justify-between"><span class="grid h-14 w-14 place-items-center rounded-2xl bg-sky-50 text-3xl">🔭</span><span class="rounded-full bg-sky-50 px-3 py-1 text-xs font-extrabold text-sky-700">Ages 8–10</span></div>
+            <p class="mt-7 text-xs font-black uppercase tracking-widest text-sky-600">03 / Upper primary</p>
+            <h3 class="mt-2 font-display text-2xl font-extrabold text-ink">Grades 3–5</h3>
+            <p class="mt-4 leading-7 text-slate-500">Critical thinking, STEM fundamentals, public speaking, digital literacy, and independent project work.</p>
+            <a href="#admissions" class="mt-7 inline-flex font-extrabold text-brand-700">Explore program <span class="ml-2">→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why choose us -->
+    <section class="mx-auto max-w-7xl px-5 py-24 lg:px-8 lg:py-28">
+      <div class="grid gap-14 lg:grid-cols-[.85fr_1.15fr]">
+        <div>
+          <p class="section-kicker text-xs font-black uppercase text-brand-600">The [School Name] difference</p>
+          <h2 class="mt-4 font-display text-4xl font-black leading-tight text-ink sm:text-5xl">Why Parents Trust [School Name]</h2>
+          <p class="mt-6 leading-8 text-slate-600">We create the conditions for children to feel safe, supported and excited to learn — every single day.</p>
+          <a href="#contact" class="mt-8 inline-flex rounded-full bg-ink px-6 py-3.5 font-extrabold text-white transition hover:bg-brand-700">Get to know us <span class="ml-2">→</span></a>
+        </div>
+        <div class="grid gap-7 sm:grid-cols-2">
+          <div class="rounded-3xl bg-brand-50 p-7"><span class="text-3xl">🌈</span><h3 class="mt-5 font-display text-xl font-extrabold text-ink">Holistic Curriculum</h3><p class="mt-3 text-sm leading-7 text-slate-600">Balanced focus on core academics, arts, sports, and character development.</p></div>
+          <div class="rounded-3xl bg-orange-50 p-7"><span class="text-3xl">👩‍🏫</span><h3 class="mt-5 font-display text-xl font-extrabold text-ink">Caring & Certified Faculty</h3><p class="mt-3 text-sm leading-7 text-slate-600">Experienced primary educators trained in child-centered teaching methodologies.</p></div>
+          <div class="rounded-3xl bg-sky-50 p-7"><span class="text-3xl">🏫</span><h3 class="mt-5 font-display text-xl font-extrabold text-ink">Safe & Modern Facilities</h3><p class="mt-3 text-sm leading-7 text-slate-600">Smart classrooms, a well-stocked library, science corner, and supervised play areas.</p></div>
+          <div class="rounded-3xl bg-amber-50 p-7"><span class="text-3xl">🤝</span><h3 class="mt-5 font-display text-xl font-extrabold text-ink">Parent-Teacher Partnership</h3><p class="mt-3 text-sm leading-7 text-slate-600">Regular progress updates, open communication, and family engagement workshops.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Campus life -->
+    <section id="campus" class="overflow-hidden bg-[#123d3a] py-24 text-white lg:py-28">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="grid items-end gap-6 md:grid-cols-2">
+          <div><p class="section-kicker text-xs font-black uppercase text-[#9be0d2]">Life at school</p><h2 class="mt-4 font-display text-4xl font-black sm:text-5xl">Learning Beyond the Classroom</h2></div>
+          <p class="max-w-xl leading-7 text-white/70 md:justify-self-end">We encourage students to discover their passions, build friendships and develop new skills through diverse co-curricular activities.</p>
+        </div>
+        <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div class="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-5 transition hover:bg-white/10"><span class="text-3xl">🎵</span><span class="font-extrabold">Music & Choir</span><span class="ml-auto text-white/40">↗</span></div>
+          <div class="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-5 transition hover:bg-white/10"><span class="text-3xl">🎨</span><span class="font-extrabold">Visual Arts & Crafts</span><span class="ml-auto text-white/40">↗</span></div>
+          <div class="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-5 transition hover:bg-white/10"><span class="text-3xl">🤖</span><span class="font-extrabold">Junior Robotics & Coding</span><span class="ml-auto text-white/40">↗</span></div>
+          <div class="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-5 transition hover:bg-white/10"><span class="text-3xl">⚽</span><span class="font-extrabold">Athletics & Team Sports</span><span class="ml-auto text-white/40">↗</span></div>
+          <div class="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-5 transition hover:bg-white/10"><span class="text-3xl">🎭</span><span class="font-extrabold">Drama & Storytelling</span><span class="ml-auto text-white/40">↗</span></div>
+          <div class="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-5 transition hover:bg-white/10"><span class="text-3xl">🌿</span><span class="font-extrabold">Gardening & Eco-Club</span><span class="ml-auto text-white/40">↗</span></div>
+        </div>
+        <div class="mt-12 overflow-hidden rounded-3xl">
+          <img src="https://images.unsplash.com/photo-1472162314594-aca3c3d90f8b?w=1500&h=500&fit=crop" alt="Children enjoying outdoor activities" class="h-56 w-full object-cover sm:h-72">
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="bg-[#fffaf0] py-24 lg:py-28">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center"><p class="section-kicker text-xs font-black uppercase text-brand-600">Kind words from our community</p><h2 class="mt-4 font-display text-4xl font-black text-ink sm:text-5xl">What Our Families Say</h2></div>
+        <div class="mt-14 grid gap-6 md:grid-cols-2">
+          <figure class="rounded-3xl bg-white p-8 shadow-sm sm:p-10"><div class="text-4xl tracking-widest text-sunshine">★★★★★</div><blockquote class="mt-6 font-display text-xl font-bold leading-8 text-ink">“The teachers genuinely know my daughter’s strengths and encourage her every single day. She wakes up excited to go to school.”</blockquote><figcaption class="mt-8 flex items-center gap-4"><div class="grid h-12 w-12 place-items-center rounded-full bg-brand-100 font-black text-brand-700">AR</div><div><p class="font-extrabold text-ink">Mrs. Anika Rahman</p><p class="text-sm text-slate-500">Parent of Grade 2 Student</p></div></figcaption></figure>
+          <figure class="rounded-3xl bg-white p-8 shadow-sm sm:p-10"><div class="text-4xl tracking-widest text-sunshine">★★★★★</div><blockquote class="mt-6 font-display text-xl font-bold leading-8 text-ink">“The balance between strong academics and creative activities makes this school stand out. We’ve seen tremendous growth in our son's confidence.”</blockquote><figcaption class="mt-8 flex items-center gap-4"><div class="grid h-12 w-12 place-items-center rounded-full bg-orange-100 font-black text-orange-700">DM</div><div><p class="font-extrabold text-ink">Mr. David Miller</p><p class="text-sm text-slate-500">Parent of Grade 4 Student</p></div></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Events -->
+    <section id="events" class="mx-auto max-w-7xl px-5 py-24 lg:px-8 lg:py-28">
+      <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+        <div><p class="section-kicker text-xs font-black uppercase text-brand-600">Stay connected</p><h2 class="mt-4 font-display text-4xl font-black text-ink sm:text-5xl">Notice Board & Events</h2></div>
+        <a href="#contact" class="font-extrabold text-brand-700 hover:text-brand-900">View All Notices <span class="ml-1">→</span></a>
+      </div>
+      <div class="mt-12 grid gap-5">
+        <article class="flex flex-col gap-5 rounded-3xl border border-slate-100 p-6 transition hover:border-brand-200 hover:shadow-soft sm:flex-row sm:items-center sm:p-7">
+          <div class="grid h-20 w-20 shrink-0 place-items-center rounded-2xl bg-brand-50 text-center"><span class="text-xs font-black uppercase text-brand-600">Now</span><span class="font-display text-xl font-black text-brand-700">2027</span></div>
+          <div class="flex-1"><span class="text-xs font-extrabold uppercase tracking-widest text-brand-600">Admissions</span><h3 class="mt-1 font-display text-xl font-extrabold text-ink">Admissions Open for Academic Session 2027</h3><p class="mt-2 text-sm text-slate-500">Applications now open for Kindergarten through Grade 5.</p></div>
+          <a href="#admissions" class="font-extrabold text-brand-700">Apply now →</a>
+        </article>
+        <article class="flex flex-col gap-5 rounded-3xl border border-slate-100 p-6 transition hover:border-brand-200 hover:shadow-soft sm:flex-row sm:items-center sm:p-7">
+          <div class="grid h-20 w-20 shrink-0 place-items-center rounded-2xl bg-orange-50 text-center"><span class="text-xs font-black uppercase text-orange-600">Nov</span><span class="font-display text-2xl font-black text-orange-700">28</span></div>
+          <div class="flex-1"><span class="text-xs font-extrabold uppercase tracking-widest text-orange-600">School event</span><h3 class="mt-1 font-display text-xl font-extrabold text-ink">Annual Science & Art Exhibition</h3><p class="mt-2 text-sm text-slate-500">November 28, 2026 · 10:00 AM – 2:00 PM · Main Auditorium</p></div>
+          <a href="#contact" class="font-extrabold text-brand-700">Event details →</a>
+        </article>
+        <article class="flex flex-col gap-5 rounded-3xl border border-slate-100 p-6 transition hover:border-brand-200 hover:shadow-soft sm:flex-row sm:items-center sm:p-7">
+          <div class="grid h-20 w-20 shrink-0 place-items-center rounded-2xl bg-sky-50 text-center"><span class="text-xs font-black uppercase text-sky-600">Dec</span><span class="font-display text-2xl font-black text-sky-700">05</span></div>
+          <div class="flex-1"><span class="text-xs font-extrabold uppercase tracking-widest text-sky-600">For parents</span><h3 class="mt-1 font-display text-xl font-extrabold text-ink">Parent-Teacher Orientation Day</h3><p class="mt-2 text-sm text-slate-500">December 5, 2026 · 9:30 AM</p></div>
+          <a href="#contact" class="font-extrabold text-brand-700">Learn more →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Admissions CTA -->
+    <section id="admissions" class="px-5 pb-24 lg:px-8 lg:pb-28">
+      <div class="relative mx-auto max-w-7xl overflow-hidden rounded-[2.5rem] bg-brand-600 px-7 py-14 text-center text-white sm:px-14 sm:py-20">
+        <div class="hero-pattern absolute inset-0 opacity-30"></div><div class="absolute -right-16 -top-24 h-72 w-72 rounded-full bg-white/10"></div><div class="absolute -bottom-32 -left-12 h-72 w-72 rounded-full bg-sunshine/20 blur-xl"></div>
+        <div class="relative mx-auto max-w-3xl"><p class="section-kicker text-xs font-black uppercase text-white/70">Your child's next chapter</p><h2 class="mt-4 font-display text-4xl font-black leading-tight sm:text-5xl">Ready to Give Your Child the Best Start?</h2><p class="mx-auto mt-5 max-w-2xl leading-7 text-white/80">Admissions are open for the upcoming term. Schedule a visit or start your online application today.</p><div class="mt-9 flex flex-col justify-center gap-3 sm:flex-row"><a href="#contact" class="rounded-full bg-sunshine px-7 py-4 font-extrabold text-ink shadow-lg transition hover:-translate-y-1 hover:bg-amber-300">Start Online Application <span class="ml-1">→</span></a><a href="#contact" class="rounded-full border border-white/40 px-7 py-4 font-extrabold text-white transition hover:bg-white/10">Contact Admissions Office</a></div></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="contact" class="bg-[#102f2d] text-white">
+    <div class="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:grid-cols-2 lg:grid-cols-[1.35fr_1fr_1.2fr_1fr] lg:px-8">
+      <div>
+        <a href="#home" class="flex items-center gap-3"><span class="grid h-12 w-12 place-items-center rounded-2xl bg-brand-500 text-white"><span class="text-2xl">✦</span></span><span><span class="block font-display text-lg font-extrabold">[School Name]</span><span class="text-xs font-bold uppercase tracking-widest text-[#9be0d2]">Primary School</span></span></a>
+        <p class="mt-6 max-w-xs text-sm leading-7 text-white/60">123 Education Lane, [City/District]<br>Phone: +1 (555) 234-5678<br>Email: info@schoolname.edu</p>
+        <div class="mt-6 flex gap-3"><a href="#" aria-label="Facebook" class="grid h-10 w-10 place-items-center rounded-full bg-white/10 font-bold hover:bg-brand-600">f</a><a href="#" aria-label="Instagram" class="grid h-10 w-10 place-items-center rounded-full bg-white/10 font-bold hover:bg-brand-600">◎</a><a href="#" aria-label="YouTube" class="grid h-10 w-10 place-items-center rounded-full bg-white/10 font-bold hover:bg-brand-600">▶</a></div>
+      </div>
+      <div><h3 class="font-display text-lg font-extrabold">Quick Links</h3><ul class="mt-6 space-y-3 text-sm text-white/60"><li><a class="hover:text-white" href="#about">About Us</a></li><li><a class="hover:text-white" href="#events">Academic Calendar</a></li><li><a class="hover:text-white" href="#admissions">Fee Structure</a></li><li><a class="hover:text-white" href="#about">Faculty</a></li><li><a class="hover:text-white" href="#contact">Careers</a></li></ul></div>
+      <div><h3 class="font-display text-lg font-extrabold">Parent Resources</h3><ul class="mt-6 space-y-3 text-sm text-white/60"><li><a class="hover:text-white" href="#">Parent Portal</a></li><li><a class="hover:text-white" href="#">Bus Routes</a></li><li><a class="hover:text-white" href="#">School Uniform</a></li><li><a class="hover:text-white" href="#">Lunch Menu</a></li><li><a class="hover:text-white" href="#">Child Safety Policy</a></li></ul></div>
+      <div><h3 class="font-display text-lg font-extrabold">School Hours</h3><div class="mt-6 space-y-4 text-sm text-white/60"><p><span class="mb-1 block font-bold text-white">Sunday – Thursday</span>8:00 AM – 2:30 PM</p><p><span class="mb-1 block font-bold text-white">Office Hours</span>8:00 AM – 4:00 PM</p></div><a href="mailto:info@schoolname.edu" class="mt-6 inline-flex font-extrabold text-[#9be0d2] hover:text-white">Send us an email →</a></div>
+    </div>
+    <div class="border-t border-white/10"><div class="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-6 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between lg:px-8"><p>© 2026 [School Name] Primary School. All Rights Reserved.</p><div class="flex gap-5"><a href="#" class="hover:text-white">Privacy Policy</a><a href="#" class="hover:text-white">Terms of Use</a></div></div></div>
+  </footer>
+
+  <script>
+    // Close the mobile menu when the viewport is resized to desktop.
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 1280) {
+        const root = document.querySelector('body');
+        if (root && root.__x) root.__x.$data.mobileMenu = false;
+      }
+    });
+  </script>
+</body>
+</html>

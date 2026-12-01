@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="shortcut icon" href="https://res.cloudinary.com/disivcuqr/image/upload/v1775628193/snippets-assets/phpA036_lttoxq.ico" type="image/x-icon">
+  <meta name="theme-color" content="#ff7e5f" />
+  <!-- Primary SEO -->
+  <title>Fullstack Developer Portfolio | Laravel, Next.js & WordPress Expert</title>
+  <meta name="description" content="Professional Fullstack Developer specializing in Laravel, Next.js, React, WordPress, and modern web applications. Building fast, scalable, and responsive digital experiences.">
+  <meta name="keywords" content="Fullstack Developer, Laravel Developer, Next.js Developer, React Developer, WordPress Developer, Web Developer Portfolio, Frontend Developer, Backend Developer, Bangladesh Developer">
+  <meta name="author" content="Shuvro Deb">
+  <meta name="robots" content="index, follow"> 
+
+  <!-- Open Graph (Facebook, LinkedIn) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fullstack Developer Portfolio | Shuvro Deb">
+  <meta property="og:description" content="Explore projects built with Laravel, Next.js, and modern web technologies.">
+  <meta property="og:image" content="https://suvro.byethost24.com/preview.jpg">
+  <meta property="og:url" content="https://suvro.byethost24.com">
+  <meta property="og:site_name" content="Shuvro Deb's Portfolio">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fullstack Developer Portfolio">
+  <meta name="twitter:description" content="Laravel, Next.js, WordPress expert building modern web applications.">
+  <meta name="twitter:image" content="https://suvro.byethost24.com/preview.jpg">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Geist', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            tw: {
+              dark: '#263B68',
+              darkAlt: '#304878',
+              darkCard: '#3A5485',
+              darkBorder: '#536B98',
+              mint: '#C7D2FE',
+              mintHover: '#A5B4FC',
+              mintSoft: '#F0F3FF',
+              text: '#24324B',
+              muted: '#64748B',
+              border: '#E2E8F2',
+              surface: '#F8FAFF',
+              pink: '#E9B8F5',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html{
+      scroll-behavior: smooth;text-rendering: optimizeLegibility;
+    }
+    body {
+      font-family: 'Geist', sans-serif;
+      color: #0F1713;
+      background-color: #FFFFFF;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Architectural vertical guide rails matching the screenshot */
+    .guide-rails-light {
+      background-image: linear-gradient(
+        to right,
+        transparent 0,
+        transparent calc(50% - 560px),
+        rgba(15, 23, 19, 0.06) calc(50% - 560px),
+        rgba(15, 23, 19, 0.06) calc(50% - 559px),
+        transparent calc(50% - 559px),
+        transparent calc(50% + 559px),
+        rgba(15, 23, 19, 0.06) calc(50% + 559px),
+        rgba(15, 23, 19, 0.06) calc(50% + 560px),
+        transparent calc(50% + 560px)
+      );
+    }
+
+    .guide-rails-dark {
+      background-image: linear-gradient(
+        to right,
+        transparent 0,
+        transparent calc(50% - 560px),
+        rgba(255, 255, 255, 0.07) calc(50% - 560px),
+        rgba(255, 255, 255, 0.07) calc(50% - 559px),
+        transparent calc(50% - 559px),
+        transparent calc(50% + 559px),
+        rgba(255, 255, 255, 0.07) calc(50% + 559px),
+        rgba(255, 255, 255, 0.07) calc(50% + 560px),
+        transparent calc(50% + 560px)
+      );
+    }
+
+    /* Subtle integration grid pattern */
+    .integration-grid-bg {
+      background-size: 36px 36px;
+      background-image:
+        linear-gradient(to right, rgba(15, 23, 19, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 19, 0.045) 1px, transparent 1px);
+    }
+
+    .tab-panel {
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    @keyframes pulseMap {
+      0%, 100% { opacity: 0.9; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.03); }
+    }
+    .ca-highlight {
+      transform-origin: 215px 155px;
+      animation: pulseMap 3.5s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="overflow-x-hidden"> 
+
+  <!-- HERO & NAVBAR WRAPPER -->
+  <header id="top" class="bg-tw-dark text-white guide-rails-dark relative">
+    <!-- NAVIGATION -->
+    <nav class="max-w-[1120px] mx-auto px-6 h-16 flex items-center justify-between border-b border-white/[0.07]">
+      <div class="flex items-center gap-9 grow">
+        <!-- Brand Logo -->
+        <a href="#top" class="flex items-center gap-2.5 text-white font-semibold text-[17px] tracking-tight">
+          <img src="https://res.cloudinary.com/disivcuqr/image/upload/v1774776732/sd-logo_nvlz4t.png" alt="logo" class="w-auto h-7 md:h-8 lg:h-8 brightness-0 invert">
+        </a>
+
+        <!-- Desktop Links -->
+        <div class="hidden md:flex items-center justify-center gap-7 text-[13px] text-white/75 font-medium mx-auto"> 
+          <a href="#work-journey" class="hover:text-white transition">Work Journey</a>
+          <a href="#projects" class="hover:text-white transition">Projects</a>
+          <a href="#stacks" class="hover:text-white transition">Stacks</a> 
+        </div>
+      </div>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-3"> 
+        <a href="#contact" class="px-4 py-1.5 text-[12px] font-semibold bg-white text-tw-dark rounded hover:bg-white/90 transition shadow-sm">
+          Contact Me
+        </a>
+      </div>
+    </nav>
+
+    <!-- HERO CONTENT -->
+    <div class="max-w-[1120px] mx-auto px-6 pt-16 pb-14 text-center">
+      <h1 class="text-[36px] sm:text-[48px] font-semibold tracking-[-0.03em] leading-[1.12] text-white max-w-[550px] mx-auto">
+        I build digital experiences that matter
+      </h1>
+      <p class="mt-4 text-[14px] sm:text-[15px] text-white/70 max-w-[490px] mx-auto leading-[1.6]">
+        Fullstack developer with 6+ years of experience crafting scalable web applications using Laravel, Next.js, WordPress, and modern frontend technologies.
+      </p>
+      <div class="mt-7 flex items-center justify-center">
+        <a href="#contact" class="px-5 py-2.5 bg-white text-tw-dark text-[13px] font-semibold rounded shadow-sm hover:bg-tw-mint hover:text-tw-dark transition">
+          Contact Me
+        </a>
+      </div>
+
+      <!-- DASHBOARD UI MOCKUP -->
+      <div class="mt-12 max-w-[940px] mx-auto rounded-xl border border-white/15 bg-[#304675] shadow-[0_28px_80px_rgba(0,0,0,0.25)] overflow-hidden text-left">
+        <!-- Window Top Chrome -->
+        <div class="px-4 py-2.5 bg-[#22365F] border-b border-white/10 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-white/15"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-white/15"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-white/15"></span>
+            <span class="ml-3 text-[11px] font-medium text-white/55">Shuvro Deb &bull; Full-Stack Workspace</span>
+          </div>
+          <div class="flex items-center gap-3 text-[11px] text-white/50">
+            <span class="px-2 py-0.5 rounded bg-tw-mint/15 text-tw-mint font-medium">Available</span>
+            <span>2026</span>
+          </div>
+        </div>
+
+        <!-- Dashboard Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          <!-- Left Sidebar Widgets -->
+          <div class="lg:col-span-3 border-b lg:border-b-0 lg:border-r border-white/10 p-4 flex flex-col justify-between bg-[#293F6B]">
+            <div>
+              <div class="text-[10px] uppercase tracking-wider text-white/45 font-semibold mb-2">Core Stack</div>
+              <div class="p-3 rounded-lg bg-white/[0.04] border border-white/10 mb-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-[12px] font-semibold text-white">Laravel &amp; Next.js</span>
+                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-tw-mint/20 text-tw-mint font-semibold">Primary</span>
+                </div>
+                <div class="mt-2 text-[11px] text-white/60">REST APIs &amp; Full-Stack Apps</div>
+                <div class="mt-2 w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+                  <div class="h-full bg-tw-mint rounded-full" style="width: 100%"></div>
+                </div>
+              </div>
+
+              <div class="space-y-2">
+                <div class="p-2.5 rounded-lg bg-white/[0.02] border border-white/[0.06]">
+                  <div class="flex justify-between text-[11px]">
+                    <span class="text-white/85 font-medium">WordPress &amp; PHP 8+</span>
+                    <span class="text-white/50">95%</span>
+                  </div>
+                  <div class="mt-1.5 w-full h-1 bg-white/10 rounded-full">
+                    <div class="h-full bg-indigo-300/70 rounded-full" style="width: 95%"></div>
+                  </div>
+                </div>
+                <div class="p-2.5 rounded-lg bg-white/[0.02] border border-white/[0.06]">
+                  <div class="flex justify-between text-[11px]">
+                    <span class="text-white/85 font-medium">React Native &amp; Expo</span>
+                    <span class="text-white/50">82%</span>
+                  </div>
+                  <div class="mt-1.5 w-full h-1 bg-white/10 rounded-full">
+                    <div class="h-full bg-indigo-300/70 rounded-full" style="width: 82%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Mini Bar Chart -->
+            <div class="mt-5 pt-4 border-t border-white/10">
+              <div class="flex items-center justify-between text-[10px] text-white/50 mb-2">
+                <span>PageSpeed Boost</span>
+                <span class="text-tw-mint font-semibold">30% &rarr; 90%</span>
+              </div>
+              <div class="flex items-end gap-1.5 h-14">
+                <div class="flex-1 bg-white/10 rounded-t h-[30%]"></div>
+                <div class="flex-1 bg-white/10 rounded-t h-[45%]"></div>
+                <div class="flex-1 bg-white/10 rounded-t h-[58%]"></div>
+                <div class="flex-1 bg-white/15 rounded-t h-[70%]"></div>
+                <div class="flex-1 bg-white/20 rounded-t h-[82%]"></div>
+                <div class="flex-1 bg-tw-mint rounded-t h-[92%]"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Center Full-Stack Architecture Diagram -->
+          <div class="lg:col-span-6 p-5 relative flex flex-col justify-between min-h-[300px] bg-gradient-to-b from-[#354D7D] to-[#22365F]">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-white/75 font-medium">End-to-End Delivery Pipeline</span>
+              <span class="text-white/45">Web &bull; Mobile &bull; Cloud</span>
+            </div>
+
+            <!-- Stylized Architecture Flow SVG -->
+            <div class="my-auto py-3 flex items-center justify-center">
+              <svg viewBox="0 0 560 280" class="w-full max-w-[440px] h-auto" fill="none">
+                <!-- Background Grid -->
+                <line x1="20" y1="60" x2="540" y2="60" stroke="rgba(255,255,255,0.04)" />
+                <line x1="20" y1="140" x2="540" y2="140" stroke="rgba(255,255,255,0.04)" />
+                <line x1="20" y1="220" x2="540" y2="220" stroke="rgba(255,255,255,0.04)" />
+                <line x1="140" y1="10" x2="140" y2="270" stroke="rgba(255,255,255,0.04)" />
+                <line x1="280" y1="10" x2="280" y2="270" stroke="rgba(255,255,255,0.04)" />
+                <line x1="420" y1="10" x2="420" y2="270" stroke="rgba(255,255,255,0.04)" />
+
+                <!-- Connector Lines -->
+                <path d="M168 78 L226 122" stroke="#8195C2" stroke-width="1.5" stroke-dasharray="4 4"/>
+                <path d="M168 140 L220 140" stroke="#C7D2FE" stroke-width="1.8"/>
+                <path d="M168 202 L226 158" stroke="#8195C2" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+                <path d="M340 122 L392 78" stroke="#8195C2" stroke-width="1.5" stroke-dasharray="4 4"/>
+                <path d="M340 140 L392 140" stroke="#C7D2FE" stroke-width="1.8"/>
+                <path d="M340 158 L392 202" stroke="#8195C2" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+                <!-- Left Nodes: Frontend & Mobile -->
+                <g transform="translate(46, 56)">
+                  <rect width="122" height="44" rx="8" fill="#435D8D" stroke="#8195C2" stroke-width="1.2"/>
+                  <text x="14" y="20" fill="#FFFFFF" font-size="10" font-weight="600" font-family="Inter, sans-serif">React &amp; Next.js</text>
+                  <text x="14" y="34" fill="rgba(255,255,255,0.55)" font-size="8.5" font-family="Inter, sans-serif">TypeScript &bull; Tailwind</text>
+                </g>
+
+                <g transform="translate(46, 118)">
+                  <rect width="122" height="44" rx="8" fill="#435D8D" stroke="#C7D2FE" stroke-width="1.3"/>
+                  <text x="14" y="20" fill="#FFFFFF" font-size="10" font-weight="600" font-family="Inter, sans-serif">WordPress UI</text>
+                  <text x="14" y="34" fill="#C7D2FE" font-size="8.5" font-family="Inter, sans-serif">Custom Themes &bull; BS5</text>
+                </g>
+
+                <g transform="translate(46, 180)">
+                  <rect width="122" height="44" rx="8" fill="#435D8D" stroke="#8195C2" stroke-width="1.2"/>
+                  <text x="14" y="20" fill="#FFFFFF" font-size="10" font-weight="600" font-family="Inter, sans-serif">Mobile Apps</text>
+                  <text x="14" y="34" fill="rgba(255,255,255,0.55)" font-size="8.5" font-family="Inter, sans-serif">React Native &bull; Expo</text>
+                </g>
+
+                <!-- Center Core Node -->
+                <g transform="translate(220, 106)">
+                  <rect width="120" height="68" rx="10" fill="#20335A" stroke="#C7D2FE" stroke-width="1.6"/>
+                  <circle cx="16" cy="18" r="3.5" fill="#C7D2FE"/>
+                  <text x="26" y="21" fill="#C7D2FE" font-size="9" font-weight="600" font-family="Inter, sans-serif">CORE API</text>
+                  <text x="14" y="40" fill="#FFFFFF" font-size="11" font-weight="700" font-family="Inter, sans-serif">PHP &amp; Laravel</text>
+                  <text x="14" y="55" fill="rgba(255,255,255,0.6)" font-size="8.5" font-family="Inter, sans-serif">Auth &bull; Webhooks &bull; PDF</text>
+                </g>
+
+                <!-- Right Nodes: Data & Infrastructure -->
+                <g transform="translate(392, 56)">
+                  <rect width="122" height="44" rx="8" fill="#435D8D" stroke="#8195C2" stroke-width="1.2"/>
+                  <text x="14" y="20" fill="#FFFFFF" font-size="10" font-weight="600" font-family="Inter, sans-serif">Databases</text>
+                  <text x="14" y="34" fill="rgba(255,255,255,0.55)" font-size="8.5" font-family="Inter, sans-serif">MySQL &bull; PostgreSQL</text>
+                </g>
+
+                <g transform="translate(392, 118)">
+                  <rect width="122" height="44" rx="8" fill="#435D8D" stroke="#C7D2FE" stroke-width="1.3"/>
+                  <text x="14" y="20" fill="#FFFFFF" font-size="10" font-weight="600" font-family="Inter, sans-serif">Edge &amp; Cloud</text>
+                  <text x="14" y="34" fill="#C7D2FE" font-size="8.5" font-family="Inter, sans-serif">Cloudflare &bull; Vercel</text>
+                </g>
+
+                <g transform="translate(392, 180)">
+                  <rect width="122" height="44" rx="8" fill="#435D8D" stroke="#8195C2" stroke-width="1.2"/>
+                  <text x="14" y="20" fill="#FFFFFF" font-size="10" font-weight="600" font-family="Inter, sans-serif">Integrations</text>
+                  <text x="14" y="34" fill="rgba(255,255,255,0.55)" font-size="8.5" font-family="Inter, sans-serif">Cloudinary &bull; n8n</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Legend Footer -->
+            <div class="flex items-center justify-between text-[10px] text-white/50 pt-2 border-t border-white/10">
+              <div class="flex items-center gap-4">
+                <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-tw-mint"></span> Production Ready</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-indigo-400"></span> Full-Stack</span>
+              </div>
+              <span>Bangladesh &bull; Remote</span>
+            </div>
+          </div>
+
+          <!-- Right Recent Projects Panel -->
+          <div class="lg:col-span-3 border-t lg:border-t-0 lg:border-l border-white/10 p-4 bg-[#293F6B] flex flex-col justify-between">
+            <div>
+              <div class="text-[10px] uppercase tracking-wider text-white/45 font-semibold mb-2">Recent Builds</div>
+              <div class="space-y-2.5">
+                <div class="p-2.5 rounded-lg bg-white/[0.04] border border-white/10">
+                  <div class="flex items-center justify-between text-[11px]">
+                    <span class="font-medium text-white">Wholesale App</span>
+                    <span class="text-tw-mint text-[10px]">Live</span>
+                  </div>
+                  <div class="mt-1 text-[10px] text-white/50">Laravel API + Next.js</div>
+                </div>
+                <div class="p-2.5 rounded-lg bg-white/[0.04] border border-white/10">
+                  <div class="flex items-center justify-between text-[11px]">
+                    <span class="font-medium text-white">Prescription Hub</span>
+                    <span class="text-tw-mint text-[10px]">Deployed</span>
+                  </div>
+                  <div class="mt-1 text-[10px] text-white/50">Next.js 16 + Zustand</div>
+                </div>
+                <div class="p-2.5 rounded-lg bg-white/[0.04] border border-white/10">
+                  <div class="flex items-center justify-between text-[11px]">
+                    <span class="font-medium text-white">Building Material</span>
+                    <span class="text-amber-300 text-[10px]">In Build</span>
+                  </div>
+                  <div class="mt-1 text-[10px] text-white/50">WP 7.1+ &bull; PHP 8.1+</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-5 p-3 rounded-lg bg-tw-mint/10 border border-tw-mint/25">
+              <div class="text-[10px] text-tw-mint font-semibold">100% On-Time Delivery</div>
+              <div class="text-[10px] text-white/65 mt-0.5 leading-relaxed">Clean code, fast Core Web Vitals, and reliable deployment.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LOGO STRIP -->
+      <div class="mt-14 pt-6">
+        <p class="text-[11px] text-white/50 font-medium tracking-wide">
+          Tools and technologies I use daily to bring ideas to life 
+        </p>
+        <div class="mt-5 max-w-[820px] mx-auto grid grid-cols-2 sm:grid-cols-4 border border-white/10 rounded-lg overflow-hidden divide-x divide-y divide-white/10 bg-white/[0.02]">
+          <div class="py-3.5 px-4 flex items-center justify-center text-white/75 font-semibold text-[13px] tracking-tight">
+            <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-white/60"></span> PHP 8+</span>
+          </div>
+          <div class="py-3.5 px-4 flex items-center justify-center text-white/75 font-semibold text-[13px] tracking-tight">
+            <span>Laravel</span>
+          </div>
+          <div class="py-3.5 px-4 flex items-center justify-center text-white/75 font-semibold text-[13px] tracking-tight">
+            <span>WordPress</span>
+          </div>
+          <div class="py-3.5 px-4 flex items-center justify-center text-white/75 font-semibold text-[13px] tracking-tight">
+            <span>JavaScript</span>
+          </div>
+          <div class="py-3.5 px-4 flex items-center justify-center text-white/75 font-semibold text-[13px] tracking-tight">
+            <span>React</span>
+          </div>
+          <div class="py-3.5 px-4 flex items-center justify-center text-white/75 font-semibold text-[13px] tracking-tight">
+            <span>Next.js</span>
+          </div>
+          <div class="py-3.5 px-4 flex items-center justify-center text-white/75 font-semibold text-[13px] tracking-tight">
+            <span>React Native</span>
+          </div>
+          <div class="py-3.5 px-4 flex items-center justify-center text-white/75 font-semibold text-[13px] tracking-tight">
+            <span>Tailwind CSS</span>
+          </div>
+          <div class="py-3.5 px-4 flex items-center justify-center text-white/75 font-semibold text-[13px] tracking-tight">
+            <span>Bootstrap 5</span>
+          </div>
+          <div class="py-3.5 px-4 flex items-center justify-center text-white/75 font-semibold text-[13px] tracking-tight">
+            <span>MySQL</span>
+          </div>
+          <div class="py-3.5 px-4 flex items-center justify-center text-white/75 font-semibold text-[13px] tracking-tight">
+            <span>PostgreSQL</span>
+          </div>
+          <div class="py-3.5 px-4 flex items-center justify-center text-white/75 font-semibold text-[13px] tracking-tight">
+            <span>REST APIs</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  
+  <!-- SECTION 2: WORK JOURNEY -->
+  <section id="work-journey" class="py-24 px-6 bg-white guide-rails-light border-b border-tw-border">
+    <div class="max-w-[1000px] mx-auto">
+      <!-- Section heading -->
+     <div class="text-center max-w-[600px] mx-auto">
+        <span class="inline-flex items-center gap-2 rounded-full border border-indigo-100 bg-indigo-50 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-indigo-700">
+          <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+          Experience
+        </span>
+
+        <h2 class="mt-4 text-[28px] sm:text-[34px] font-semibold tracking-[-0.025em] text-tw-text">
+          Career &amp; Engineering Timeline
+        </h2>
+        <p class="mt-3 text-sm md:text-base text-tw-muted leading-[1.7]">
+          From crafting responsive frontend interfaces to architecting scalable Laravel, WordPress, and Next.js applications—delivering APIs, custom themes, mobile apps, and speed optimizations for clients worldwide.
+        </p>
+      </div>
+
+      <!-- Experience cards -->
+      <div class="mt-14 grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- Card 1 -->
+        <article class="group flex flex-col rounded-2xl border border-tw-border bg-white p-4 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-indigo-100/60">
+          <div class="relative h-[210px] rounded-xl bg-[#F0F3FF] border border-indigo-100 p-4 flex flex-col justify-center overflow-hidden">
+            <!-- Decorative background -->
+            <div class="absolute -top-8 -right-8 w-28 h-28 rounded-full bg-indigo-200/40 blur-2xl"></div>
+
+            <div class="relative bg-white rounded-xl border border-indigo-100 shadow-sm p-3 text-[11px]">
+              <div class="flex items-center justify-between pb-2.5 border-b border-tw-border">
+                <span class="font-semibold text-tw-text">2022 — Present</span>
+                <span class="inline-flex items-center gap-1.5 text-[10px] px-2 py-1 rounded-full bg-indigo-50 text-indigo-700 font-medium">
+                  <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+                  Current
+                </span>
+              </div>
+
+              <div class="mt-3 space-y-3">
+                <div>
+                  <div class="flex items-center justify-between">
+                    <span class="text-tw-text font-medium">On-Time Delivery</span>
+                    <span class="text-[10px] px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-medium">
+                      5+ Projects
+                    </span>
+                  </div>
+                  <div class="mt-2 w-full h-1.5 bg-indigo-50 rounded-full overflow-hidden">
+                    <div class="h-full bg-tw-dark rounded-full w-[100%]"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex items-center justify-between">
+                    <span class="text-tw-muted">Career Growth Pace</span>
+                    <span class="text-tw-text font-medium">1–1.5 yrs</span>
+                  </div>
+                  <div class="mt-2 w-full h-1.5 bg-indigo-50 rounded-full overflow-hidden">
+                    <div class="h-full bg-indigo-400 rounded-full w-[90%]"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="px-1 pt-5 pb-2">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+              <span class="text-[10px] font-semibold uppercase tracking-wider text-indigo-700">
+                2022 — Present
+              </span>
+            </div>
+
+            <h3 class="mt-3 text-[16px] font-semibold text-tw-text">
+              Senior Fullstack Developer
+            </h3>
+
+            <p class="mt-2 text-[12.5px] text-tw-muted leading-[1.7]">
+              Freelance / Remote — Leading end-to-end web apps with Laravel
+              backends, Next.js frontends, Tailwind CSS, and AWS.
+            </p>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="group flex flex-col rounded-2xl border border-tw-border bg-white p-4 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-indigo-100/60">
+          <div class="relative h-[210px] rounded-xl bg-[#F3F5FF] border border-indigo-100 p-4 flex flex-col justify-center overflow-hidden">
+            <div class="absolute -bottom-10 -left-8 w-28 h-28 rounded-full bg-indigo-200/40 blur-2xl"></div>
+
+            <div class="relative bg-white rounded-xl border border-indigo-100 shadow-sm overflow-hidden text-[11px]">
+              <div class="bg-[#3A5282] text-white px-3 py-2.5 flex items-center justify-between text-[10px]">
+                <span class="font-medium">Tech Solutions Inc.</span>
+                <span class="text-indigo-200">2020 — 2022</span>
+              </div>
+
+              <div class="p-3 space-y-3">
+                <div class="flex justify-between gap-2 text-tw-muted">
+                  <span>WordPress &amp; Laravel Builds</span>
+                  <span class="text-tw-text font-medium">20+ Projects</span>
+                </div>
+
+                <div class="flex justify-between gap-2 text-tw-muted">
+                  <span>Junior Developers Mentored</span>
+                  <span class="text-indigo-700 font-medium">3 Devs</span>
+                </div>
+
+                <div class="pt-2.5 border-t border-tw-border flex justify-between gap-2 font-semibold text-tw-text">
+                  <span>Stack</span>
+                  <span>PHP · MySQL · APIs</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="px-1 pt-5 pb-2">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
+              <span class="text-[10px] font-semibold uppercase tracking-wider text-indigo-700">
+                2020 — 2022
+              </span>
+            </div>
+
+            <h3 class="mt-3 text-[16px] font-semibold text-tw-text">
+              Fullstack Developer
+            </h3>
+
+            <p class="mt-2 text-[12.5px] text-tw-muted leading-[1.7]">
+              Built e-commerce and SaaS platforms, RESTful APIs, payment
+              integrations, and custom themes while mentoring junior devs.
+            </p>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="group flex flex-col rounded-2xl border border-tw-border bg-white p-4 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-indigo-100/60">
+          <div class="relative h-[210px] rounded-xl bg-[#F5F7FF] border border-indigo-100 p-4 flex flex-col justify-center overflow-hidden">
+            <div class="absolute -top-8 -left-8 w-28 h-28 rounded-full bg-indigo-200/40 blur-2xl"></div>
+
+            <div class="relative grid grid-cols-2 gap-2.5 text-[10.5px]">
+              <div class="bg-white rounded-xl border border-indigo-100 shadow-sm p-2.5 space-y-2">
+                <div class="font-semibold text-tw-text">Core Stack</div>
+
+                <div class="p-1.5 rounded bg-indigo-50/70 flex justify-between gap-1">
+                  <span>HTML/CSS</span>
+                  <span class="text-indigo-700 font-medium">UI</span>
+                </div>
+
+                <div class="p-1.5 rounded bg-indigo-50/70 flex justify-between gap-1">
+                  <span>Bootstrap</span>
+                  <span class="text-indigo-700 font-medium">Grid</span>
+                </div>
+
+                <div class="p-1.5 rounded bg-indigo-50/70 flex justify-between gap-1">
+                  <span>jQuery/SASS</span>
+                  <span class="text-indigo-700 font-medium">Code</span>
+                </div>
+              </div>
+
+              <div class="bg-white rounded-xl border border-indigo-100 shadow-sm overflow-hidden flex flex-col justify-between">
+                <div class="bg-tw-dark text-white px-2.5 py-2 font-medium text-[10px]">
+                  2018 — 2020
+                </div>
+
+                <div class="p-2.5 space-y-1.5">
+                  <div class="text-tw-muted">
+                    Agency: <strong class="text-tw-text">Digital Agency Co.</strong>
+                  </div>
+                  <div class="text-tw-muted">
+                    Design: <span class="text-indigo-700 font-semibold">Figma to UI</span>
+                  </div>
+                </div>
+
+                <div class="bg-tw-mint text-tw-dark text-center py-1.5 font-semibold text-[10px]">
+                  Responsive Ready
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="px-1 pt-5 pb-2">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-indigo-300"></span>
+              <span class="text-[10px] font-semibold uppercase tracking-wider text-indigo-700">
+                2018 — 2020
+              </span>
+            </div>
+
+            <h3 class="mt-3 text-[16px] font-semibold text-tw-text">
+              Frontend Developer
+            </h3>
+
+            <p class="mt-2 text-[12.5px] text-tw-muted leading-[1.7]">
+              Crafted responsive websites and landing pages with HTML/CSS,
+              Bootstrap, jQuery, and SASS from Figma mockups.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- SECTION 3: ABOUT ME & SELECTED PROJECTS -->
+  <section
+    id="projects"
+    class="py-24 px-6 bg-[#F8FAFF] guide-rails-light border-b border-tw-border"
+  >
+    <div class="border-b border-tw-border pb-6">
+      <!-- Section heading -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 max-w-[1000px] mx-auto">
+        <div>
+          <span class="inline-flex items-center gap-2 rounded-full border border-indigo-100 bg-white px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-indigo-700">
+            <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+            About &amp; Selected Work
+          </span>
+  
+          <h2 class="mt-4 text-[28px] sm:text-[34px] font-semibold tracking-[-0.025em] leading-[1.15] text-tw-text">
+            Engineering reliable<br />
+            web &amp; mobile products
+          </h2>
+        </div>
+  
+        <p class="text-sm text-tw-muted max-w-[420px]">
+          I’m a fullstack web developer with over 6 years of hands-on experience designing and developing high-performance web applications—handling every layer from concept to deployment with clean, scalable code across Laravel and PHP backends, Next.js frontends, and WordPress solutions.
+        </p>
+      </div>
+
+    </div>
+    <div class="max-w-[1000px] mx-auto">
+
+      <!-- Interactive tabs and showcase -->
+      <div class="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+        <!-- Project tabs -->
+        <div class="lg:col-span-5 space-y-3" id="risk-tabs">
+
+          <button
+            type="button"
+            data-risk="0"
+            class="risk-btn w-full text-left p-4 rounded-xl border border-tw-border bg-tw-surface transition"
+          >
+            <div class="flex items-start gap-3">
+              <span class="risk-number w-8 h-8 shrink-0 rounded-lg bg-indigo-100 text-indigo-800 flex items-center justify-center text-[11px] font-bold">
+                01
+              </span>
+              <div>
+                <span class="text-[14px] font-semibold text-tw-text">
+                  Wholesale &amp; E-Commerce
+                </span>
+                <p class="mt-1.5 text-[12.5px] text-tw-muted leading-[1.6]">
+                  Wholesale e-commerce platform (Laravel 8.75 REST API + Next.js)
+                  and Zentra Commerce LLC WooCommerce storefront.
+                </p>
+              </div>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            data-risk="1"
+            class="risk-btn w-full text-left p-4 rounded-xl border border-transparent hover:bg-tw-surface/60 transition"
+          >
+            <div class="flex items-start gap-3">
+              <span class="risk-number w-8 h-8 shrink-0 rounded-lg bg-gray-100 text-tw-muted flex items-center justify-center text-[11px] font-bold">
+                02
+              </span>
+              <div>
+                <span class="text-[14px] font-semibold text-tw-text">
+                  Healthcare &amp; Management Systems
+                </span>
+                <p class="mt-1.5 text-[12.5px] text-tw-muted leading-[1.6]">
+                  Doctor Patient Prescription Hub (Next.js 16, TypeScript, Zustand),
+                  Laravel Hospital Management, and Medicare WP theme.
+                </p>
+              </div>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            data-risk="2"
+            class="risk-btn w-full text-left p-4 rounded-xl border border-transparent hover:bg-tw-surface/60 transition"
+          >
+            <div class="flex items-start gap-3">
+              <span class="risk-number w-8 h-8 shrink-0 rounded-lg bg-gray-100 text-tw-muted flex items-center justify-center text-[11px] font-bold">
+                03
+              </span>
+              <div>
+                <span class="text-[14px] font-semibold text-tw-text">
+                  Custom WordPress &amp; Portals
+                </span>
+                <p class="mt-1.5 text-[12.5px] text-tw-muted leading-[1.6]">
+                  Grand Building Material theme (WP 7.1+, PHP 8.1+, Bootstrap 5),
+                  Guidegrid Travel, and bilingual EN/BN news portal.
+                </p>
+              </div>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            data-risk="3"
+            class="risk-btn w-full text-left p-4 rounded-xl border border-transparent hover:bg-tw-surface/60 transition"
+          >
+            <div class="flex items-start gap-3">
+              <span class="risk-number w-8 h-8 shrink-0 rounded-lg bg-gray-100 text-tw-muted flex items-center justify-center text-[11px] font-bold">
+                04
+              </span>
+              <div>
+                <span class="text-[14px] font-semibold text-tw-text">
+                  Dashboards, Mobile &amp; Speed
+                </span>
+                <p class="mt-1.5 text-[12.5px] text-tw-muted leading-[1.6]">
+                  TreasuryOS-2 UI, Cinescope, stickersmash (Expo/React Native),
+                  mPDF Bangla ledgers, and 30% to 90% speed gains.
+                </p>
+              </div>
+            </div>
+          </button>
+        </div>
+
+        <!-- Showcase panel -->
+        <div class="lg:col-span-7">
+          <div class="rounded-2xl bg-tw-dark p-6 sm:p-10 min-h-[380px] flex flex-col justify-between relative overflow-hidden shadow-xl shadow-indigo-200/40">
+
+            <!-- Background accents -->
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(199,210,254,0.20),transparent_55%)]"></div>
+            <div class="absolute -bottom-20 -left-16 w-48 h-48 rounded-full bg-indigo-400/10 blur-3xl"></div>
+
+            <!-- Panel heading -->
+            <div class="relative z-10 flex items-center justify-between gap-4">
+              <div>
+                <div class="text-[10px] font-semibold uppercase tracking-[0.14em] text-indigo-200">
+                  Project Spotlight
+                </div>
+                <div class="mt-1 text-[12px] text-white/65">
+                  A closer look at selected work
+                </div>
+              </div>
+
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[10px] font-medium text-white/80">
+                <span class="w-1.5 h-1.5 rounded-full bg-tw-mint"></span>
+                Portfolio
+              </span>
+            </div>
+
+            <!-- Dynamic project card -->
+            <div class="relative z-10 py-8">
+              <div
+                id="risk-preview"
+                class="w-full max-w-[380px] mx-auto rounded-xl bg-[#3A5282] border border-white/15 p-5 text-white shadow-2xl"
+              >
+                <div class="flex items-center justify-between gap-3 pb-3 border-b border-white/10">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 shrink-0 rounded-full bg-tw-mint"></span>
+                    <span class="text-[12px] font-semibold" id="risk-card-title">
+                      Wholesale &amp; E-Commerce
+                    </span>
+                  </div>
+
+                  <span
+                    class="text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-white/75"
+                    id="risk-card-badge"
+                  >
+                    Featured
+                  </span>
+                </div>
+
+                <div class="mt-4 space-y-3 text-[12px]" id="risk-card-rows">
+                  <div class="flex items-center justify-between gap-3 py-1.5 border-b border-white/[0.06]">
+                    <span class="text-white/65">Wholesale Platform</span>
+                    <span class="font-mono text-white">Laravel 8.75 + Next.js</span>
+                  </div>
+
+                  <div class="flex items-center justify-between gap-3 py-1.5 border-b border-white/[0.06]">
+                    <span class="text-white/65">Live URL</span>
+                    <span class="text-white">wholesaleapp.html-5.me</span>
+                  </div>
+
+                  <div class="flex items-center justify-between gap-3 py-1.5 border-b border-white/[0.06]">
+                    <span class="text-white/65">WooCommerce Build</span>
+                    <span class="text-tw-mint font-semibold">Zentra Commerce LLC</span>
+                  </div>
+
+                  <div class="flex items-center justify-between gap-3 pt-1">
+                    <span class="text-white/65">Edge &amp; DNS</span>
+                    <span class="px-2 py-0.5 rounded bg-tw-mint/20 text-tw-mint text-[11px] font-semibold">
+                      Cloudflare + Astra
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel footer -->
+            <div class="relative z-10 flex items-center justify-between gap-4 border-t border-white/10 pt-4 text-[10px] text-white/55">
+              <span>Full-stack development</span>
+              <span>Built for real-world use</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section> 
+
+  <script>
+    (function () {
+      const data = [
+        {
+          title: 'Wholesale & E-Commerce',
+          badge: 'Featured',
+          rows: [
+            { label: 'Wholesale Platform', value: 'Laravel 8.75 + Next.js', mono: true, mint: false, pill: false },
+            { label: 'Live URL', value: 'wholesaleapp.html-5.me', mono: false, mint: false, pill: false },
+            { label: 'WooCommerce Build', value: 'Zentra Commerce LLC', mono: false, mint: true, pill: false },
+            { label: 'Edge & DNS', value: 'Cloudflare + Astra', mono: false, mint: false, pill: true }
+          ]
+        },
+        {
+          title: 'Healthcare & Management Systems',
+          badge: 'Full-Stack',
+          rows: [
+            { label: 'Prescription Hub', value: 'Next.js 16 + Zustand', mono: true, mint: false, pill: false },
+            { label: 'Live Demo', value: 'doc-patient-prescription-hub.vercel.app', mono: false, mint: false, pill: false },
+            { label: 'Hospital System', value: 'Laravel Role Dashboards', mono: false, mint: true, pill: false },
+            { label: 'WordPress Theme', value: 'Medicare WP', mono: false, mint: false, pill: true }
+          ]
+        },
+        {
+          title: 'Custom WordPress & Portals',
+          badge: 'PHP & WP',
+          rows: [
+            { label: 'Building Material Theme', value: 'WP 7.1+ · PHP 8.1+ · BS5', mono: true, mint: false, pill: false },
+            { label: 'Travel Platform', value: 'Guidegrid Travel', mono: false, mint: false, pill: false },
+            { label: 'News Portal', value: 'EN / বাংলা Laravel CMS', mono: false, mint: true, pill: false },
+            { label: 'Features', value: 'Slugs, SEO, View Counts', mono: false, mint: false, pill: true }
+          ]
+        },
+        {
+          title: 'Dashboards, Mobile & Speed',
+          badge: 'UI & Perf',
+          rows: [
+            { label: 'Treasury UI', value: 'TreasuryOS-2 (TS/shadcn)', mono: true, mint: false, pill: false },
+            { label: 'Mobile & Web App', value: 'stickersmash (Expo)', mono: false, mint: false, pill: false },
+            { label: 'Speed Optimization', value: '30% → 90% PageSpeed', mono: false, mint: true, pill: false },
+            { label: 'Tools & PDFs', value: 'mPDF Bangla · Cloudinary', mono: false, mint: false, pill: true }
+          ]
+        }
+      ];
+
+      const tabs = document.querySelectorAll('#risk-tabs .risk-btn');
+      const titleEl = document.getElementById('risk-card-title');
+      const badgeEl = document.getElementById('risk-card-badge');
+      const rowsEl = document.getElementById('risk-card-rows');
+
+      tabs.forEach((btn, idx) => {
+        btn.addEventListener('click', () => {
+          tabs.forEach((tab, tabIdx) => {
+            const number = tab.querySelector('.risk-number');
+            const isActive = tabIdx === idx;
+
+            tab.setAttribute('aria-pressed', String(isActive));
+
+            if (isActive) {
+              tab.classList.add('border-tw-border', 'bg-tw-surface', 'shadow-sm');
+              tab.classList.remove('border-transparent', 'hover:bg-tw-surface/70', 'hover:border-tw-border/70');
+
+              if (number) {
+                number.classList.add('bg-tw-dark', 'text-white');
+                number.classList.remove('bg-indigo-50', 'text-indigo-800');
+              }
+            } else {
+              tab.classList.remove('border-tw-border', 'bg-tw-surface', 'shadow-sm');
+              tab.classList.add('border-transparent', 'hover:bg-tw-surface/70', 'hover:border-tw-border/70');
+
+              if (number) {
+                number.classList.remove('bg-tw-dark', 'text-white');
+                number.classList.add('bg-indigo-50', 'text-indigo-800');
+              }
+            }
+          });
+
+          const item = data[idx];
+          if (!item || !titleEl || !badgeEl || !rowsEl) return;
+
+          titleEl.textContent = item.title;
+          badgeEl.textContent = item.badge;
+
+          rowsEl.innerHTML = item.rows.map((row, rowIdx) => {
+            const borderClass = rowIdx < item.rows.length - 1
+              ? 'border-b border-white/10 py-2'
+              : 'pt-2';
+
+            let valueHtml = `<span class="max-w-[58%] truncate text-right text-white">${row.value}</span>`;
+
+            if (row.pill) {
+              valueHtml = `<span class="max-w-[58%] truncate rounded-md bg-tw-mint/20 px-2 py-1 text-right text-[10px] font-semibold text-tw-mint">${row.value}</span>`;
+            } else if (row.mint) {
+              valueHtml = `<span class="max-w-[58%] truncate text-right font-semibold text-tw-mint">${row.value}</span>`;
+            } else if (row.mono) {
+              valueHtml = `<span class="max-w-[58%] truncate text-right font-mono text-white">${row.value}</span>`;
+            }
+
+            return `
+              <div class="flex items-center justify-between gap-3 ${borderClass}">
+                <span class="shrink-0 text-white/60">${row.label}</span>
+                ${valueHtml}
+              </div>
+            `;
+          }).join('');
+        });
+      });
+    })();
+  </script>
+ 
+
+  <!-- SECTION 5: INTEGRATIONS & STACK -->
+  <section id="stacks" class="py-24 px-6 bg-white guide-rails-light border-b border-tw-border">
+    <div class="max-w-[1000px] mx-auto">
+      <div class="max-w-[540px]">
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-tw-muted">Integrations &amp; Stack</span>
+        <h2 class="mt-2 text-[28px] sm:text-[34px] font-semibold tracking-[-0.025em] leading-[1.15] text-tw-text">
+          Connect databases, APIs,<br />and cloud infrastructure.
+        </h2>
+        <p class="mt-3 text-[13px] text-tw-muted leading-[1.6]">
+          Wire up relational databases, media storage, webhooks, and edge deployments into cohesive full-stack applications.
+        </p>
+      </div>
+
+      <!-- Visual Hub Diagram -->
+      <div class="mt-12 rounded-2xl border border-tw-border integration-grid-bg p-8 sm:p-12 relative overflow-hidden">
+        <div class="max-w-[680px] mx-auto grid grid-cols-5 gap-4 sm:gap-6 items-center justify-items-center">
+          <!-- Left Nodes -->
+          <div class="space-y-6">
+            <div class="h-9 px-2 rounded-lg bg-white border border-tw-border shadow-xs flex items-center justify-center text-[11px] font-bold text-indigo-600">MySQL</div>
+            <div class="h-9 px-2 rounded-lg bg-white border border-tw-border shadow-xs flex items-center justify-center text-[11px] font-bold text-emerald-600">Postgres</div>
+          </div>
+
+          <!-- Inner Left Nodes -->
+          <div class="space-y-8">
+            <div class="h-9 px-2 rounded-lg bg-white border border-tw-border shadow-xs flex items-center justify-center text-[11px] font-bold text-sky-600">Aiven</div>
+            <div class="h-9 px-2 rounded-lg bg-white border border-tw-border shadow-xs flex items-center justify-center text-[11px] font-bold text-slate-800">Prisma</div>
+            <div class="h-9 px-2 rounded-lg bg-white border border-tw-border shadow-xs flex items-center justify-center text-[11px] font-bold text-orange-600">Cloudflare</div>
+          </div>
+
+          <!-- Center Hub -->
+          <div class="relative flex items-center justify-center">
+            <div class="w-20 h-20 rounded-2xl bg-white border-2 border-tw-dark shadow-lg flex items-center justify-center">
+              <img src="https://res.cloudinary.com/disivcuqr/image/upload/v1774776732/sd-logo_nvlz4t.png" alt="logo" class="w-auto h-7 md:h-8 lg:h-8">
+            </div>
+          </div>
+
+          <!-- Inner Right Nodes -->
+          <div class="space-y-8">
+            <div class="h-9 px-2 rounded-lg bg-white border border-tw-border shadow-xs flex items-center justify-center text-[11px] font-bold text-blue-600">Vercel</div>
+            <div class="h-9 px-2 rounded-lg bg-white border border-tw-border shadow-xs flex items-center justify-center text-[11px] font-bold text-cyan-600">n8n</div>
+            <div class="h-9 px-2 rounded-lg bg-white border border-tw-border shadow-xs flex items-center justify-center text-[11px] font-bold text-purple-600">mPDF</div>
+          </div>
+
+          <!-- Right Nodes -->
+          <div class="space-y-6">
+            <div class="h-9 px-2 rounded-lg bg-white border border-tw-border shadow-xs flex items-center justify-center text-[11px] font-bold text-rose-600">Maps</div>
+            <div class="h-9 px-2 rounded-lg bg-white border border-tw-border shadow-xs flex items-center justify-center text-[11px] font-bold text-amber-600">Mailer</div>
+          </div>
+        </div>
+
+        <!-- 3 Stack Category Columns -->
+        <div class="mt-12 pt-8 border-t border-tw-border bg-white/90 backdrop-blur-xs rounded-xl grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-tw-border">
+          <div class="p-6 text-center">
+            <h3 class="text-[14px] font-semibold text-tw-text">Databases &amp; Storage</h3>
+            <p class="mt-1.5 text-[12px] text-tw-muted leading-relaxed">
+              Manage relational schemas, cloud DBs, ORM queries, and media assets cleanly.
+            </p>
+            <div class="mt-4 flex flex-wrap items-center justify-center gap-2 text-[11px] font-semibold text-tw-text/80">
+              <span class="px-2 py-1 rounded bg-tw-surface border border-tw-border">MySQL</span>
+              <span class="px-2 py-1 rounded bg-tw-surface border border-tw-border">PostgreSQL</span>
+              <span class="px-2 py-1 rounded bg-tw-surface border border-tw-border">Prisma</span>
+              <span class="px-2 py-1 rounded bg-tw-surface border border-tw-border">Aiven</span>
+              <span class="px-2 py-1 rounded bg-tw-surface border border-tw-border">Cloudinary</span>
+            </div>
+          </div>
+
+          <div class="p-6 text-center">
+            <h3 class="text-[14px] font-semibold text-tw-text">APIs &amp; Automation</h3>
+            <p class="mt-1.5 text-[12px] text-tw-muted leading-[1.55]">
+              Integrate REST endpoints, webhooks, maps, email delivery, and PDF reports.
+            </p>
+            <div class="mt-4 flex flex-wrap items-center justify-center gap-2 text-[11px] font-semibold text-tw-text/80">
+              <span class="px-2 py-1 rounded bg-tw-surface border border-tw-border">REST APIs</span>
+              <span class="px-2 py-1 rounded bg-tw-surface border border-tw-border">n8n</span>
+              <span class="px-2 py-1 rounded bg-tw-surface border border-tw-border">Google Maps</span>
+              <span class="px-2 py-1 rounded bg-tw-surface border border-tw-border">PHPMailer</span>
+              <span class="px-2 py-1 rounded bg-tw-surface border border-tw-border">mPDF</span>
+            </div>
+          </div>
+
+          <div class="p-6 text-center">
+            <h3 class="text-[14px] font-semibold text-tw-text">Hosting &amp; Delivery</h3>
+            <p class="mt-1.5 text-[12px] text-tw-muted leading-[1.55]">
+              Deploy production apps across edge networks, serverless hosts, and cPanel.
+            </p>
+            <div class="mt-4 flex flex-wrap items-center justify-center gap-2 text-[11px] font-semibold text-tw-text/80">
+              <span class="px-2 py-1 rounded bg-tw-surface border border-tw-border">Cloudflare</span>
+              <span class="px-2 py-1 rounded bg-tw-surface border border-tw-border">Vercel</span>
+              <span class="px-2 py-1 rounded bg-tw-surface border border-tw-border">Netlify</span>
+              <span class="px-2 py-1 rounded bg-tw-surface border border-tw-border">cPanel</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: CONTACT CTA -->
+  <section id="contact" class="py-24 px-6 bg-white guide-rails-light">
+    <div class="max-w-[1000px] mx-auto">
+      <div class="relative rounded-xl border border-gray-300 bg-gray-900 overflow-hidden px-7 py-10 sm:px-12 sm:py-12 shadow-sm">
+        <!-- Decorative Dot-Matrix Accent on Right -->
+        <div aria-hidden="true" class="hidden sm:flex flex-col justify-between gap-2.5 absolute right-8 top-1/2 -translate-y-1/2 opacity-45 pointer-events-none select-none">
+          <div class="flex items-center justify-end gap-1.5">
+            <span class="w-1 h-1 rounded-xs bg-gray-400"></span>
+            <span class="w-1.5 h-1 rounded-xs bg-gray-400"></span>
+            <span class="w-2 h-1 rounded-xs bg-gray-300"></span>
+            <span class="w-3 h-1 rounded-xs bg-gray-200"></span>
+            <span class="w-4 h-1 rounded-xs bg-white"></span>
+          </div>
+          <div class="flex items-center justify-end gap-1.5">
+            <span class="w-1.5 h-1 rounded-xs bg-gray-400"></span>
+            <span class="w-2 h-1 rounded-xs bg-gray-300"></span>
+            <span class="w-3 h-1 rounded-xs bg-gray-200"></span>
+            <span class="w-4 h-1 rounded-xs bg-gray-100"></span>
+            <span class="w-5 h-1 rounded-xs bg-white"></span>
+          </div>
+          <div class="flex items-center justify-end gap-1.5">
+            <span class="w-1 h-1 rounded-xs bg-gray-500"></span>
+            <span class="w-2 h-1 rounded-xs bg-gray-400"></span>
+            <span class="w-2.5 h-1 rounded-xs bg-gray-300"></span>
+            <span class="w-4 h-1 rounded-xs bg-gray-200"></span>
+            <span class="w-3 h-1 rounded-xs bg-gray-100"></span>
+          </div>
+          <div class="flex items-center justify-end gap-1.5">
+            <span class="w-1.5 h-1 rounded-xs bg-gray-400"></span>
+            <span class="w-2.5 h-1 rounded-xs bg-gray-300"></span>
+            <span class="w-3.5 h-1 rounded-xs bg-gray-200"></span>
+            <span class="w-5 h-1 rounded-xs bg-white"></span>
+            <span class="w-2 h-1 rounded-xs bg-gray-300"></span>
+          </div>
+          <div class="flex items-center justify-end gap-1.5">
+            <span class="w-2 h-1 rounded-xs bg-gray-400"></span>
+            <span class="w-3 h-1 rounded-xs bg-gray-300"></span>
+            <span class="w-4 h-1 rounded-xs bg-gray-200"></span>
+            <span class="w-5 h-1 rounded-xs bg-white"></span>
+            <span class="w-4 h-1 rounded-xs bg-gray-200"></span>
+          </div>
+        </div>
+
+        <!-- Left Content -->
+        <div class="relative z-10 max-w-[540px]">
+          <span class="inline-block text-[10.5px] font-semibold uppercase tracking-[0.14em] text-gray-400">
+            Contact Me
+          </span>
+          <h2 class="mt-2 text-[26px] sm:text-[32px] font-semibold tracking-[-0.025em] leading-[1.2] text-white">
+            Let’s build something<br />reliable together
+          </h2>
+          <p class="mt-2.5 text-[13px] text-gray-300 leading-[1.6]">
+            Have a project in mind? Reach out by email or phone — available for freelance and remote work worldwide.
+          </p>
+
+          <!-- Primary & Secondary CTA Buttons -->
+          <div class="mt-6 flex flex-wrap items-center gap-3">
+            <a href="mailto:shuvrod564@gmail.com" class="inline-flex items-center gap-2 rounded-xs bg-white hover:bg-gray-100 text-gray-900 text-[11px] font-bold uppercase tracking-[0.08em] px-4 py-2.5 transition">
+              <span>Email Me</span>
+              <span aria-hidden="true">&gt;</span>
+            </a>
+            <a href="tel:+8801831265758" class="inline-flex items-center gap-2 rounded-xs border border-gray-600 bg-gray-800/80 hover:bg-gray-800 text-gray-200 text-[11px] font-semibold uppercase tracking-[0.08em] px-4 py-2.5 transition">
+              <span>+880 1831265758</span>
+            </a>
+          </div>
+
+          <!-- Contact Details & Socials Strip -->
+          <div class="mt-7 pt-5 border-t border-gray-800 flex flex-wrap items-center justify-between gap-4 text-[12px] text-gray-400">
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+              <span>shuvrod564@gmail.com</span>
+              <span class="text-gray-600">&bull;</span>
+              <span>Bangladesh (Available Worldwide)</span>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <a href="https://github.com/shuvrod564" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="w-8 h-8 rounded-full border border-gray-700 bg-gray-800 text-gray-300 hover:text-white hover:border-gray-500 flex items-center justify-center transition">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                  <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/>
+                </svg>
+              </a>
+              <a href="https://www.linkedin.com/in/shuvrod/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-8 h-8 rounded-full border border-gray-700 bg-gray-800 text-gray-300 hover:text-white hover:border-gray-500 flex items-center justify-center transition">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/>
+                </svg>
+              </a>
+              <a href="https://x.com/ShuvrodevRoy5" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" class="w-8 h-8 rounded-full border border-gray-700 bg-gray-800 text-gray-300 hover:text-white hover:border-gray-500 flex items-center justify-center transition">
+                <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+ 
+
+  <!-- FOOTER & FINAL CTA -->
+  <footer id="footer" class="bg-tw-dark text-white pt-20 pb-8 px-6 relative overflow-hidden">
+    <div class="max-w-[1000px] mx-auto relative z-10">
+      <!-- Top CTA Row -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-16 border-b border-white/10">
+        <h2 class="text-[28px] sm:text-[34px] font-semibold tracking-[-0.025em] leading-[1.15]">
+          Need a scalable web or mobile build?<br />
+          <span class="text-white/90">Let’s build it together.</span>
+        </h2>
+
+        <div class="max-w-[270px]">
+          <p class="text-[12.5px] text-white/65 leading-relaxed">
+            Full-stack development with PHP, Laravel, WordPress, React, Next.js, and React Native.
+          </p>
+          <a href="#contact" class="inline-block mt-4 px-4 py-2 bg-white text-tw-dark text-[12px] font-semibold rounded hover:bg-tw-mint transition">
+            Get in touch
+          </a>
+        </div>
+      </div>
+
+      <!-- Footer Links Grid -->
+      <div class="py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 border-b border-white/10 text-[12.5px]">
+        <!-- Brand & Bio -->
+        <div class="lg:col-span-5 space-y-3">
+          <div class="text-[15px] font-semibold tracking-tight text-white">
+            Shuvro Deb 
+          </div>
+          <p class="text-white/65 leading-relaxed max-w-[320px]">
+            Full-stack developer in Bangladesh building web apps, custom WordPress themes, APIs, and mobile interfaces for clients worldwide.
+          </p>
+          <div class="pt-1 space-y-1 text-[12px] text-white/75">
+            <div><a href="mailto:shuvrod564@gmail.com" class="hover:text-tw-mint transition">shuvrod564@gmail.com</a></div>
+            <div><a href="tel:+8801831265758" class="hover:text-tw-mint transition">+880 1831265758</a></div>
+            <div class="text-white/50">Bangladesh · Remote Worldwide</div>
+          </div>
+        </div>
+
+        <!-- Sections -->
+        <div class="lg:col-span-3 space-y-2.5">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-white/45">Navigation</div>
+          <ul class="space-y-2 text-white/70">
+            <li><a href="#work-journey" class="hover:text-white transition">Work Journey</a></li>
+            <li><a href="#projects" class="hover:text-white transition">About &amp; Projects</a></li>
+            <li><a href="#stacks" class="hover:text-white transition">Integrations &amp; Stack</a></li>
+            <li><a href="#contact" class="hover:text-white transition">Contact Me</a></li>
+          </ul>
+        </div>
+
+        <!-- Core Capabilities -->
+        <div class="lg:col-span-4 space-y-2.5">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-white/45">Focus Areas</div>
+          <ul class="space-y-2 text-white/70">
+            <li>Laravel REST APIs &amp; Next.js Apps</li>
+            <li>Custom WordPress &amp; WooCommerce</li>
+            <li>React Native &amp; Expo Interfaces</li>
+            <li>MySQL, PostgreSQL &amp; PageSpeed Tuning</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[12px] text-white/50">
+        <div>&copy; 2026 Shuvro Deb. All rights reserved.</div>
+        <div class="flex items-center gap-4">
+          <a href="https://github.com/shuvrod564" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">GitHub</a>
+          <a href="https://www.linkedin.com/in/shuvrod/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">LinkedIn</a>
+          <a href="https://x.com/ShuvrodevRoy5" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">X</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+
+</body>
+</html>

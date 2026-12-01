@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GRAND Building Materials | Architectural & Commercial Supply</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: {
+              DEFAULT: '#0F0F0F',
+              light: '#1A1A1A',
+            },
+            gold: {
+              DEFAULT: '#D49A2A',
+              dark: '#C58917',
+              tint: '#FBF7EE',
+            },
+            canvas: '#F6F6F5',
+            hairline: '#E2E2E0',
+            slate: '#666666',
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F6F6F5;
+      color: #0F0F0F;
+      font-family: 'Inter', sans-serif;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.02em;
+    }
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #E5B24C 0%, #D49A2A 50%, #A97211 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-obsidian">
+
+  <!-- Top Utility Bar -->
+  <div class="bg-canvas border-b border-hairline text-xs text-obsidian">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 h-9 flex items-center justify-between">
+      <div class="flex items-center space-x-6">
+        <span class="font-medium flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 bg-gold inline-block"></span>
+          TRADE DESK: +971 4 800 GRAND (47263)
+        </span>
+        <span class="hidden md:inline text-slate">MON–SAT: 07:00 – 19:00 GST</span>
+      </div>
+      <div class="flex items-center space-x-5">
+        <a href="#knowledge" class="text-slate hover:text-obsidian transition-colors hidden sm:inline">Technical Spec Sheets</a>
+        <span class="text-hairline hidden sm:inline">|</span>
+        <button onclick="toggleQuoteDrawer()" class="font-semibold text-obsidian hover:text-gold-dark transition-colors underline underline-offset-4">
+          Request Trade Quote
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Architectural Navbar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-hairline">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 h-20 flex items-center justify-between gap-4">
+      
+      <!-- Brand Logo Recreation -->
+      <a href="#" class="flex items-center gap-3 shrink-0 group">
+        <svg class="w-11 h-11" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="GRAND Building Materials Logo">
+          <defs>
+            <linearGradient id="goldTower" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#F2C96B" />
+              <stop offset="50%" stop-color="#D49A2A" />
+              <stop offset="100%" stop-color="#9E6A0E" />
+            </linearGradient>
+          </defs>
+          <!-- Skyscraper Towers -->
+          <path d="M44 12L54 6V45L44 40V12Z" fill="url(#goldTower)" />
+          <path d="M54 6L61 11V49L54 45V6Z" fill="#B57E18" />
+          <path d="M64 19L71 15V55L64 51V19Z" fill="url(#goldTower)" />
+          <path d="M71 15L76 19V58L71 55V15Z" fill="#9E6A0E" />
+          <path d="M79 28L84 25V62L79 60V28Z" fill="url(#goldTower)" />
+          <!-- Stylized G & Roof Structure -->
+          <path d="M44 26C26 30 16 45 16 62C16 81 30 93 52 93V69H44V83C33 81 26 73 26 62C26 49 34 39 44 36V26Z" fill="#0F0F0F" />
+          <!-- Roof Line -->
+          <path d="M35 58L55 44L88 66V77L55 55L39 66L35 58Z" fill="#0F0F0F" />
+          <!-- Windows -->
+          <rect x="57" y="72" width="4" height="4" fill="#D49A2A" />
+          <rect x="63" y="72" width="4" height="4" fill="#D49A2A" />
+          <rect x="57" y="78" width="4" height="4" fill="#D49A2A" />
+          <rect x="63" y="78" width="4" height="4" fill="#D49A2A" />
+        </svg>
+        <div class="leading-none">
+          <span class="font-display font-extrabold text-xl tracking-[0.14em] text-obsidian block">
+            G<span class="text-gold">R</span>A<span class="text-gold">N</span>D
+          </span>
+          <span class="text-[9px] font-semibold tracking-[0.26em] text-slate uppercase block mt-1">
+            Building Materials
+          </span>
+        </div>
+      </a>
+
+      <!-- Live Search Bar -->
+      <div class="hidden lg:flex flex-1 max-w-md mx-4">
+        <div class="relative w-full">
+          <input
+            type="text"
+            id="globalSearch"
+            placeholder="Search SKUs, MDF boards, Jotun paints, DeWalt..."
+            class="w-full h-10 pl-3.5 pr-10 bg-canvas border border-hairline text-sm text-obsidian placeholder:text-slate focus:outline-none focus:border-obsidian transition-colors"
+          />
+          <svg class="w-4 h-4 text-slate absolute right-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="square" stroke-width="2" d="M21 21l-4.35-4.35M17 10a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="hidden xl:flex items-center space-x-7 text-sm font-medium text-obsidian">
+        <a href="#divisions" class="hover:text-gold-dark transition-colors">Categories</a>
+        <a href="#catalog" class="hover:text-gold-dark transition-colors">Catalog</a>
+        <a href="#brands" class="hover:text-gold-dark transition-colors">Brands</a>
+        <a href="#contractors" class="hover:text-gold-dark transition-colors">Contractors</a>
+        <a href="#knowledge" class="hover:text-gold-dark transition-colors">Knowledge Hub</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-3">
+        <button
+          onclick="toggleQuoteDrawer()"
+          class="relative h-10 px-3.5 border border-hairline bg-canvas hover:border-obsidian text-obsidian text-xs font-semibold uppercase tracking-wider flex items-center gap-2 transition-colors"
+        >
+          <span>Quote List</span>
+          <span id="quoteBadge" class="bg-obsidian text-gold px-1.5 py-0.5 text-[11px] font-bold">2</span>
+        </button>
+
+        <a
+          href="#boq-banner"
+          class="hidden sm:inline-flex items-center justify-center h-10 px-5 bg-gold hover:bg-gold-dark text-obsidian font-display font-bold text-xs uppercase tracking-wider transition-colors"
+        >
+          Request a Quote
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" class="xl:hidden h-10 w-10 border border-hairline flex items-center justify-center text-obsidian">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="square" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden xl:hidden bg-white border-t border-hairline px-4 py-5 space-y-4">
+      <input
+        type="text"
+        id="mobileSearch"
+        placeholder="Search catalog SKUs..."
+        class="w-full h-10 px-3 bg-canvas border border-hairline text-sm focus:outline-none focus:border-obsidian"
+      />
+      <div class="grid grid-cols-2 gap-2 text-sm font-medium">
+        <a href="#divisions" class="py-2 border-b border-hairline">Categories</a>
+        <a href="#catalog" class="py-2 border-b border-hairline">Catalog</a>
+        <a href="#brands" class="py-2 border-b border-hairline">Brands</a>
+        <a href="#contractors" class="py-2 border-b border-hairline">Contractors</a>
+        <a href="#knowledge" class="py-2 border-b border-hairline">Knowledge Hub</a>
+        <a href="#faq" class="py-2 border-b border-hairline">Trade FAQ</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. Split Architectural Hero Section -->
+  <section class="border-b border-hairline bg-canvas">
+    <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12">
+      
+      <!-- Left Column (60% -> 7 cols) -->
+      <div class="lg:col-span-7 px-4 sm:px-8 lg:px-12 py-14 lg:py-20 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-hairline">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 bg-gold-tint border border-gold/40 text-obsidian text-xs font-semibold uppercase tracking-widest mb-6">
+            <span class="w-2 h-2 bg-gold"></span>
+            Commercial &amp; Structural Supply Partner
+          </div>
+
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl xl:text-[56px] text-obsidian leading-[1.06] max-w-2xl">
+            Engineered Materials for <span class="underline decoration-gold decoration-4 underline-offset-8">Landmark</span> Structures.
+          </h1>
+
+          <p class="mt-6 text-base sm:text-lg text-slate max-w-xl leading-relaxed">
+            Direct wholesale distribution of commercial MDF, marine plywood, industrial power tools, and architectural coatings—delivered on schedule to active job sites.
+          </p>
+
+          <div class="mt-9 flex flex-wrap items-center gap-4">
+            <a
+              href="#catalog"
+              class="h-12 px-7 bg-gold hover:bg-gold-dark text-obsidian font-display font-bold text-sm uppercase tracking-wider inline-flex items-center gap-2.5 transition-colors"
+            >
+              <span>Explore Catalog</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="square" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+
+            <button
+              onclick="triggerPriceListDownload(this)"
+              class="h-12 px-7 bg-white hover:bg-obsidian hover:text-white text-obsidian border border-obsidian font-display font-bold text-sm uppercase tracking-wider inline-flex items-center gap-2.5 transition-colors"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="square" stroke-width="2" d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16" />
+              </svg>
+              <span>Download Price List</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Inline Hairline-Separated Metrics -->
+        <div class="mt-14 pt-8 border-t border-hairline grid grid-cols-3 gap-4 sm:gap-8">
+          <div>
+            <p class="font-display font-extrabold text-2xl sm:text-3xl text-obsidian">12,000<span class="text-gold">+</span></p>
+            <p class="text-xs uppercase tracking-wider text-slate mt-1">SKUs in Stock</p>
+          </div>
+          <div class="border-l border-hairline pl-4 sm:pl-8">
+            <p class="font-display font-extrabold text-2xl sm:text-3xl text-obsidian">24<span class="text-gold">HR</span></p>
+            <p class="text-xs uppercase tracking-wider text-slate mt-1">Site Dispatch</p>
+          </div>
+          <div class="border-l border-hairline pl-4 sm:pl-8">
+            <p class="font-display font-extrabold text-2xl sm:text-3xl text-obsidian">50<span class="text-gold">+</span></p>
+            <p class="text-xs uppercase tracking-wider text-slate mt-1">Global Brands</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column (40% -> 5 cols) -->
+      <div class="lg:col-span-5 relative bg-obsidian min-h-[420px] lg:min-h-full flex flex-col justify-between overflow-hidden">
+        <img
+          src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=1200&q=80"
+          alt="Stacked commercial timber, MDF boards, and structural building materials"
+          class="absolute inset-0 w-full h-full object-cover opacity-75"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/30 to-transparent"></div>
+
+        <!-- Architectural Corner Grid Lines -->
+        <div class="relative z-10 p-6 sm:p-8 flex justify-between items-start">
+          <span class="bg-obsidian/90 border border-white/20 text-white text-[11px] font-mono px-3 py-1.5 uppercase tracking-widest">
+            SPEC // ISO-9001 CERTIFIED
+          </span>
+          <span class="w-8 h-8 border-t-2 border-r-2 border-gold"></span>
+        </div>
+
+        <!-- Interactive Material Spec Overlay Card -->
+        <div class="relative z-10 p-6 sm:p-8">
+          <div class="bg-white border border-obsidian p-5 shadow-none">
+            <div class="flex items-center justify-between border-b border-hairline pb-3 mb-3">
+              <span class="text-[11px] font-bold uppercase tracking-widest text-gold-dark">Featured Structural Stock</span>
+              <span class="text-xs font-mono text-slate">BATCH #GR-884</span>
+            </div>
+            <h2 class="font-display font-bold text-lg text-obsidian">High-Density Moisture-Resistant MDF &amp; Marine Ply</h2>
+            <p class="text-xs text-slate mt-1.5 leading-relaxed">
+              18mm E1-grade low-emission sheets calibrated for high-load architectural joinery and commercial cabinetry.
+            </p>
+            <div class="mt-4 pt-3 border-t border-hairline flex items-center justify-between">
+              <span class="text-xs font-semibold text-obsidian">Bulk Pallet Pricing Available</span>
+              <a href="#catalog" class="text-xs font-bold uppercase tracking-wider text-gold-dark hover:text-obsidian">
+                Inspect Specs →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 3. Authorized Global Brands Strip -->
+  <section id="brands" class="bg-white border-b border-hairline">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 py-7">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-slate shrink-0">
+          Authorized Distributor
+        </span>
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-4 w-full items-center">
+          <div class="group border border-hairline hover:border-obsidian px-4 py-3 text-center transition-colors">
+            <span class="font-display font-extrabold text-sm tracking-widest text-slate group-hover:text-[#003399] transition-colors">JOTUN</span>
+          </div>
+          <div class="group border border-hairline hover:border-obsidian px-4 py-3 text-center transition-colors">
+            <span class="font-display font-extrabold text-sm tracking-widest text-slate group-hover:text-[#D49A2A] transition-colors">DEWALT</span>
+          </div>
+          <div class="group border border-hairline hover:border-obsidian px-4 py-3 text-center transition-colors">
+            <span class="font-display font-extrabold text-sm tracking-widest text-slate group-hover:text-[#E20015] transition-colors">BOSCH</span>
+          </div>
+          <div class="group border border-hairline hover:border-obsidian px-4 py-3 text-center transition-colors">
+            <span class="font-display font-extrabold text-sm tracking-widest text-slate group-hover:text-[#0F0F0F] transition-colors">RAK CERAMICS</span>
+          </div>
+          <div class="group border border-hairline hover:border-obsidian px-4 py-3 text-center transition-colors">
+            <span class="font-display font-extrabold text-sm tracking-widest text-slate group-hover:text-[#0055A5] transition-colors">TERRACO</span>
+          </div>
+          <div class="group border border-hairline hover:border-obsidian px-4 py-3 text-center transition-colors">
+            <span class="font-display font-extrabold text-sm tracking-widest text-slate group-hover:text-[#1D4ED8] transition-colors">DULUX</span>
+          </div>
+          <div class="group border border-hairline hover:border-obsidian px-4 py-3 text-center transition-colors col-span-2 sm:col-span-1">
+            <span class="font-display font-extrabold text-sm tracking-widest text-slate group-hover:text-[#CA8A04] transition-colors">STANLEY</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Core Material Divisions (4-Column Editorial Grid) -->
+  <section id="divisions" class="py-16 lg:py-24 border-b border-hairline bg-canvas">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-dark block mb-2">01 // Core Divisions</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-obsidian">Primary Material Verticals</h2>
+        </div>
+        <p class="text-sm text-slate max-w-md">
+          Organized by trade specification for rapid Bill of Quantities (BOQ) sourcing and site staging.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-hairline bg-white">
+        <!-- Division 1 -->
+        <div onclick="filterAndScroll('timber')" class="group cursor-pointer border-r border-b border-hairline flex flex-col justify-between overflow-hidden">
+          <div class="relative h-60 overflow-hidden bg-obsidian">
+            <img
+              src="https://images.unsplash.com/photo-1513467535987-fd81bc7d62f8?auto=format&fit=crop&w=800&q=80"
+              alt="Commercial MDF and Plywood"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90"
+            />
+            <span class="absolute top-4 left-4 bg-obsidian text-white text-[11px] font-mono px-2.5 py-1">3,400+ SKUs</span>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono text-gold-dark font-semibold">DIV-01</span>
+              <span class="text-xs text-slate group-hover:text-obsidian transition-colors">Filter Catalog →</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-obsidian mt-2">Commercial MDF &amp; Plywood</h3>
+            <p class="text-xs text-slate mt-2 leading-relaxed">
+              Melamine boards, marine-grade plywood, structural timber, and fire-rated gypsum panels.
+            </p>
+          </div>
+        </div>
+
+        <!-- Division 2 -->
+        <div onclick="filterAndScroll('tools')" class="group cursor-pointer border-r border-b border-hairline flex flex-col justify-between overflow-hidden">
+          <div class="relative h-60 overflow-hidden bg-obsidian">
+            <img
+              src="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=800&q=80"
+              alt="Power Tools and Machinery"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90"
+            />
+            <span class="absolute top-4 left-4 bg-obsidian text-white text-[11px] font-mono px-2.5 py-1">2,850+ SKUs</span>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono text-gold-dark font-semibold">DIV-02</span>
+              <span class="text-xs text-slate group-hover:text-obsidian transition-colors">Filter Catalog →</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-obsidian mt-2">Power Tools &amp; Machinery</h3>
+            <p class="text-xs text-slate mt-2 leading-relaxed">
+              Heavy-duty rotary hammers, cordless brushless kits, laser levels, and site safety gear.
+            </p>
+          </div>
+        </div>
+
+        <!-- Division 3 -->
+        <div onclick="filterAndScroll('paints')" class="group cursor-pointer border-r border-b border-hairline flex flex-col justify-between overflow-hidden">
+          <div class="relative h-60 overflow-hidden bg-obsidian">
+            <img
+              src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=800&q=80"
+              alt="Architectural Paints and Coatings"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90"
+            />
+            <span class="absolute top-4 left-4 bg-obsidian text-white text-[11px] font-mono px-2.5 py-1">1,920+ SKUs</span>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono text-gold-dark font-semibold">DIV-03</span>
+              <span class="text-xs text-slate group-hover:text-obsidian transition-colors">Filter Catalog →</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-obsidian mt-2">Architectural Paints &amp; Coatings</h3>
+            <p class="text-xs text-slate mt-2 leading-relaxed">
+              Weather-shield exterior emulsions, epoxy floor coatings, primers, and structural sealants.
+            </p>
+          </div>
+        </div>
+
+        <!-- Division 4 -->
+        <div onclick="filterAndScroll('hardware')" class="group cursor-pointer border-r border-b border-hairline flex flex-col justify-between overflow-hidden">
+          <div class="relative h-60 overflow-hidden bg-obsidian">
+            <img
+              src="https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=800&q=80"
+              alt="Doors, Hardware and Steel"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90"
+            />
+            <span class="absolute top-4 left-4 bg-obsidian text-white text-[11px] font-mono px-2.5 py-1">4,100+ SKUs</span>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono text-gold-dark font-semibold">DIV-04</span>
+              <span class="text-xs text-slate group-hover:text-obsidian transition-colors">Filter Catalog →</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-obsidian mt-2">Doors, Hardware &amp; Steel</h3>
+            <p class="text-xs text-slate mt-2 leading-relaxed">
+              Architectural mortise locks, fire-rated steel doors, stainless fasteners, and MEP fittings.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Interactive Product Catalog & "Top Picks" Grid -->
+  <section id="catalog" class="py-16 lg:py-24 border-b border-hairline bg-white">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-dark block mb-2">02 // Specification Catalog</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-obsidian">Top Trade Materials</h2>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div id="categoryTabs" class="flex flex-wrap gap-2">
+          <button data-filter="all" class="filter-btn active px-4 py-2.5 text-xs font-bold uppercase tracking-wider border border-obsidian bg-obsidian text-gold transition-colors">
+            All Materials
+          </button>
+          <button data-filter="timber" class="filter-btn px-4 py-2.5 text-xs font-bold uppercase tracking-wider border border-hairline bg-canvas text-obsidian hover:border-obsidian transition-colors">
+            Timber &amp; Boards
+          </button>
+          <button data-filter="tools" class="filter-btn px-4 py-2.5 text-xs font-bold uppercase tracking-wider border border-hairline bg-canvas text-obsidian hover:border-obsidian transition-colors">
+            Power Tools
+          </button>
+          <button data-filter="paints" class="filter-btn px-4 py-2.5 text-xs font-bold uppercase tracking-wider border border-hairline bg-canvas text-obsidian hover:border-obsidian transition-colors">
+            Paints &amp; Adhesives
+          </button>
+          <button data-filter="hardware" class="filter-btn px-4 py-2.5 text-xs font-bold uppercase tracking-wider border border-hairline bg-canvas text-obsidian hover:border-obsidian transition-colors">
+            MEP &amp; Hardware
+          </button>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-hairline">
+        <!-- Rendered dynamically by JS -->
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="emptyState" class="hidden border border-hairline bg-canvas p-12 text-center">
+        <p class="font-display font-bold text-lg text-obsidian">No matching materials found in active inventory.</p>
+        <p class="text-sm text-slate mt-1">Clear your search filter or submit a custom sourcing request to our trade desk.</p>
+        <button onclick="resetFilters()" class="mt-4 px-5 py-2.5 bg-obsidian text-white text-xs font-bold uppercase tracking-wider">
+          Reset Catalog Filters
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Industries & Why Contractors Choose GRAND (Asymmetrical Grid) -->
+  <section id="contractors" class="py-16 lg:py-24 border-b border-hairline bg-canvas">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12">
+      
+      <!-- Left Side (6 cols): Industries Served -->
+      <div class="lg:col-span-6">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-dark block mb-2">03 // Sector Coverage</span>
+        <h2 class="font-display font-extrabold text-3xl text-obsidian mb-3">Industries We Supply</h2>
+        <p class="text-sm text-slate mb-8 max-w-lg">
+          Tailored logistics and dedicated credit accounts structured around commercial project lifecycles.
+        </p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 border-t border-l border-hairline bg-white">
+          <div class="p-6 border-r border-b border-hairline hover:bg-gold-tint transition-colors">
+            <svg class="w-6 h-6 text-gold-dark mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="square" stroke-width="1.75" d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4" />
+            </svg>
+            <h3 class="font-display font-bold text-sm text-obsidian">Commercial High-Rise</h3>
+            <p class="text-xs text-slate mt-1">Structural &amp; facade packages</p>
+          </div>
+
+          <div class="p-6 border-r border-b border-hairline hover:bg-gold-tint transition-colors">
+            <svg class="w-6 h-6 text-gold-dark mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="square" stroke-width="1.75" d="M3 10.5L12 3l9 7.5V21H3V10.5z" />
+            </svg>
+            <h3 class="font-display font-bold text-sm text-obsidian">Residential Villas</h3>
+            <p class="text-xs text-slate mt-1">Turnkey architectural finishes</p>
+          </div>
+
+          <div class="p-6 border-r border-b border-hairline hover:bg-gold-tint transition-colors">
+            <svg class="w-6 h-6 text-gold-dark mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="square" stroke-width="1.75" d="M4 5h16v14H4V5zm5 0v14m-5-7h16" />
+            </svg>
+            <h3 class="font-display font-bold text-sm text-obsidian">Interior Fit-Out</h3>
+            <p class="text-xs text-slate mt-1">Joinery boards &amp; acoustic systems</p>
+          </div>
+
+          <div class="p-6 border-r border-b border-hairline hover:bg-gold-tint transition-colors">
+            <svg class="w-6 h-6 text-gold-dark mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="square" stroke-width="1.75" d="M2 17h20M4 17V9h16v8M8 9V5h8v4" />
+            </svg>
+            <h3 class="font-display font-bold text-sm text-obsidian">Civil Infrastructure</h3>
+            <p class="text-xs text-slate mt-1">Formwork timber &amp; heavy fasteners</p>
+          </div>
+
+          <div class="p-6 border-r border-b border-hairline hover:bg-gold-tint transition-colors">
+            <svg class="w-6 h-6 text-gold-dark mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="square" stroke-width="1.75" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m4-12h6m-6 4h6m-6 4h6" />
+            </svg>
+            <h3 class="font-display font-bold text-sm text-obsidian">Hospitality</h3>
+            <p class="text-xs text-slate mt-1">Fire-rated doors &amp; premium hardware</p>
+          </div>
+
+          <div class="p-6 border-r border-b border-hairline hover:bg-gold-tint transition-colors">
+            <svg class="w-6 h-6 text-gold-dark mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="square" stroke-width="1.75" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+            </svg>
+            <h3 class="font-display font-bold text-sm text-obsidian">MEP Contractors</h3>
+            <p class="text-xs text-slate mt-1">Conduits, anchors &amp; industrial tools</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Side (6 cols): 4 Numbered Architectural Pillars -->
+      <div class="lg:col-span-6">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-dark block mb-2">04 // Trade Advantage</span>
+        <h2 class="font-display font-extrabold text-3xl text-obsidian mb-8">Why Contractors Choose GRAND</h2>
+
+        <div class="divide-y divide-hairline border-t border-b border-hairline bg-white px-6 sm:px-8">
+          <div class="py-6 flex items-start gap-5">
+            <span class="font-display font-extrabold text-2xl text-gold shrink-0">01</span>
+            <div>
+              <h3 class="font-display font-bold text-lg text-obsidian">ISO-Certified Stock &amp; Mill Certificates</h3>
+              <p class="text-sm text-slate mt-1 leading-relaxed">
+                Every shipment includes batch traceability, fire-rating compliance documents, and manufacturer warranty certificates ready for consultant approval.
+              </p>
+            </div>
+          </div>
+
+          <div class="py-6 flex items-start gap-5">
+            <span class="font-display font-extrabold text-2xl text-gold shrink-0">02</span>
+            <div>
+              <h3 class="font-display font-bold text-lg text-obsidian">Dedicated Account Engineers</h3>
+              <p class="text-sm text-slate mt-1 leading-relaxed">
+                Direct technical support for BOQ take-offs, value-engineered material substitutions, and custom tinting specifications.
+              </p>
+            </div>
+          </div>
+
+          <div class="py-6 flex items-start gap-5">
+            <span class="font-display font-extrabold text-2xl text-gold shrink-0">03</span>
+            <div>
+              <h3 class="font-display font-bold text-lg text-obsidian">Direct-to-Site Crane &amp; Flatbed Fleet</h3>
+              <p class="text-sm text-slate mt-1 leading-relaxed">
+                Scheduled 24-hour dispatch across industrial zones and active construction sites with forklift and boom-truck offloading.
+              </p>
+            </div>
+          </div>
+
+          <div class="py-6 flex items-start gap-5">
+            <span class="font-display font-extrabold text-2xl text-gold shrink-0">04</span>
+            <div>
+              <h3 class="font-display font-bold text-lg text-obsidian">Wholesale Tier Pricing &amp; Trade Credit</h3>
+              <p class="text-sm text-slate mt-1 leading-relaxed">
+                Volume-locked contract rates and flexible 30-to-60-day credit facilities for registered contractors and fabricators.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 7. Technical Knowledge Hub ("Learn More With GRAND") -->
+  <section id="knowledge" class="py-16 lg:py-24 border-b border-hairline bg-white">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-dark block mb-2">05 // Technical Knowledge Hub</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-obsidian">Learn More With GRAND</h2>
+        </div>
+        <span class="text-xs font-mono text-slate uppercase">Engineering Guides &amp; Material Comparisons</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 border-t border-l border-hairline">
+        <!-- Article 1 -->
+        <article class="border-r border-b border-hairline flex flex-col justify-between bg-canvas">
+          <div>
+            <div class="relative h-56 bg-obsidian overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=800&q=80"
+                alt="MDF vs Marine Plywood"
+                class="w-full h-full object-cover opacity-50"
+              />
+              <div class="absolute inset-0 p-6 flex items-center justify-center">
+                <div class="bg-obsidian/95 border border-gold/60 px-5 py-4 text-center max-w-xs">
+                  <span class="text-[10px] font-mono uppercase tracking-widest text-gold block mb-1">SPEC GUIDE 01</span>
+                  <h3 class="font-display font-bold text-base text-white leading-snug">
+                    What is the difference between MDF and Marine Plywood?
+                  </h3>
+                </div>
+              </div>
+            </div>
+            <div class="p-6">
+              <p class="text-sm text-slate leading-relaxed">
+                A structural comparison of screw-holding capacity, core density, moisture swelling thresholds, and CNC routing performance for commercial interiors.
+              </p>
+            </div>
+          </div>
+          <div class="px-6 pb-6">
+            <a href="#boq-banner" class="text-xs font-bold uppercase tracking-wider text-obsidian hover:text-gold-dark inline-flex items-center gap-1.5">
+              <span>Request Full Spec Sheet</span>
+              <span>→</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Article 2 -->
+        <article class="border-r border-b border-hairline flex flex-col justify-between bg-canvas">
+          <div>
+            <div class="relative h-56 bg-obsidian overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=800&q=80"
+                alt="Marine Plywood Grade Standards"
+                class="w-full h-full object-cover opacity-50"
+              />
+              <div class="absolute inset-0 p-6 flex items-center justify-center">
+                <div class="bg-obsidian/95 border border-gold/60 px-5 py-4 text-center max-w-xs">
+                  <span class="text-[10px] font-mono uppercase tracking-widest text-gold block mb-1">SPEC GUIDE 02</span>
+                  <h3 class="font-display font-bold text-base text-white leading-snug">
+                    Selecting Exterior Elastomeric Coatings for High-UV Climates
+                  </h3>
+                </div>
+              </div>
+            </div>
+            <div class="p-6">
+              <p class="text-sm text-slate leading-relaxed">
+                Evaluating crack-bridging elongation, carbonation resistance, and solar reflectance indices for high-rise concrete facades.
+              </p>
+            </div>
+          </div>
+          <div class="px-6 pb-6">
+            <a href="#boq-banner" class="text-xs font-bold uppercase tracking-wider text-obsidian hover:text-gold-dark inline-flex items-center gap-1.5">
+              <span>Request Full Spec Sheet</span>
+              <span>→</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Article 3 -->
+        <article class="border-r border-b border-hairline flex flex-col justify-between bg-canvas">
+          <div>
+            <div class="relative h-56 bg-obsidian overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80"
+                alt="Gypsum Board Fire Rating"
+                class="w-full h-full object-cover opacity-50"
+              />
+              <div class="absolute inset-0 p-6 flex items-center justify-center">
+                <div class="bg-obsidian/95 border border-gold/60 px-5 py-4 text-center max-w-xs">
+                  <span class="text-[10px] font-mono uppercase tracking-widest text-gold block mb-1">SPEC GUIDE 03</span>
+                  <h3 class="font-display font-bold text-base text-white leading-snug">
+                    Gypsum Board Fire-Rating &amp; Acoustic Classifications
+                  </h3>
+                </div>
+              </div>
+            </div>
+            <div class="p-6">
+              <p class="text-sm text-slate leading-relaxed">
+                Breakdown of Type X fire-resistant cores, moisture-resistant green boards, and STC sound transmission assemblies for partition walls.
+              </p>
+            </div>
+          </div>
+          <div class="px-6 pb-6">
+            <a href="#boq-banner" class="text-xs font-bold uppercase tracking-wider text-obsidian hover:text-gold-dark inline-flex items-center gap-1.5">
+              <span>Request Full Spec Sheet</span>
+              <span>→</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Contractor FAQ Accordion & Pre-Footer Conversion Banner -->
+  <section id="faq" class="py-16 lg:py-24 bg-canvas">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8">
+      
+      <!-- FAQ Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 mb-20">
+        <div class="lg:col-span-4">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-dark block mb-2">06 // Procurement FAQ</span>
+          <h2 class="font-display font-extrabold text-3xl text-obsidian">Your Questions Answered</h2>
+          <p class="text-sm text-slate mt-3 leading-relaxed">
+            Operational terms for commercial contractors, interior fit-out firms, and bulk retail buyers.
+          </p>
+        </div>
+
+        <div class="lg:col-span-8 border-t border-hairline bg-white" id="faqAccordion">
+          <!-- FAQ 1 -->
+          <div class="border-b border-hairline">
+            <button class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-gold-tint transition-colors">
+              <span class="font-display font-bold text-base text-obsidian">What are your Minimum Order Quantities (MOQ) for wholesale pricing?</span>
+              <span class="faq-icon font-mono text-lg text-gold-dark font-bold">+</span>
+            </button>
+            <div class="faq-content hidden px-6 pb-5 text-sm text-slate leading-relaxed">
+              Standard sheet materials (MDF, plywood, gypsum) qualify for wholesale tier rates starting at 1 full pallet (typically 30–50 sheets depending on thickness). Power tools and architectural hardware have no minimum order restriction for registered trade accounts.
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="border-b border-hairline">
+            <button class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-gold-tint transition-colors">
+              <span class="font-display font-bold text-base text-obsidian">How quickly can materials be dispatched to active construction sites?</span>
+              <span class="faq-icon font-mono text-lg text-gold-dark font-bold">+</span>
+            </button>
+            <div class="faq-content hidden px-6 pb-5 text-sm text-slate leading-relaxed">
+              Orders confirmed before 14:00 GST are dispatched within 24 hours via our dedicated flatbed and crane-assisted fleet. Same-day express courier delivery is available for urgent power tools, fasteners, and paint tinting batches.
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="border-b border-hairline">
+            <button class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-gold-tint transition-colors">
+              <span class="font-display font-bold text-base text-obsidian">Do you offer corporate credit accounts for contractors?</span>
+              <span class="faq-icon font-mono text-lg text-gold-dark font-bold">+</span>
+            </button>
+            <div class="faq-content hidden px-6 pb-5 text-sm text-slate leading-relaxed">
+              Yes. Licensed contracting and fit-out companies can apply for 30-day or 60-day net credit facilities upon submitting a valid trade license, tax registration certificate, and bank reference. Credit approvals are processed within 48 business hours.
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="border-b border-hairline">
+            <button class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-gold-tint transition-colors">
+              <span class="font-display font-bold text-base text-obsidian">Are material submittals and ISO/Civil Defense certificates provided?</span>
+              <span class="faq-icon font-mono text-lg text-gold-dark font-bold">+</span>
+            </button>
+            <div class="faq-content hidden px-6 pb-5 text-sm text-slate leading-relaxed">
+              Full technical submittal packages—including MSDS, technical data sheets (TDS), country-of-origin certificates, and fire-rating test reports—are provided free of charge for consultant and municipality approvals.
+            </div>
+          </div>
+
+          <!-- FAQ 5 -->
+          <div class="border-b border-hairline">
+            <button class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-gold-tint transition-colors">
+              <span class="font-display font-bold text-base text-obsidian">Can I upload an Excel or PDF Bill of Quantities (BOQ) for bulk quoting?</span>
+              <span class="faq-icon font-mono text-lg text-gold-dark font-bold">+</span>
+            </button>
+            <div class="faq-content hidden px-6 pb-5 text-sm text-slate leading-relaxed">
+              Yes. Use the quick-quote form below or your Quote List drawer to attach your BOQ schedule. Our estimating engineers return itemized pricing with brand alternatives within 4 business hours.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full-Width Obsidian Conversion Card -->
+      <div id="boq-banner" class="bg-obsidian text-white border border-obsidian relative overflow-hidden p-8 sm:p-12 lg:p-16">
+        <!-- Gold Architectural Line Motif -->
+        <div class="hidden lg:block absolute right-12 top-0 bottom-0 w-px bg-gold/25"></div>
+        <div class="hidden lg:block absolute right-24 top-0 bottom-0 w-px bg-gold/15"></div>
+        <div class="absolute top-0 left-0 w-24 h-1 bg-gold"></div>
+
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-6">
+            <span class="text-xs font-mono uppercase tracking-[0.2em] text-gold block mb-3">
+              DIRECT ESTIMATING DESK
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white leading-tight">
+              Ready to Supply Your Next Project?
+            </h2>
+            <p class="text-sm sm:text-base text-white/70 mt-4 max-w-lg leading-relaxed">
+              Submit your project details or upload your Bill of Quantities (BOQ) for volume-discounted pricing and guaranteed site delivery schedules.
+            </p>
+          </div>
+
+          <form id="boqForm" class="lg:col-span-6 bg-obsidian-light border border-white/15 p-6 sm:p-8 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-white/70 mb-1.5">Company / Contractor Name</label>
+                <input type="text" required placeholder="e.g., Apex Civil Engineering" class="w-full h-11 px-3.5 bg-obsidian border border-white/20 text-sm text-white placeholder:text-white/35 focus:outline-none focus:border-gold" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-white/70 mb-1.5">Work Email or Phone</label>
+                <input type="text" required placeholder="procurement@company.com" class="w-full h-11 px-3.5 bg-obsidian border border-white/20 text-sm text-white placeholder:text-white/35 focus:outline-none focus:border-gold" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-white/70 mb-1.5">Primary Material Scope</label>
+                <select class="w-full h-11 px-3.5 bg-obsidian border border-white/20 text-sm text-white focus:outline-none focus:border-gold">
+                  <option>MDF, Plywood &amp; Timber</option>
+                  <option>Power Tools &amp; Site Equipment</option>
+                  <option>Architectural Paints &amp; Coatings</option>
+                  <option>Doors, Hardware &amp; MEP</option>
+                  <option>Full Multi-Trade BOQ</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-white/70 mb-1.5">Attach BOQ (Optional)</label>
+                <input type="file" class="w-full h-11 pt-2 px-3 bg-obsidian border border-white/20 text-xs text-white/70 file:mr-3 file:py-1 file:px-2.5 file:border-0 file:bg-gold file:text-obsidian file:font-bold file:text-[11px]" />
+              </div>
+            </div>
+
+            <button type="submit" class="w-full h-12 bg-gold hover:bg-gold-dark text-obsidian font-display font-bold text-xs uppercase tracking-widest transition-colors">
+              Submit BOQ &amp; Request Quote
+            </button>
+            <p id="boqFeedback" class="hidden text-xs text-gold font-medium pt-1">
+              ✓ Request logged. A Senior Account Engineer will respond within 4 business hours.
+            </p>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 9. Structured Dark Footer -->
+  <footer class="bg-obsidian text-white border-t border-white/10">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 py-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-14 border-b border-white/10">
+        
+        <!-- Brand Column -->
+        <div class="lg:col-span-4">
+          <div class="flex items-center gap-3">
+            <svg class="w-10 h-10" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M44 12L54 6V45L44 40V12Z" fill="#D49A2A" />
+              <path d="M54 6L61 11V49L54 45V6Z" fill="#A97211" />
+              <path d="M64 19L71 15V55L64 51V19Z" fill="#D49A2A" />
+              <path d="M79 28L84 25V62L79 60V28Z" fill="#D49A2A" />
+              <path d="M44 26C26 30 16 45 16 62C16 81 30 93 52 93V69H44V83C33 81 26 73 26 62C26 49 34 39 44 36V26Z" fill="#FFFFFF" />
+              <path d="M35 58L55 44L88 66V77L55 55L39 66L35 58Z" fill="#FFFFFF" />
+              <rect x="57" y="72" width="4" height="4" fill="#D49A2A" />
+              <rect x="63" y="72" width="4" height="4" fill="#D49A2A" />
+            </svg>
+            <div class="leading-none">
+              <span class="font-display font-extrabold text-xl tracking-[0.14em] text-white block">
+                G<span class="text-gold">R</span>A<span class="text-gold">N</span>D
+              </span>
+              <span class="text-[9px] font-semibold tracking-[0.26em] text-white/60 uppercase block mt-1">
+                Building Materials
+              </span>
+            </div>
+          </div>
+          <p class="text-sm text-white/60 mt-5 max-w-sm leading-relaxed">
+            Architectural &amp; structural building materials distribution center serving commercial contractors, joinery factories, and infrastructure developers.
+          </p>
+          <p class="text-xs font-mono text-gold mt-4">
+            WAREHOUSE &amp; SHOWROOM: PLOT 42, INDUSTRIAL AREA 2
+          </p>
+        </div>
+
+        <!-- Catalog Links -->
+        <div class="lg:col-span-2">
+          <h3 class="font-display font-bold text-xs uppercase tracking-[0.2em] text-gold mb-4">Catalog</h3>
+          <ul class="space-y-2.5 text-sm text-white/70">
+            <li><a href="#catalog" onclick="filterAndScroll('timber')" class="hover:text-white transition-colors">Commercial MDF</a></li>
+            <li><a href="#catalog" onclick="filterAndScroll('timber')" class="hover:text-white transition-colors">Marine Plywood</a></li>
+            <li><a href="#catalog" onclick="filterAndScroll('tools')" class="hover:text-white transition-colors">Power Tools</a></li>
+            <li><a href="#catalog" onclick="filterAndScroll('paints')" class="hover:text-white transition-colors">Jotun &amp; Coatings</a></li>
+            <li><a href="#catalog" onclick="filterAndScroll('hardware')" class="hover:text-white transition-colors">Doors &amp; Hardware</a></li>
+          </ul>
+        </div>
+
+        <!-- Trade Resources -->
+        <div class="lg:col-span-3">
+          <h3 class="font-display font-bold text-xs uppercase tracking-[0.2em] text-gold mb-4">Trade Account</h3>
+          <ul class="space-y-2.5 text-sm text-white/70">
+            <li><a href="#boq-banner" class="hover:text-white transition-colors">Open Contractor Credit Account</a></li>
+            <li><a href="#boq-banner" class="hover:text-white transition-colors">Submit BOQ for Bulk Pricing</a></li>
+            <li><a href="#knowledge" class="hover:text-white transition-colors">Technical Submittal Library</a></li>
+            <li><a href="#faq" class="hover:text-white transition-colors">Site Delivery &amp; Fleet Terms</a></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="lg:col-span-3">
+          <h3 class="font-display font-bold text-xs uppercase tracking-[0.2em] text-gold mb-4">Commodity Price Index</h3>
+          <p class="text-xs text-white/60 leading-relaxed mb-4">
+            Monthly timber, steel, and coating price updates plus new container arrival alerts.
+          </p>
+          <form onsubmit="event.preventDefault(); this.querySelector('button').textContent='SUBSCRIBED ✓';" class="flex">
+            <input
+              type="email"
+              required
+              placeholder="Work email address"
+              class="w-full h-10 px-3 bg-obsidian-light border border-white/20 text-xs text-white placeholder:text-white/40 focus:outline-none focus:border-gold"
+            />
+            <button type="submit" class="h-10 px-4 bg-gold hover:bg-gold-dark text-obsidian font-display font-bold text-xs uppercase tracking-wider shrink-0 transition-colors">
+              Join
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/50">
+        <p>© 2026 GRAND Building Materials LLC. All Rights Reserved.</p>
+        <div class="flex items-center gap-6">
+          <span>ISO 9001:2015 Certified</span>
+          <span>Privacy Policy</span>
+          <span>Terms of Trade</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Quote Request Drawer -->
+  <div id="quoteDrawerBackdrop" onclick="toggleQuoteDrawer()" class="fixed inset-0 bg-obsidian/60 z-50 hidden"></div>
+  <aside id="quoteDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white border-l border-obsidian z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="px-6 py-5 border-b border-hairline flex items-center justify-between bg-canvas">
+      <div>
+        <span class="text-[10px] font-mono uppercase tracking-widest text-gold-dark block">B2B PROCUREMENT</span>
+        <h3 class="font-display font-extrabold text-xl text-obsidian">Trade Quote List</h3>
+      </div>
+      <button onclick="toggleQuoteDrawer()" class="w-9 h-9 border border-hairline bg-white hover:border-obsidian flex items-center justify-center text-obsidian font-bold">
+        ✕
+      </button>
+    </div>
+
+    <div id="quoteItemsContainer" class="flex-1 overflow-y-auto divide-y divide-hairline px-6">
+      <!-- Populated via JS -->
+    </div>
+
+    <div class="p-6 border-t border-hairline bg-canvas space-y-3">
+      <div class="flex items-center justify-between text-xs text-slate">
+        <span>Total Line Items</span>
+        <span id="drawerItemCount" class="font-mono font-bold text-obsidian">2 Items</span>
+      </div>
+      <input
+        type="text"
+        id="drawerCompanyInput"
+        placeholder="Contractor Name / Email for Proforma Quote"
+        class="w-full h-10 px-3 bg-white border border-hairline text-xs text-obsidian focus:outline-none focus:border-obsidian"
+      />
+      <button
+        onclick="submitDrawerQuote()"
+        class="w-full h-11 bg-gold hover:bg-gold-dark text-obsidian font-display font-bold text-xs uppercase tracking-widest transition-colors"
+      >
+        Generate Formal Trade Quote
+      </button>
+      <p id="drawerStatus" class="hidden text-xs text-emerald-700 font-semibold text-center">
+        ✓ Quote dispatched to our Trade Desk. Reference #GR-2026-914.
+      </p>
+    </div>
+  </aside>
+
+  <script>
+    // Product Dataset
+    const products = [
+      {
+        id: 'GR-MDF-18',
+        sku: 'SKU-1042',
+        category: 'timber',
+        title: '18mm Moisture-Resistant Green MDF Board',
+        spec: '2440 x 1220mm • E1 Grade',
+        price: '$28.50 / Sheet',
+        bulkNote: 'Pallet (40+): $24.90',
+        image: 'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=600&q=80',
+      },
+      {
+        id: 'GR-PLY-18',
+        sku: 'SKU-1089',
+        category: 'timber',
+        title: 'BS1088 Marine Grade Hardwood Plywood',
+        spec: '18mm • WBP Phenolic Glue',
+        price: '$44.00 / Sheet',
+        bulkNote: 'Pallet (35+): $39.50',
+        image: 'https://images.unsplash.com/photo-1513467535987-fd81bc7d62f8?auto=format&fit=crop&w=600&q=80',
+      },
+      {
+        id: 'GR-DW-20V',
+        sku: 'SKU-2210',
+        category: 'tools',
+        title: 'DeWalt 18V XR Brushless Combi Hammer Drill',
+        spec: '90Nm Torque • 2x 5.0Ah Li-Ion',
+        price: '$245.00 / Kit',
+        bulkNote: '5+ Units: $220.00',
+        image: 'https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=600&q=80',
+      },
+      {
+        id: 'GR-BSH-SDS',
+        sku: 'SKU-2304',
+        category: 'tools',
+        title: 'Bosch GBH 2-26 DRE SDS-Plus Rotary Hammer',
+        spec: '800W • 2.7J Impact Energy',
+        price: '$189.00 / Unit',
+        bulkNote: '5+ Units: $172.00',
+        image: 'https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&fit=crop&w=600&q=80',
+      },
+      {
+        id: 'GR-JTN-18L',
+        sku: 'SKU-3115',
+        category: 'paints',
+        title: 'Jotun Jotashield Extreme Exterior Silk (18L)',
+        spec: 'High UV & Heat Reflective',
+        price: '$112.00 / Drum',
+        bulkNote: '10+ Drums: $98.00',
+        image: 'https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=600&q=80',
+      },
+      {
+        id: 'GR-TRC-ADH',
+        sku: 'SKU-3402',
+        category: 'paints',
+        title: 'Terraco Heavy-Duty Polymer Tile Adhesive (25kg)',
+        spec: 'C2TE S1 Flexible • Porcelain',
+        price: '$14.20 / Bag',
+        bulkNote: 'Pallet (48): $11.80',
+        image: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=600&q=80',
+      },
+      {
+        id: 'GR-HRD-304',
+        sku: 'SKU-4108',
+        category: 'hardware',
+        title: 'SS304 Fire-Rated Architectural Mortise Lockset',
+        spec: 'EN 12209 • 2-Hour Fire Certified',
+        price: '$36.00 / Set',
+        bulkNote: '20+ Sets: $29.50',
+        image: 'https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=600&q=80',
+      },
+      {
+        id: 'GR-MEP-ANC',
+        sku: 'SKU-4519',
+        category: 'hardware',
+        title: 'Galvanized Wedge Anchor Bolts M12x120mm (Box 50)',
+        spec: 'ETA Option 1 • Cracked Concrete',
+        price: '$31.00 / Box',
+        bulkNote: '10+ Boxes: $26.00',
+        image: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=80',
+      },
+    ];
+
+    // State
+    let activeCategory = 'all';
+    let searchQuery = '';
+    let quoteList = [
+      { id: 'GR-MDF-18', qty: 40 },
+      { id: 'GR-JTN-18L', qty: 12 },
+    ];
+
+    const productGrid = document.getElementById('productGrid');
+    const emptyState = document.getElementById('emptyState');
+
+    function renderProducts() {
+      const filtered = products.filter((item) => {
+        const matchesCat = activeCategory === 'all' || item.category === activeCategory;
+        const q = searchQuery.toLowerCase();
+        const matchesSearch =
+          item.title.toLowerCase().includes(q) ||
+          item.sku.toLowerCase().includes(q) ||
+          item.spec.toLowerCase().includes(q);
+        return matchesCat && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        productGrid.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      productGrid.classList.remove('hidden');
+      emptyState.classList.add('hidden');
+
+      productGrid.innerHTML = filtered
+        .map(
+          (item) => `
+          <div class="border-r border-b border-hairline bg-white flex flex-col justify-between group">
+            <div>
+              <div class="relative h-48 bg-canvas overflow-hidden border-b border-hairline">
+                <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                <span class="absolute top-3 left-3 bg-white/95 border border-hairline px-2 py-0.5 text-[10px] font-mono font-semibold text-obsidian">
+                  ${item.sku}
+                </span>
+              </div>
+              <div class="p-5">
+                <span class="inline-block text-[11px] font-medium text-slate bg-canvas border border-hairline px-2 py-0.5 mb-2.5">
+                  ${item.spec}
+                </span>
+                <h3 class="font-display font-bold text-base text-obsidian leading-snug">
+                  ${item.title}
+                </h3>
+              </div>
+            </div>
+
+            <div class="px-5 pb-5 pt-2">
+              <div class="flex items-baseline justify-between border-t border-hairline pt-3 mb-3.5">
+                <span class="font-display font-extrabold text-base text-obsidian">${item.price}</span>
+                <span class="text-[11px] font-semibold text-gold-dark">${item.bulkNote}</span>
+              </div>
+              <button
+                onclick="addToQuote('${item.id}', this)"
+                class="w-full h-10 border border-obsidian bg-white hover:bg-obsidian hover:text-gold text-obsidian font-display font-bold text-xs uppercase tracking-wider transition-colors"
+              >
+                + Add to Quote List
+              </button>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    // Category Tabs
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.dataset.filter;
+        updateTabStyles();
+        renderProducts();
+      });
+    });
+
+    function updateTabStyles() {
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        if (btn.dataset.filter === activeCategory) {
+          btn.className =
+            'filter-btn active px-4 py-2.5 text-xs font-bold uppercase tracking-wider border border-obsidian bg-obsidian text-gold transition-colors';
+        } else {
+          btn.className =
+            'filter-btn px-4 py-2.5 text-xs font-bold uppercase tracking-wider border border-hairline bg-canvas text-obsidian hover:border-obsidian transition-colors';
+        }
+      });
+    }
+
+    function filterAndScroll(cat) {
+      activeCategory = cat;
+      updateTabStyles();
+      renderProducts();
+      document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetFilters() {
+      activeCategory = 'all';
+      searchQuery = '';
+      document.getElementById('globalSearch').value = '';
+      document.getElementById('mobileSearch').value = '';
+      updateTabStyles();
+      renderProducts();
+    }
+
+    // Live Search Handlers
+    ['globalSearch', 'mobileSearch'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('input', (e) => {
+          searchQuery = e.target.value;
+          renderProducts();
+        });
+      }
+    });
+
+    // Quote Drawer Logic
+    function toggleQuoteDrawer() {
+      const drawer = document.getElementById('quoteDrawer');
+      const backdrop = document.getElementById('quoteDrawerBackdrop');
+      const isClosed = drawer.classList.contains('translate-x-full');
+      if (isClosed) {
+        renderQuoteDrawer();
+        drawer.classList.remove('translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        drawer.classList.add('translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function addToQuote(productId, btnEl) {
+      const existing = quoteList.find((i) => i.id === productId);
+      if (existing) {
+        existing.qty += 10;
+      } else {
+        quoteList.push({ id: productId, qty: 10 });
+      }
+      updateQuoteBadge();
+
+      if (btnEl) {
+        const originalText = btnEl.textContent;
+        btnEl.textContent = '✓ Added to Quote';
+        btnEl.classList.add('bg-gold', 'border-gold', 'text-obsidian');
+        setTimeout(() => {
+          btnEl.textContent = originalText;
+          btnEl.classList.remove('bg-gold', 'border-gold', 'text-obsidian');
+        }, 900);
+      }
+    }
+
+    function updateQty(productId, delta) {
+      const item = quoteList.find((i) => i.id === productId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        quoteList = quoteList.filter((i) => i.id !== productId);
+      }
+      updateQuoteBadge();
+      renderQuoteDrawer();
+    }
+
+    function updateQuoteBadge() {
+      document.getElementById('quoteBadge').textContent = quoteList.length;
+      document.getElementById('drawerItemCount').textContent = `${quoteList.length} Item${quoteList.length === 1 ? '' : 's'}`;
+    }
+
+    function renderQuoteDrawer() {
+      const container = document.getElementById('quoteItemsContainer');
+      updateQuoteBadge();
+
+      if (quoteList.length === 0) {
+        container.innerHTML = `
+          <div class="py-16 text-center">
+            <p class="font-display font-bold text-base text-obsidian">Your Trade Quote List is empty.</p>
+            <p class="text-xs text-slate mt-1">Select materials from the catalog to build a bulk inquiry.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = quoteList
+        .map((entry) => {
+          const prod = products.find((p) => p.id === entry.id);
+          return `
+            <div class="py-4 flex items-center justify-between gap-4">
+              <div class="min-w-0">
+                <span class="text-[10px] font-mono text-gold-dark font-bold">${prod.sku}</span>
+                <h4 class="font-display font-bold text-sm text-obsidian truncate">${prod.title}</h4>
+                <p class="text-xs text-slate mt-0.5">${prod.price}</p>
+              </div>
+              <div class="flex items-center border border-hairline shrink-0">
+                <button onclick="updateQty('${prod.id}', -5)" class="w-7 h-7 bg-canvas hover:bg-obsidian hover:text-white text-xs font-bold">-</button>
+                <span class="px-2.5 text-xs font-mono font-bold text-obsidian">${entry.qty}</span>
+                <button onclick="updateQty('${prod.id}', 5)" class="w-7 h-7 bg-canvas hover:bg-obsidian hover:text-white text-xs font-bold">+</button>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function submitDrawerQuote() {
+      const status = document.getElementById('drawerStatus');
+      status.classList.remove('hidden');
+      setTimeout(() => {
+        status.classList.add('hidden');
+      }, 4500);
+    }
+
+    // FAQ Accordion
+    document.querySelectorAll('.faq-trigger').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const content = trigger.nextElementSibling;
+        const icon = trigger.querySelector('.faq-icon');
+        const isOpen = !content.classList.contains('hidden');
+
+        document.querySelectorAll('.faq-content').forEach((c) => c.classList.add('hidden'));
+        document.querySelectorAll('.faq-icon').forEach((i) => (i.textContent = '+'));
+
+        if (!isOpen) {
+          content.classList.remove('hidden');
+          icon.textContent = '−';
+        }
+      });
+    });
+
+    // Mobile Menu Toggle
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+
+    // BOQ Form Submit
+    document.getElementById('boqForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('boqFeedback').classList.remove('hidden');
+      e.target.reset();
+    });
+
+    // Simulated Price List Download Feedback
+    function triggerPriceListDownload(btn) {
+      const span = btn.querySelector('span');
+      const prev = span.textContent;
+      span.textContent = 'Preparing Q4 Trade PDF...';
+      setTimeout(() => {
+        span.textContent = 'Price List Ready ✓';
+        setTimeout(() => {
+          span.textContent = prev;
+        }, 2000);
+      }, 700);
+    }
+
+    // Initial Render
+    renderProducts();
+    updateQuoteBadge();
+  </script>
+</body>
+</html>
