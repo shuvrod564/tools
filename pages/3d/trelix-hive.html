@@ -1,0 +1,1781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trelix Hive — Video Production Company in Dubai | NOIR 3D Concept</title>
+<meta name="description" content="Trelix Hive is a video production company in Dubai — Trelix storytelling, professional filming, editing and post-production, podcast production, studio rental and equipment rental under one hive in Al Quoz.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 38'%3E%3Cpolygon points='17,1 33,10 33,28 17,37 1,28 1,10' fill='%23FFB800'/%3E%3Cpolygon points='13,12.5 25.5,19 13,25.5' fill='%23050507'/%3E%3C/svg%3E">
+
+<!-- Fonts: Anton (display) / Inter (body) / JetBrains Mono (labels) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"> 
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@1..144,1..1000&display=swap" rel="stylesheet">
+
+<!-- Tailwind CSS (Play CDN) + NOIR design tokens -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          void: '#050507',
+          panel: '#0C0C10',
+          amber: '#FFB800',
+          amberlight: '#FFD24D',
+          ink: '#F4F4F6',
+          fog: '#9B9BA4'
+        },
+        fontFamily: {
+          display: ['Anton', 'sans-serif'],
+          body: ['Google Sans Flex', 'sans-serif'],
+          mono: ['"JetBrains Mono"', 'monospace']
+        }
+      }
+    }
+  };
+</script>
+
+<style>
+  /* ============================================================
+     NOIR — Cinematic Dark 3D · custom design system layer
+     ============================================================ */
+  :root {
+    --void: #050507;
+    --panel: #0C0C10;
+    --amber: #FFB800;
+    --amber-hi: #FFD24D;
+    --ink: #F4F4F6;
+    --fog: #9B9BA4;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+    overflow-x: hidden;
+  }
+
+  body {
+    background: var(--void);
+    color: var(--ink);
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection { background: var(--amber); color: var(--void); }
+  :focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 3px; }
+
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: var(--void); }
+  ::-webkit-scrollbar-thumb { background: #26262e; border-radius: 8px; border: 2px solid var(--void); }
+  ::-webkit-scrollbar-thumb:hover { background: var(--amber); }
+
+  /* ---------- Skip link ---------- */
+  .skip-link {
+    position: fixed; top: -100px; left: 16px; z-index: 200;
+    background: var(--amber); color: var(--void);
+    padding: 10px 18px; border-radius: 999px;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    letter-spacing: .2em; text-transform: uppercase;
+    transition: top .3s ease;
+  }
+  .skip-link:focus { top: 12px; }
+
+  /* ---------- Film grain overlay ---------- */
+  .grain {
+    position: fixed; inset: -60%; z-index: 90;
+    pointer-events: none; opacity: .05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation: grain-shift 9s steps(10) infinite;
+  }
+  @keyframes grain-shift {
+    0%, 100% { transform: translate(0, 0); }
+    10% { transform: translate(-4%, -6%); }
+    20% { transform: translate(-8%, 3%); }
+    30% { transform: translate(5%, -8%); }
+    40% { transform: translate(-3%, 8%); }
+    50% { transform: translate(-8%, -3%); }
+    60% { transform: translate(7%, 2%); }
+    70% { transform: translate(-2%, 6%); }
+    80% { transform: translate(3%, -5%); }
+    90% { transform: translate(-6%, 7%); }
+  }
+
+  /* ---------- Scroll progress bar ---------- */
+  #scroll-progress {
+    position: fixed; top: 0; left: 0; height: 3px; width: 0;
+    background: linear-gradient(90deg, var(--amber), #FF7A00);
+    box-shadow: 0 0 12px rgba(255, 184, 0, .55);
+    z-index: 95;
+  }
+
+  /* ---------- Custom cursor ---------- */
+  #cursor-dot, #cursor-ring {
+    position: fixed; top: 0; left: 0; z-index: 100;
+    pointer-events: none; opacity: 0;
+    transition: opacity .3s ease;
+  }
+  #cursor-dot .cursor-core {
+    display: block; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px;
+    border-radius: 999px; background: var(--amber);
+    box-shadow: 0 0 14px rgba(255, 184, 0, .9);
+    transition: transform .25s cubic-bezier(.22, 1, .36, 1);
+  }
+  #cursor-ring .cursor-core {
+    display: block; width: 40px; height: 40px; margin: -20px 0 0 -20px;
+    border-radius: 999px; border: 1.5px solid rgba(255, 184, 0, .5);
+    transition: transform .35s cubic-bezier(.22, 1, .36, 1), background-color .35s ease, border-color .35s ease;
+  }
+  #cursor-ring.cursor-on .cursor-core {
+    transform: scale(1.65);
+    background: rgba(255, 184, 0, .07);
+    border-color: rgba(255, 184, 0, .95);
+  }
+  #cursor-dot.cursor-down .cursor-core { transform: scale(.45); }
+  html.has-cursor body, html.has-cursor a, html.has-cursor button { cursor: none; }
+  @media (hover: none), (pointer: coarse) { #cursor-dot, #cursor-ring { display: none; } }
+
+  /* ---------- Header: topbar + navbar ---------- */
+  #topbar {
+    max-height: 44px; overflow: hidden;
+    transition: max-height .45s cubic-bezier(.22, 1, .36, 1), opacity .3s ease;
+  }
+  #topbar.topbar-hidden { max-height: 0; opacity: 0; }
+
+  #navbar {
+    border-bottom: 1px solid transparent;
+    transition: background-color .4s ease, border-color .4s ease, backdrop-filter .4s ease;
+  }
+  #navbar.nav-scrolled {
+    background: rgba(5, 5, 7, .85);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    border-bottom-color: rgba(255, 255, 255, .07);
+  }
+
+  .nav-link {
+    position: relative; display: inline-block; padding: .4rem 0;
+    color: var(--fog);
+    font-family: 'JetBrains Mono', monospace; font-size: 10.5px;
+    letter-spacing: .28em; text-transform: uppercase;
+    transition: color .3s ease;
+  }
+  .nav-link:hover { color: var(--ink); }
+  .nav-link::after {
+    content: ''; position: absolute; left: 0; bottom: 0;
+    width: 100%; height: 1px; background: var(--amber);
+    transform: scaleX(0); transform-origin: right;
+    transition: transform .4s cubic-bezier(.22, 1, .36, 1);
+  }
+  .nav-link:hover::after { transform: scaleX(1); transform-origin: left; }
+
+  /* ---------- Hamburger ---------- */
+  #menu-toggle {
+    display: grid;
+    place-content: center; /* Prevents grid from stretching the vertical gap between rows */
+    gap: 7px;              /* Exact smaller gap between bars */
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+  }
+
+  #menu-toggle .bar {
+    display: block;
+    width: 24px;
+    height: 2px;
+    margin: 0;             /* Controlled by parent gap instead of margin */
+    background: var(--ink);
+    border-radius: 2px;
+    transition: transform .35s cubic-bezier(.22, 1, .36, 1), opacity .25s ease, background-color .3s ease;
+  }
+
+  #menu-toggle:hover .bar {
+    background: var(--amber);
+  }
+
+  /* translateY = bar height (2px) + gap (7px) = 9px */
+  #menu-toggle.open .bar:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+  }
+
+  #menu-toggle.open .bar:nth-child(2) {
+    opacity: 0;
+  }
+
+  #menu-toggle.open .bar:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
+  }
+
+  /* ---------- Mobile menu ---------- */
+  #mobile-menu {
+    position: fixed; inset: 0; z-index: 70;
+    background: rgba(5, 5, 7, .94);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+    opacity: 0; visibility: hidden;
+    transition: opacity .4s ease, visibility .4s ease;
+  }
+  #mobile-menu.open { opacity: 1; visibility: visible; }
+  body.menu-open { overflow: hidden; }
+
+  #mobile-menu .mobile-link {
+    display: flex; align-items: baseline; gap: 1rem;
+    padding: .85rem 0; border-bottom: 1px solid rgba(255, 255, 255, .06);
+    opacity: 0; transform: translateY(18px);
+    transition: opacity .5s cubic-bezier(.22, 1, .36, 1), transform .5s cubic-bezier(.22, 1, .36, 1), color .3s ease;
+    transition-delay: 0ms;
+  }
+  #mobile-menu.open .mobile-link {
+    opacity: 1; transform: none;
+    transition-delay: calc(var(--i) * 60ms + 120ms);
+  }
+  #mobile-menu .mobile-link:hover { color: var(--amber); }
+
+  /* ---------- Shared components ---------- */
+  .glass {
+    background: rgba(255, 255, 255, .04);
+    border: 1px solid rgba(255, 255, 255, .09);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: .32em;
+    text-transform: uppercase; color: var(--amber);
+  }
+
+  /* Outlined display type (with solid fallback when text-stroke unsupported) */
+  .outline-text { color: rgba(244, 244, 246, .92); }
+  .outline-amber { color: var(--amber); }
+  .outline-black { color: #050507; }
+  @supports (-webkit-text-stroke: 1px #000) {
+    .outline-text { color: transparent; -webkit-text-stroke: 2px rgba(244, 244, 246, .82); }
+    .outline-amber { color: transparent; -webkit-text-stroke: 2px rgba(255, 184, 0, .9); }
+    .outline-black { color: transparent; -webkit-text-stroke: 2.5px #050507; }
+  }
+
+  .btn-amber {
+    display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+    background: var(--amber); color: var(--void);
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+    letter-spacing: .18em; text-transform: uppercase;
+    padding: .95rem 1.7rem; border-radius: 999px;
+    box-shadow: 0 8px 32px rgba(255, 184, 0, .28);
+    transition: transform .3s cubic-bezier(.22, 1, .36, 1), box-shadow .3s ease, background-color .3s ease;
+  }
+  .btn-amber:hover { background: var(--amber-hi); transform: translateY(-2px); box-shadow: 0 12px 44px rgba(255, 184, 0, .45); }
+  .btn-amber:active { transform: translateY(0) scale(.98); }
+
+  .btn-glass {
+    display: inline-flex; align-items: center; justify-content: center; gap: .7rem;
+    background: rgba(255, 255, 255, .04);
+    border: 1px solid rgba(255, 255, 255, .12); color: var(--ink);
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+    letter-spacing: .18em; text-transform: uppercase;
+    padding: .75rem 1rem; border-radius: 999px;
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    transition: transform .3s cubic-bezier(.22, 1, .36, 1), border-color .3s ease, background-color .3s ease;
+  }
+  .btn-glass:hover { transform: translateY(-2px); border-color: rgba(255, 184, 0, .55); background: rgba(255, 255, 255, .07); }
+
+  .btn-black {
+    display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+    background: #050507; color: #fff;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+    letter-spacing: .18em; text-transform: uppercase;
+    padding: .95rem 1.7rem; border-radius: 999px;
+    transition: transform .3s cubic-bezier(.22, 1, .36, 1), box-shadow .3s ease;
+  }
+  .btn-black:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(5, 5, 7, .35); }
+
+  .btn-white {
+    display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+    background: #fff; color: #050507; border: 2px solid #050507;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+    letter-spacing: .18em; text-transform: uppercase;
+    padding: .88rem 1.7rem; border-radius: 999px;
+    transition: transform .3s cubic-bezier(.22, 1, .36, 1), background-color .3s ease, color .3s ease;
+  }
+  .btn-white:hover { transform: translateY(-2px); background: var(--void); color: #fff; }
+
+  .arrow-link {
+    display: inline-flex; align-items: center; gap: .65rem;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+    letter-spacing: .24em; text-transform: uppercase; color: var(--amber);
+    transition: color .3s ease;
+  }
+  .arrow-link .arr { transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
+  .arrow-link:hover { color: var(--amber-hi); }
+  .arrow-link:hover .arr { transform: translateX(6px); }
+
+  /* ---------- 3D tilt system ---------- */
+  .tilt {
+    transform-style: preserve-3d;
+    transform: perspective(1000px) rotateX(0deg) rotateY(0deg);
+    will-change: transform;
+  }
+  .tilt-pop { transform: translateZ(46px); }
+  .tilt-pop-deep { transform: translateZ(24px); }
+
+  /* ---------- Scroll reveal ---------- */
+  .reveal {
+    opacity: 0;
+    transform: perspective(900px) translateY(46px) rotateX(7deg);
+    transform-origin: 50% 100%;
+    transition: opacity .9s cubic-bezier(.22, 1, .36, 1), transform .9s cubic-bezier(.22, 1, .36, 1);
+    transition-delay: var(--d, 0s);
+    will-change: opacity, transform;
+  }
+  .reveal.in-view {
+    opacity: 1;
+    transform: perspective(900px) translateY(0) rotateX(0deg);
+  }
+
+  /* ---------- Floating animation (base rotation via --r) ---------- */
+  @keyframes floaty {
+    0%, 100% { transform: translateY(-16px) rotate(var(--r, 0deg)); }
+    50% { transform: translateY(16px) rotate(var(--r, 0deg)); }
+  }
+  .floaty {
+    animation: floaty 7s ease-in-out infinite;
+    animation-delay: var(--fd, 0s);
+  }
+
+  /* ---------- Marquee ---------- */
+  .marquee { overflow: hidden; position: relative; }
+  .marquee-track {
+    display: flex; align-items: center; width: max-content;
+    animation: mq var(--mq-speed, 36s) linear infinite;
+    will-change: transform;
+  }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+  .marquee-reverse .marquee-track { animation-direction: reverse; }
+  @keyframes mq { to { transform: translateX(-50%); } }
+  .mq-group { display: flex; align-items: center; flex-shrink: 0; }
+  .marquee-mask {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  }
+
+  /* ---------- Pulsing dots ---------- */
+  .dot-pulse {
+    position: relative; display: inline-block;
+    width: 7px; height: 7px; border-radius: 999px;
+    background: currentColor; flex-shrink: 0;
+  }
+  .dot-pulse::after {
+    content: ''; position: absolute; inset: 0; border-radius: 999px;
+    background: currentColor;
+    animation: dot-ping 1.8s cubic-bezier(0, 0, .2, 1) infinite;
+  }
+  @keyframes dot-ping {
+    0% { transform: scale(1); opacity: .75; }
+    80%, 100% { transform: scale(2.7); opacity: 0; }
+  }
+
+  .pulse-ring { position: relative; }
+  .pulse-ring::before {
+    content: ''; position: absolute; inset: 0; border-radius: 999px;
+    border: 1.5px solid rgba(255, 184, 0, .7);
+    animation: dot-ping 2.2s cubic-bezier(0, 0, .2, 1) infinite;
+  }
+
+  /* ---------- Slow rotations ---------- */
+  @keyframes rotate360 { to { transform: rotate(360deg); } }
+  .spin-slow { animation: rotate360 18s linear infinite; }
+  .spin-reel { animation: rotate360 26s linear infinite; }
+
+  /* ---------- Hero perspective floor ---------- */
+  .hero-floor {
+    position: absolute; left: -12%; right: -12%; bottom: -4%; height: 46%;
+    background-image:
+      linear-gradient(rgba(255, 184, 0, .6) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 184, 0, .6) 1px, transparent 1px);
+    background-size: 52px 52px;
+    transform: perspective(500px) rotateX(62deg);
+    transform-origin: 50% 100%;
+    opacity: .12;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, .9), transparent 76%);
+    mask-image: linear-gradient(to top, rgba(0, 0, 0, .9), transparent 76%);
+  }
+  .hero-glow {
+    position: absolute; left: 50%; bottom: -20%;
+    width: 60vw; height: 40vh;
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse at center, rgba(255, 184, 0, .1), transparent 60%);
+    pointer-events: none;
+  }
+
+  /* ---------- Works filter ---------- */
+  .filter-btn {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 500;
+    letter-spacing: .22em; text-transform: uppercase; color: var(--fog);
+    padding: .6rem 1.15rem; border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, .09);
+    background: rgba(255, 255, 255, .04);
+    transition: color .3s ease, border-color .3s ease, background-color .3s ease, box-shadow .3s ease;
+  }
+  .filter-btn:hover { color: var(--ink); border-color: rgba(255, 184, 0, .45); }
+  .filter-btn.filter-active {
+    background: var(--amber); border-color: var(--amber); color: var(--void);
+    box-shadow: 0 0 26px rgba(255, 184, 0, .3);
+  }
+
+  /* ---------- Works grid filter animation ---------- */
+  .work-hide { display: none; }
+  @keyframes work-in {
+    0% { opacity: 0; transform: perspective(800px) scale(.92) translateY(18px); }
+    100% { opacity: 1; transform: perspective(800px) scale(1) translateY(0); }
+  }
+  .work-in { animation: work-in .6s cubic-bezier(.22, 1, .36, 1) backwards; }
+
+  /* ---------- Back to top ---------- */
+  #back-to-top {
+    position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 60;
+    width: 46px; height: 46px; display: grid; place-items: center;
+    border-radius: 999px;
+    background: rgba(12, 12, 16, .7); border: 1px solid rgba(255, 255, 255, .12); color: var(--ink);
+    opacity: 0; transform: translateY(18px); pointer-events: none;
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    transition: opacity .4s ease, transform .4s cubic-bezier(.22, 1, .36, 1), border-color .3s ease, color .3s ease;
+  }
+  #back-to-top.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  #back-to-top:hover { border-color: var(--amber); color: var(--amber); }
+
+  /* ---------- CTA panel noise ---------- */
+  .cta-noise {
+    position: absolute; inset: 0;
+    mix-blend-mode: multiply; opacity: .12;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  /* ---------- Footer links ---------- */
+  .footer-link {
+    display: inline-flex; align-items: center;
+    font-size: .85rem; color: var(--fog);
+    transition: color .3s ease, transform .3s cubic-bezier(.22, 1, .36, 1);
+  }
+  .footer-link:hover { color: var(--amber); transform: translateX(4px); }
+
+  /* ---------- Reduced motion ---------- */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important;
+    }
+    .reveal { opacity: 1; transform: none; }
+    .floaty, .marquee-track, .grain, .spin-slow, .spin-reel { animation: none !important; }
+  } 
+</style>
+<noscript>
+  <style>
+    .reveal { opacity: 1; transform: none; }
+    #mobile-menu { display: none; }
+  </style>
+</noscript>
+
+</head>
+
+<body class="font-body bg-void text-ink">
+
+<a class="skip-link" href="#home">Skip to content</a>
+
+<!-- Film grain overlay -->
+<div class="grain" aria-hidden="true"></div>
+
+<!-- Custom cursor: amber dot + trailing ring -->
+<div id="cursor-dot" aria-hidden="true"><span class="cursor-core"></span></div>
+<div id="cursor-ring" aria-hidden="true"><span class="cursor-core"></span></div>
+
+<!-- Scroll progress bar -->
+<div id="scroll-progress" role="presentation"></div>
+
+<!-- ============================ HEADER ============================ -->
+<header class="fixed inset-x-0 top-0 z-[80]">
+
+  <!-- Topbar (desktop) -->
+  <div id="topbar" class="hidden border-b border-white/5 bg-[#08080B] md:block">
+    <div class="mx-auto flex h-10 max-w-7xl items-center justify-between px-5 sm:px-8">
+      <div class="flex items-center gap-6 font-mono text-[10px] tracking-[.14em] text-fog">
+        <a href="tel:+971523185135" class="flex items-center gap-2 transition-colors hover:text-amber">
+          <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>+971 52 318 5135</span>
+        </a>
+        <a href="mailto:info@Trelixhive.ae" class="hidden items-center gap-2 transition-colors hover:text-amber sm:flex">
+          <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
+          <span>info@Trelixhive.ae</span>
+        </a>
+      </div>
+      <div class="flex items-center gap-6">
+        <p class="hidden items-center gap-2 font-mono text-[10px] tracking-[.14em] text-fog lg:flex">
+          <svg class="h-3 w-3 text-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Al Quoz Industrial Area 3, Dubai, UAE
+        </p>
+        <div class="flex items-center gap-4 text-fog">
+          <a href="#" aria-label="Trelix Hive on Facebook" class="transition-colors hover:text-amber">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="#" aria-label="Trelix Hive on X" class="transition-colors hover:text-amber">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
+          </a>
+          <a href="#" aria-label="Trelix Hive on Instagram" class="transition-colors hover:text-amber">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#" aria-label="Trelix Hive on LinkedIn" class="transition-colors hover:text-amber">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4V8h4v2a6 6 0 0 1 2-2z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+          <a href="#" aria-label="Trelix Hive on YouTube" class="transition-colors hover:text-amber">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav id="navbar" aria-label="Main navigation">
+    <div class="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 sm:px-8">
+      <a href="#home" class="flex items-center gap-3" aria-label="Trelix Hive — home">
+        <svg width="30" height="34" viewBox="0 0 34 38" aria-hidden="true"><polygon points="17,1 33,10 33,28 17,37 1,28 1,10" fill="#FFB800"/><polygon points="13,12.5 25.5,19 13,25.5" fill="#050507"/></svg>
+        <span class="font-display text-[1.35rem] uppercase leading-none tracking-[.06em]">Trelix<span class="text-amber">Hive</span></span>
+      </a>
+      <ul class="hidden items-center gap-7 lg:flex">
+        <li><a class="nav-link" href="#home">Home</a></li>
+        <li><a class="nav-link" href="#about">About</a></li>
+        <li><a class="nav-link" href="#studios">Studios</a></li>
+        <li><a class="nav-link" href="#services">Services</a></li>
+        <li><a class="nav-link" href="#work">Work</a></li>
+        <li><a class="nav-link" href="#blog">Blog</a></li>
+      </ul>
+      <div class="flex items-center gap-3">
+        <a href="#contact" class="btn-amber hidden !px-5 !py-2.5 !text-[10px] md:inline-flex"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail preview-icon"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg> Get a Quote</a>
+        <button id="menu-toggle" type="button" class="glass !font-semibold lg:!hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>  
+      </div>
+    </div>
+  </nav>
+</header>
+
+<!-- Mobile menu overlay -->
+<div id="mobile-menu" class="lg:hidden" aria-hidden="true">
+  <nav class="flex h-full flex-col justify-between overflow-y-auto px-7 pb-10 pt-28" aria-label="Mobile navigation">
+    <ul>
+      <li style="--i:0"><a class="mobile-link" href="#home"><span class="font-mono text-[10px] font-medium tracking-[.3em] text-amber">01</span><span class="font-display text-[2rem] uppercase leading-none">Home</span></a></li>
+      <li style="--i:1"><a class="mobile-link" href="#about"><span class="font-mono text-[10px] font-medium tracking-[.3em] text-amber">02</span><span class="font-display text-[2rem] uppercase leading-none">About</span></a></li>
+      <li style="--i:2"><a class="mobile-link" href="#studios"><span class="font-mono text-[10px] font-medium tracking-[.3em] text-amber">03</span><span class="font-display text-[2rem] uppercase leading-none">Studios</span></a></li>
+      <li style="--i:3"><a class="mobile-link" href="#services"><span class="font-mono text-[10px] font-medium tracking-[.3em] text-amber">04</span><span class="font-display text-[2rem] uppercase leading-none">Services</span></a></li>
+      <li style="--i:4"><a class="mobile-link" href="#work"><span class="font-mono text-[10px] font-medium tracking-[.3em] text-amber">05</span><span class="font-display text-[2rem] uppercase leading-none">Work</span></a></li>
+      <li style="--i:5"><a class="mobile-link" href="#blog"><span class="font-mono text-[10px] font-medium tracking-[.3em] text-amber">06</span><span class="font-display text-[2rem] uppercase leading-none">Blog</span></a></li>
+    </ul>
+    <div class="mt-10">
+      <a href="#contact" class="btn-amber w-full">Get a Quote</a>
+      <div class="mt-7 flex items-center justify-center gap-5 text-fog">
+        <a href="#" aria-label="Trelix Hive on Facebook" class="transition-colors hover:text-amber">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+        <a href="#" aria-label="Trelix Hive on X" class="transition-colors hover:text-amber">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
+        </a>
+        <a href="#" aria-label="Trelix Hive on Instagram" class="transition-colors hover:text-amber">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="#" aria-label="Trelix Hive on LinkedIn" class="transition-colors hover:text-amber">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4V8h4v2a6 6 0 0 1 2-2z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a href="#" aria-label="Trelix Hive on YouTube" class="transition-colors hover:text-amber">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+        </a>
+      </div>
+      <p class="mt-7 text-center font-mono text-[10px] uppercase tracking-[.18em] text-fog/80">+971 52 318 5135 — Al Quoz, Dubai</p>
+    </div>
+  </nav>
+</div>
+ 
+<main>
+
+<!-- ============================ 1 · HERO ============================ -->
+<section id="home" class="relative flex min-h-screen items-center overflow-hidden" aria-label="Trelix Hive — best video production company in Dubai">
+
+  <!-- Backdrop -->
+  <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4f09cc9b07d3.jpg" alt="Wide cinematic film set with professional lighting rigs" class="absolute inset-0 h-full w-full object-cover opacity-30" fetchpriority="high">
+  <div class="absolute inset-0 bg-gradient-to-b from-void/80 via-void/35 to-void" aria-hidden="true"></div>
+  <div class="absolute inset-0 bg-gradient-to-r from-void/85 via-void/25 to-transparent" aria-hidden="true"></div>
+  <div class="hero-floor" aria-hidden="true"></div>
+  <div class="hero-glow" aria-hidden="true"></div>
+
+  <div class="relative z-10 mx-auto w-full max-w-7xl px-5 pb-44 pt-36 sm:px-8 md:pb-40">
+    <!-- <div class="grid items-center gap-14 lg:grid-cols-[1.04fr_.96fr] xl:gap-16"> -->
+    <div class="grid items-center gap-14 lg:grid-cols-[1.65fr_.97fr] xl:gap-16">
+
+      <!-- Left: copy -->
+      <div>
+        <div class="reveal glass inline-flex items-center gap-2.5 rounded-full px-4 py-2">
+          <span class="dot-pulse text-amber"></span>
+          <span class="font-mono text-[9.5px] uppercase tracking-[.28em] text-ink/90 md:text-[10px]">See us @FIFA World Cup Qatar 2022™</span>
+        </div>
+
+        <h1 class="reveal mt-7 font-display text-[clamp(2.65rem,6vw,4.9rem)] uppercase leading-[1]" style="--d:.08s">
+          <span class="block">Best Video</span>
+          <span class="outline-text block_">Production</span>
+          <span class="block">Company in <span class="text-amber">Dubai</span></span>
+        </h1>
+
+        <p class="reveal mt-7 max-w-xl text-[15px] leading-relaxed text-fog md:text-lg" style="--d:.16s">
+          We bring ideas to life through Trelix storytelling, professional filming, editing and post-production
+          services that deliver impactful results — complete production solutions under one roof in Al Quoz, Dubai.
+        </p>
+
+        <div class="reveal mt-9 flex flex-wrap items-center gap-4" style="--d:.24s">
+          <a href="#contact" class="btn-amber">Get a Quote <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down h-4 w-4 transition-transform duration-300 group-hover:translate-y-1" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg></a>
+          <a href="#work" class="btn-glass">
+            <span class="grid h-8 w-8 place-items-center rounded-full border border-amber/50 text-amber">
+              <svg class="h-3 w-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            </span>
+            Explore Our Work
+          </a>
+        </div>
+
+        <!-- Stats -->
+        <div class="reveal glass mt-12 grid grid-cols-2 rounded-2xl sm:grid-cols-4 sm:divide-x sm:divide-white/10" style="--d:.32s">
+          <div class="px-4 py-5 text-center md:py-6">
+            <p class="font-display text-3xl leading-none md:text-[2.6rem]"><span data-count="11">0</span><span class="text-amber">+</span></p>
+            <p class="mt-2.5 font-mono text-[9px] uppercase tracking-[.26em] text-fog md:text-[10px]">Brand Partners</p>
+          </div>
+          <div class="px-4 py-5 text-center md:py-6">
+            <p class="font-display text-3xl leading-none md:text-[2.6rem]"><span data-count="19">0</span><span class="text-amber">+</span></p>
+            <p class="mt-2.5 font-mono text-[9px] uppercase tracking-[.26em] text-fog md:text-[10px]">Featured Works</p>
+          </div>
+          <div class="px-4 py-5 text-center md:py-6">
+            <p class="font-display text-3xl leading-none md:text-[2.6rem]"><span data-count="7">0</span></p>
+            <p class="mt-2.5 font-mono text-[9px] uppercase tracking-[.26em] text-fog md:text-[10px]">Content Lines</p>
+          </div>
+          <div class="px-4 py-5 text-center md:py-6">
+            <p class="font-display text-3xl leading-none md:text-[2.6rem]"><span data-count="48">0</span><span class="text-amber">FT</span></p>
+            <p class="mt-2.5 font-mono text-[9px] uppercase tracking-[.26em] text-fog md:text-[10px]">Flagship Studio</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: floating 3D composition (desktop) -->
+      <div class="relative hidden h-[580px] lg:block xl:h-[620px]">
+
+        <!-- (a) Main tilt card -->
+        <div class="absolute right-0 top-[42px] w-[93%]" data-parallax="14">
+          <div class="floaty" style="--r:-2deg">
+            <article class="tilt group relative h-[470px] xl:h-[500px]" data-cursor>
+              <div class="absolute inset-0 overflow-hidden rounded-3xl border border-white/10 bg-panel">
+                <img src="https://res.cloudinary.com/disivcuqr/image/upload/v1797888466/snippets-assets/v_5gbq.avif" alt="Cinema camera rig on a professional film set" class="h-full w-full object-cover" fetchpriority="high">
+                <div class="absolute inset-0 bg-gradient-to-t from-void/95 via-void/15 to-void/10" aria-hidden="true"></div>
+              </div>
+              <div class="tilt-pop absolute left-4 top-4">
+                <span class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-void/70 px-3 py-1.5 font-mono text-[9.5px] tracking-[.22em] text-ink/90 backdrop-blur">
+                  <span class="dot-pulse text-[#FF3B30]"></span>REC — 4K
+                </span>
+              </div>
+              <a href="#work" data-cursor aria-label="Watch the showreel — latest works" class="tilt-pop pulse-ring group absolute left-1/2 top-1/2 -ml-8 -mt-8 grid h-16 w-16 place-items-center rounded-full bg-amber text-void shadow-[0_10px_40px_rgba(255,184,0,.45)] transition-transform duration-300 hover:scale-110">
+                <svg class="ml-1 h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+              </a>
+              <div class="tilt-pop absolute inset-x-5 bottom-5 flex items-end justify-between gap-3">
+                <div>
+                  <p class="font-mono text-[9px] uppercase tracking-[.3em] text-amber">Now Shooting</p>
+                  <p class="mt-1.5 font-display text-xl uppercase leading-none md:text-2xl">On Set — Al Quoz</p>
+                </div>
+                <span class="hidden font-mono text-[9px] tracking-[.2em] text-fog xl:block">35MM • ISO 800</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- (b) Capability glass card -->
+        <div class="absolute -left-2 top-[14px] z-20 w-[250px]" data-parallax="32">
+          <div class="floaty" style="--r:2.5deg; --fd:-2.2s">
+            <div class="tilt glass rounded-2xl p-5" data-cursor>
+              <p class="font-mono text-[9px] uppercase tracking-[.3em] text-fog">Capability</p>
+              <p class="mt-1.5 font-display text-[1.35rem] uppercase leading-tight">4K Cinema Grade</p>
+              <p class="mt-1 font-mono text-[9px] uppercase tracking-[.18em] text-fog">Cameras • Lenses • Drones</p>
+              <div class="mt-4 flex items-center justify-between">
+                <div class="h-1 flex-1 overflow-hidden rounded-full bg-white/10">
+                  <div class="h-full w-[86%] rounded-full bg-amber shadow-[0_0_12px_rgba(255,184,0,.8)]"></div>
+                </div>
+                <span class="ml-3 font-mono text-[9px] text-amber">86%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- (c) FIFA World Cup glass card -->
+        <div class="absolute -left-1 bottom-[16px] z-20 w-[248px]" data-parallax="22">
+          <div class="floaty" style="--r:-2deg; --fd:-4.4s">
+            <div class="tilt glass flex items-center gap-4 rounded-2xl p-5" data-cursor>
+              <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-amber/40 bg-amber/10 text-amber">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </span>
+              <div>
+                <p class="font-display text-base uppercase leading-tight">FIFA World Cup</p>
+                <p class="mt-1 font-mono text-[9px] uppercase tracking-[.26em] text-fog">Qatar 2022 — Fanzone</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- (d) Live chip -->
+        <div class="absolute right-[8%] top-[-4px] z-30" data-parallax="42">
+          <div class="floaty" style="--r:1.5deg; --fd:-1.1s">
+            <span class="inline-flex items-center gap-2.5 rounded-full bg-amber px-4 py-2.5 font-mono text-[9.5px] font-bold uppercase tracking-[.22em] text-void shadow-[0_10px_36px_rgba(255,184,0,.4)]">
+              <span class="dot-pulse text-void"></span>Live from our 48FT Studio
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-width marquee strip -->
+  <div class="marquee absolute inset-x-0 bottom-0 z-10 border-t border-white/5 bg-void/70 py-4 backdrop-blur-sm">
+    <div class="marquee-track" style="--mq-speed:38s">
+      <div class="mq-group">
+        <span class="flex items-center gap-7 px-6 md:px-8"><span class="whitespace-nowrap font-mono text-[10px] uppercase tracking-[.35em] text-fog/70 md:text-[11px]">Video Production</span><span class="text-[10px] text-amber" aria-hidden="true">✦</span></span>
+        <span class="flex items-center gap-7 px-6 md:px-8"><span class="whitespace-nowrap font-mono text-[10px] uppercase tracking-[.35em] text-fog/70 md:text-[11px]">Podcast Production</span><span class="text-[10px] text-amber" aria-hidden="true">✦</span></span>
+        <span class="flex items-center gap-7 px-6 md:px-8"><span class="whitespace-nowrap font-mono text-[10px] uppercase tracking-[.35em] text-fog/70 md:text-[11px]">Studio Rental</span><span class="text-[10px] text-amber" aria-hidden="true">✦</span></span>
+        <span class="flex items-center gap-7 px-6 md:px-8"><span class="whitespace-nowrap font-mono text-[10px] uppercase tracking-[.35em] text-fog/70 md:text-[11px]">Equipment Rental</span><span class="text-[10px] text-amber" aria-hidden="true">✦</span></span>
+        <span class="flex items-center gap-7 px-6 md:px-8"><span class="whitespace-nowrap font-mono text-[10px] uppercase tracking-[.35em] text-fog/70 md:text-[11px]">Content Creation</span><span class="text-[10px] text-amber" aria-hidden="true">✦</span></span>
+        <span class="flex items-center gap-7 px-6 md:px-8"><span class="whitespace-nowrap font-mono text-[10px] uppercase tracking-[.35em] text-fog/70 md:text-[11px]">Post Production</span><span class="text-[10px] text-amber" aria-hidden="true">✦</span></span>
+        <span class="flex items-center gap-7 px-6 md:px-8"><span class="whitespace-nowrap font-mono text-[10px] uppercase tracking-[.35em] text-fog/70 md:text-[11px]">Virtual Video Production</span><span class="text-[10px] text-amber" aria-hidden="true">✦</span></span>
+      </div>
+      <div class="mq-group" aria-hidden="true">
+        <span class="flex items-center gap-7 px-6 md:px-8"><span class="whitespace-nowrap font-mono text-[10px] uppercase tracking-[.35em] text-fog/70 md:text-[11px]">Video Production</span><span class="text-[10px] text-amber">✦</span></span>
+        <span class="flex items-center gap-7 px-6 md:px-8"><span class="whitespace-nowrap font-mono text-[10px] uppercase tracking-[.35em] text-fog/70 md:text-[11px]">Podcast Production</span><span class="text-[10px] text-amber">✦</span></span>
+        <span class="flex items-center gap-7 px-6 md:px-8"><span class="whitespace-nowrap font-mono text-[10px] uppercase tracking-[.35em] text-fog/70 md:text-[11px]">Studio Rental</span><span class="text-[10px] text-amber">✦</span></span>
+        <span class="flex items-center gap-7 px-6 md:px-8"><span class="whitespace-nowrap font-mono text-[10px] uppercase tracking-[.35em] text-fog/70 md:text-[11px]">Equipment Rental</span><span class="text-[10px] text-amber">✦</span></span>
+        <span class="flex items-center gap-7 px-6 md:px-8"><span class="whitespace-nowrap font-mono text-[10px] uppercase tracking-[.35em] text-fog/70 md:text-[11px]">Content Creation</span><span class="text-[10px] text-amber">✦</span></span>
+        <span class="flex items-center gap-7 px-6 md:px-8"><span class="whitespace-nowrap font-mono text-[10px] uppercase tracking-[.35em] text-fog/70 md:text-[11px]">Post Production</span><span class="text-[10px] text-amber">✦</span></span>
+        <span class="flex items-center gap-7 px-6 md:px-8"><span class="whitespace-nowrap font-mono text-[10px] uppercase tracking-[.35em] text-fog/70 md:text-[11px]">Virtual Video Production</span><span class="text-[10px] text-amber">✦</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 2 · WHO WE ARE ============================ -->
+<section id="about" class="relative py-24 md:py-32" aria-label="Who we are">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8">
+    <div class="grid items-center gap-16 lg:grid-cols-2 lg:gap-20">
+
+      <!-- Image composition -->
+      <div class="reveal relative">
+        <div class="tilt group relative" data-cursor>
+          <div class="overflow-hidden rounded-3xl border border-white/10">
+            <img src="https://res.cloudinary.com/disivcuqr/image/upload/v1797889035/snippets-assets/v_hihm.avif" alt="Camera operator framing a shot on a professional film set" loading="lazy" decoding="async" class="aspect-[1] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]">
+          </div>
+        </div>
+
+        <!-- Rotating circular badge -->
+        <div class="absolute -left-4 -top-10 z-30 h-28 w-28 md:-left-8 md:h-32 md:w-32" aria-hidden="true">
+          <div class="relative h-full w-full rounded-full border border-white/10 bg-void/80 backdrop-blur">
+            <svg viewBox="0 0 200 200" class="spin-slow absolute inset-0 h-full w-full">
+              <defs><path id="hiveRing" d="M 100,100 m -75,0 a 75,75 0 1,1 150,0 a 75,75 0 1,1 -150,0"/></defs>
+              <text fill="#9B9BA4" font-size="13.5" letter-spacing="3.8" font-family="JetBrains Mono, monospace"><textPath href="#hiveRing">Trelix HIVE • DUBAI • EST. AL QUOZ •</textPath></text>
+            </svg>
+            <span class="absolute inset-0 grid place-items-center">
+              <svg width="26" height="29" viewBox="0 0 34 38" aria-hidden="true"><polygon points="17,1 33,10 33,28 17,37 1,28 1,10" fill="#FFB800"/><polygon points="13,12.5 25.5,19 13,25.5" fill="#050507"/></svg>
+            </span>
+          </div>
+        </div>
+
+        <!-- Overlapping secondary card -->
+        <div class="floaty absolute -bottom-10 -right-3 z-20 w-36 md:-right-8 md:w-44" style="--r:3deg">
+          <div class="overflow-hidden rounded-2xl border-4 border-void shadow-2xl shadow-black/60">
+            <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/36f11bc01d95.jpg" alt="Film set with production lighting during a night shoot" loading="lazy" decoding="async" class="aspect-square w-full object-cover">
+          </div>
+        </div>
+      </div>
+
+      <!-- Copy -->
+      <div>
+        <p class="eyebrow reveal  inline-flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-building preview-icon"><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M12 6h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M16 6h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/><path d="M8 6h.01"/><path d="M9 22v-3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"/><rect x="4" y="2" width="16" height="20" rx="2"/></svg> Who We Are</p>
+        <h2 class="reveal mt-5 font-display text-[clamp(2.1rem,4.4vw,3.8rem)] uppercase leading-[1.02]" style="--d:.07s">
+          Dubai's Complete<br><span class="outline-amber">Production House</span>
+        </h2>
+        <p class="reveal mt-7 text-base leading-relaxed text-fog" style="--d:.14s">
+          Trelix Hive is a video production company in Dubai specializing in high-quality visual content for brands,
+          businesses and creators. We combine creativity, technology and expertise to deliver impactful results.
+        </p>
+        <p class="reveal mt-4 text-base leading-relaxed text-fog" style="--d:.2s">
+          Alongside video production, we run professional podcast productions, rent out fully equipped photo &amp; video
+          studios, and supply cameras, lighting and essential production gear — everything under one hive.
+        </p>
+
+        <ul class="reveal mt-8 grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2" style="--d:.26s">
+          <li class="flex items-center gap-3">
+            <span class="grid h-6 w-6 shrink-0 place-items-center rounded-full border border-amber/40 bg-amber/10 text-amber">
+              <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            </span>
+            <span class="text-sm font-medium text-ink/90">Trelix storytelling</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <span class="grid h-6 w-6 shrink-0 place-items-center rounded-full border border-amber/40 bg-amber/10 text-amber">
+              <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            </span>
+            <span class="text-sm font-medium text-ink/90">Professional filming</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <span class="grid h-6 w-6 shrink-0 place-items-center rounded-full border border-amber/40 bg-amber/10 text-amber">
+              <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            </span>
+            <span class="text-sm font-medium text-ink/90">Editing &amp; post-production</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <span class="grid h-6 w-6 shrink-0 place-items-center rounded-full border border-amber/40 bg-amber/10 text-amber">
+              <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            </span>
+            <span class="text-sm font-medium text-ink/90">Podcast &amp; studio rentals</span>
+          </li>
+        </ul>
+
+        <a href="#services" class="arrow-link text-sm reveal mt-10" style="--d:.32s">Explore Our Services <span class="arr text-base" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 3 · LATEST WORKS ============================ -->
+<section id="work" class="relative border-t border-white/5 py-24 md:py-32" aria-label="Latest works">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8">
+
+    <div class="flex flex-col gap-8 lg:flex-col lg:items-center lg:justify-center">
+      <div class="text-center">
+        <p class="eyebrow reveal inline-flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-video preview-icon"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg> Latest Works</p>
+        <h2 class="reveal mt-5 font-display text-[clamp(2.1rem,4.4vw,3.8rem)] uppercase leading-[1.02]" style="--d:.07s">
+          Stories We've Told <span class="outline-text">On Screen</span>
+        </h2>
+      </div>
+      <div class="reveal flex flex-wrap gap-2.5" style="--d:.14s" role="group" aria-label="Filter works by category">
+        <button type="button" class="filter-btn filter-active" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="filter-btn" data-filter="music" aria-pressed="false">Music</button>
+        <button type="button" class="filter-btn" data-filter="tvprograms" aria-pressed="false">TV Programs</button>
+        <button type="button" class="filter-btn" data-filter="promotional" aria-pressed="false">Promotional</button>
+        <button type="button" class="filter-btn" data-filter="commercial" aria-pressed="false">Commercial</button>
+        <button type="button" class="filter-btn" data-filter="corporate" aria-pressed="false">Corporate</button>
+        <button type="button" class="filter-btn" data-filter="product" aria-pressed="false">Product</button>
+        <button type="button" class="filter-btn" data-filter="documentary" aria-pressed="false">Documentary</button>
+      </div>
+    </div>
+
+    <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+
+      <!-- Work card 1 -->
+      <div class="reveal" style="--d:0s">
+        <article class="work-card tilt group relative" data-cat="music" data-cursor>
+          <div class="relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/10 bg-panel">
+            <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/36f11bc01d95.jpg" alt="Film set lighting rig during the Malo Malo music video shoot" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.08]">
+            <div class="absolute inset-0 bg-gradient-to-t from-void/95 via-void/10 to-transparent" aria-hidden="true"></div>
+            <span class="glass absolute left-3.5 top-3.5 rounded-full px-3 py-1 font-mono text-[9px] uppercase tracking-[.22em] text-ink/90">Music</span>
+            <div class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5">
+              <div>
+                <h3 class="font-display text-lg uppercase leading-tight md:text-xl">Malo Malo</h3>
+                <p class="mt-1.5 font-mono text-[9.5px] uppercase tracking-[.2em] text-fog">Ethiopian Music Video</p>
+              </div>
+              <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-amber text-void transition-transform duration-500 group-hover:-translate-y-1.5 group-hover:translate-x-1.5" aria-hidden="true">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>
+              </span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Work card 2 -->
+      <div class="reveal" style="--d:.06s">
+        <article class="work-card tilt group relative" data-cat="music" data-cursor>
+          <div class="relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/10 bg-panel">
+            <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/920826f34bc2.jpg" alt="Camera crew capturing a live performance for the Sentinela da Manhã official video" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.08]">
+            <div class="absolute inset-0 bg-gradient-to-t from-void/95 via-void/10 to-transparent" aria-hidden="true"></div>
+            <span class="glass absolute left-3.5 top-3.5 rounded-full px-3 py-1 font-mono text-[9px] uppercase tracking-[.22em] text-ink/90">Music</span>
+            <div class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5">
+              <div>
+                <h3 class="font-display text-lg uppercase leading-tight md:text-xl">Sentinela da Manhã</h3>
+                <p class="mt-1.5 font-mono text-[9.5px] uppercase tracking-[.2em] text-fog">2022 Official Video</p>
+              </div>
+              <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-amber text-void transition-transform duration-500 group-hover:-translate-y-1.5 group-hover:translate-x-1.5" aria-hidden="true">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>
+              </span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Work card 3 -->
+      <div class="reveal" style="--d:.12s">
+        <article class="work-card tilt group relative" data-cat="promotional" data-cursor>
+          <div class="relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/10 bg-panel">
+            <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/1f74456bbbd3.jpg" alt="Broadcast lighting setup at the FIFA Qatar 2022 Fanzone" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.08]">
+            <div class="absolute inset-0 bg-gradient-to-t from-void/95 via-void/10 to-transparent" aria-hidden="true"></div>
+            <span class="glass absolute left-3.5 top-3.5 rounded-full px-3 py-1 font-mono text-[9px] uppercase tracking-[.22em] text-ink/90">Promotional</span>
+            <div class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5">
+              <div>
+                <h3 class="font-display text-lg uppercase leading-tight md:text-xl">FIFA Qatar 2022 Fanzone</h3>
+                <p class="mt-1.5 font-mono text-[9.5px] uppercase tracking-[.2em] text-fog">FIFA World Cup — Asian Zone</p>
+              </div>
+              <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-amber text-void transition-transform duration-500 group-hover:-translate-y-1.5 group-hover:translate-x-1.5" aria-hidden="true">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>
+              </span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Work card 4 -->
+      <div class="reveal" style="--d:0s">
+        <article class="work-card tilt group relative" data-cat="product" data-cursor>
+          <div class="relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/10 bg-panel">
+            <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c3819bd72b34.jpg" alt="Product table ready for the Clikon smoothie maker commercial shoot" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.08]">
+            <div class="absolute inset-0 bg-gradient-to-t from-void/95 via-void/10 to-transparent" aria-hidden="true"></div>
+            <span class="glass absolute left-3.5 top-3.5 rounded-full px-3 py-1 font-mono text-[9px] uppercase tracking-[.22em] text-ink/90">Product</span>
+            <div class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5">
+              <div>
+                <h3 class="font-display text-lg uppercase leading-tight md:text-xl">Clikon Smoothie Maker</h3>
+                <p class="mt-1.5 font-mono text-[9.5px] uppercase tracking-[.2em] text-fog">Product Film</p>
+              </div>
+              <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-amber text-void transition-transform duration-500 group-hover:-translate-y-1.5 group-hover:translate-x-1.5" aria-hidden="true">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>
+              </span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Work card 5 -->
+      <div class="reveal" style="--d:.06s">
+        <article class="work-card tilt group relative" data-cat="commercial" data-cursor>
+          <div class="relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/10 bg-panel">
+            <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/af997d68526f.jpg" alt="Cinema camera on set for the Malabar Gold jewellery TVC" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.08]">
+            <div class="absolute inset-0 bg-gradient-to-t from-void/95 via-void/10 to-transparent" aria-hidden="true"></div>
+            <span class="glass absolute left-3.5 top-3.5 rounded-full px-3 py-1 font-mono text-[9px] uppercase tracking-[.22em] text-ink/90">Commercial</span>
+            <div class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5">
+              <div>
+                <h3 class="font-display text-lg uppercase leading-tight md:text-xl">Malabar Gold | Bella Collections</h3>
+                <p class="mt-1.5 font-mono text-[9.5px] uppercase tracking-[.2em] text-fog">Jewellery TVC</p>
+              </div>
+              <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-amber text-void transition-transform duration-500 group-hover:-translate-y-1.5 group-hover:translate-x-1.5" aria-hidden="true">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>
+              </span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Work card 6 -->
+      <div class="reveal" style="--d:.12s">
+        <article class="work-card tilt group relative" data-cat="commercial" data-cursor>
+          <div class="relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/10 bg-panel">
+            <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4f09cc9b07d3.jpg" alt="Wide cinematic film set built for the Jetour 4K launch film" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.08]">
+            <div class="absolute inset-0 bg-gradient-to-t from-void/95 via-void/10 to-transparent" aria-hidden="true"></div>
+            <span class="glass absolute left-3.5 top-3.5 rounded-full px-3 py-1 font-mono text-[9px] uppercase tracking-[.22em] text-ink/90">Commercial</span>
+            <div class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5">
+              <div>
+                <h3 class="font-display text-lg uppercase leading-tight md:text-xl">Jetour Final</h3>
+                <p class="mt-1.5 font-mono text-[9.5px] uppercase tracking-[.2em] text-fog">4K Launch Film</p>
+              </div>
+              <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-amber text-void transition-transform duration-500 group-hover:-translate-y-1.5 group-hover:translate-x-1.5" aria-hidden="true">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>
+              </span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Work card 7 -->
+      <div class="reveal" style="--d:0s">
+        <article class="work-card tilt group relative" data-cat="corporate" data-cursor>
+          <div class="relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/10 bg-panel">
+            <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/766316475249.jpg" alt="Studio monitors running a multi-cam corporate sports event stream in Dubai" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.08]">
+            <div class="absolute inset-0 bg-gradient-to-t from-void/95 via-void/10 to-transparent" aria-hidden="true"></div>
+            <span class="glass absolute left-3.5 top-3.5 rounded-full px-3 py-1 font-mono text-[9px] uppercase tracking-[.22em] text-ink/90">Corporate</span>
+            <div class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5">
+              <div>
+                <h3 class="font-display text-lg uppercase leading-tight md:text-xl">Corporate Sports Event</h3>
+                <p class="mt-1.5 font-mono text-[9.5px] uppercase tracking-[.2em] text-fog">Dubai</p>
+              </div>
+              <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-amber text-void transition-transform duration-500 group-hover:-translate-y-1.5 group-hover:translate-x-1.5" aria-hidden="true">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>
+              </span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Work card 8 -->
+      <div class="reveal" style="--d:.06s">
+        <article class="work-card tilt group relative" data-cat="corporate" data-cursor>
+          <div class="relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/10 bg-panel">
+            <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/f12955f0cde7.jpg" alt="Edit bay timeline during the Ariston water heaters CSR activity film" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.08]">
+            <div class="absolute inset-0 bg-gradient-to-t from-void/95 via-void/10 to-transparent" aria-hidden="true"></div>
+            <span class="glass absolute left-3.5 top-3.5 rounded-full px-3 py-1 font-mono text-[9px] uppercase tracking-[.22em] text-ink/90">Corporate</span>
+            <div class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5">
+              <div>
+                <h3 class="font-display text-lg uppercase leading-tight md:text-xl">Ariston Water Heaters</h3>
+                <p class="mt-1.5 font-mono text-[9.5px] uppercase tracking-[.2em] text-fog">CSR Activity</p>
+              </div>
+              <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-amber text-void transition-transform duration-500 group-hover:-translate-y-1.5 group-hover:translate-x-1.5" aria-hidden="true">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>
+              </span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Work card 9 -->
+      <div class="reveal" style="--d:.12s">
+        <article class="work-card tilt group relative" data-cat="documentary" data-cursor>
+          <div class="relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/10 bg-panel">
+            <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/8b853484f7a4.jpg" alt="Grading suite where the Matrix Agro Face documentary is colour graded" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.08]">
+            <div class="absolute inset-0 bg-gradient-to-t from-void/95 via-void/10 to-transparent" aria-hidden="true"></div>
+            <span class="glass absolute left-3.5 top-3.5 rounded-full px-3 py-1 font-mono text-[9px] uppercase tracking-[.22em] text-ink/90">Documentary</span>
+            <div class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5">
+              <div>
+                <h3 class="font-display text-lg uppercase leading-tight md:text-xl">Matrix — Agro Face</h3>
+                <p class="mt-1.5 font-mono text-[9.5px] uppercase tracking-[.2em] text-fog">ACIX Middle East</p>
+              </div>
+              <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-amber text-void transition-transform duration-500 group-hover:-translate-y-1.5 group-hover:translate-x-1.5" aria-hidden="true">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>
+              </span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Work card 10 -->
+      <div class="reveal sm:col-span-2 lg:col-span-1" style="--d:.06s">
+        <article class="work-card tilt group relative" data-cat="tvprograms" data-cursor>
+          <div class="relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/10 bg-panel">
+            <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/f992ad92b1aa.jpg" alt="Camera operator framing a shot for a commercial broadcast production" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.08]">
+            <div class="absolute inset-0 bg-gradient-to-t from-void/95 via-void/10 to-transparent" aria-hidden="true"></div>
+            <span class="glass absolute left-3.5 top-3.5 rounded-full px-3 py-1 font-mono text-[9px] uppercase tracking-[.22em] text-ink/90">TV Programs</span>
+            <div class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5">
+              <div>
+                <h3 class="font-display text-lg uppercase leading-tight md:text-xl">TVC 01 HQ</h3>
+                <p class="mt-1.5 font-mono text-[9.5px] uppercase tracking-[.2em] text-fog">Commercial Broadcast</p>
+              </div>
+              <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-amber text-void transition-transform duration-500 group-hover:-translate-y-1.5 group-hover:translate-x-1.5" aria-hidden="true">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>
+              </span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 4 · OUR SERVICES ============================ -->
+<section id="services" class="relative border-t border-white/5 py-24 md:py-32" aria-label="Our services">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8">
+
+    <div class="max-w-2xl">
+      <p class="eyebrow reveal inline-flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-life-buoy preview-icon"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/><circle cx="12" cy="12" r="4"/></svg> Our Services</p>
+      <h2 class="reveal mt-5 font-display text-[clamp(2.1rem,4.4vw,3.8rem)] uppercase leading-[1.02]" style="--d:.07s">
+        From Spark <span class="outline-text">To Screen</span>
+      </h2>
+    </div>
+
+    <div class="mt-14 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+
+      <!-- 01 Content Creation -->
+      <div class="reveal" style="--d:0s">
+        <article class="tilt glass group relative h-full rounded-2xl p-7 transition-colors duration-300 hover:border-amber/40" data-cursor>
+          <div class="flex items-start justify-between">
+            <span class="tilt-pop grid h-12 w-12 place-items-center rounded-full border border-amber/30 bg-amber/10 text-amber shadow-[0_0_30px_rgba(255,184,0,.22)]">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
+            </span>
+            <span class="tilt-pop-deep font-mono text-xs tracking-[.3em] text-amber">01</span>
+          </div>
+          <h3 class="mt-6 font-display text-[1.4rem] uppercase leading-tight">Content Creation</h3>
+          <p class="mt-3 text-sm leading-relaxed text-fog">Trelix Hive helps you create content tailored to your brand, audience and goals — built to perform on every platform.</p>
+          <a href="#contact" class="arrow-link mt-7">Explore <span class="arr" aria-hidden="true">→</span></a>
+        </article>
+      </div>
+
+      <!-- 02 Video Production -->
+      <div class="reveal" style="--d:.08s">
+        <article class="tilt glass group relative h-full rounded-2xl p-7 transition-colors duration-300 hover:border-amber/40" data-cursor>
+          <div class="flex items-start justify-between">
+            <span class="tilt-pop grid h-12 w-12 place-items-center rounded-full border border-amber/30 bg-amber/10 text-amber shadow-[0_0_30px_rgba(255,184,0,.22)]">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+            </span>
+            <span class="tilt-pop-deep font-mono text-xs tracking-[.3em] text-amber">02</span>
+          </div>
+          <h3 class="mt-6 font-display text-[1.4rem] uppercase leading-tight">Video Production</h3>
+          <p class="mt-3 text-sm leading-relaxed text-fog">We enrich your ideas with our skilfully planned language of visuals — from concept and scripting to the final cut.</p>
+          <a href="#contact" class="arrow-link mt-7">Explore <span class="arr" aria-hidden="true">→</span></a>
+        </article>
+      </div>
+
+      <!-- 03 Post Production -->
+      <div class="reveal" style="--d:.16s">
+        <article class="tilt glass group relative h-full rounded-2xl p-7 transition-colors duration-300 hover:border-amber/40" data-cursor>
+          <div class="flex items-start justify-between">
+            <span class="tilt-pop grid h-12 w-12 place-items-center rounded-full border border-amber/30 bg-amber/10 text-amber shadow-[0_0_30px_rgba(255,184,0,.22)]">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4M7.5 7v10M12 4v16M16.5 7v10M21 10v4"/></svg>
+            </span>
+            <span class="tilt-pop-deep font-mono text-xs tracking-[.3em] text-amber">03</span>
+          </div>
+          <h3 class="mt-6 font-display text-[1.4rem] uppercase leading-tight">Post Production</h3>
+          <p class="mt-3 text-sm leading-relaxed text-fog">We embellish your vision to its finest form — editing, colour grading, sound design and VFX that polish every frame.</p>
+          <a href="#contact" class="arrow-link mt-7">Explore <span class="arr" aria-hidden="true">→</span></a>
+        </article>
+      </div>
+
+      <!-- 04 Virtual Video Production -->
+      <div class="reveal" style="--d:.24s">
+        <article class="tilt glass group relative h-full rounded-2xl p-7 transition-colors duration-300 hover:border-amber/40" data-cursor>
+          <div class="flex items-start justify-between">
+            <span class="tilt-pop grid h-12 w-12 place-items-center rounded-full border border-amber/30 bg-amber/10 text-amber shadow-[0_0_30px_rgba(255,184,0,.22)]">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </span>
+            <span class="tilt-pop-deep font-mono text-xs tracking-[.3em] text-amber">04</span>
+          </div>
+          <h3 class="mt-6 font-display text-[1.4rem] uppercase leading-tight">Virtual Video Production</h3>
+          <p class="mt-3 text-sm leading-relaxed text-fog">We are remodelling the key elements of video shooting with virtual production technology — limitless worlds, in-studio.</p>
+          <a href="#contact" class="arrow-link mt-7">Explore <span class="arr" aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </div>
+
+    <!-- Also in the hive -->
+    <div class="reveal glass mt-8 flex flex-col gap-5 rounded-2xl p-6 md:flex-row md:items-center md:justify-between" style="--d:.1s">
+      <p class="font-mono text-[11px] uppercase tracking-[.3em] text-amber">Also in the Hive →</p>
+      <div class="flex flex-wrap gap-3">
+        <span class="glass rounded-full px-5 py-2.5 font-mono text-[9.5px] uppercase tracking-[.22em] text-ink/85">Podcast Production</span>
+        <span class="glass rounded-full px-5 py-2.5 font-mono text-[9.5px] uppercase tracking-[.22em] text-ink/85">Studio Rental</span>
+        <span class="glass rounded-full px-5 py-2.5 font-mono text-[9.5px] uppercase tracking-[.22em] text-ink/85">Equipment Rental (Cameras • Lighting • Gear)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 5 · OUR STUDIO ============================ -->
+<section id="studios" class="relative border-t border-white/5 py-24 md:py-32" aria-label="Our studio">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8">
+    <div class="grid items-center gap-16 lg:grid-cols-2 lg:gap-20">
+
+      <!-- Copy -->
+      <div>
+        <p class="eyebrow reveal">— Our Studio</p>
+        <h2 class="reveal mt-5 font-display text-[clamp(2.1rem,4.4vw,3.8rem)] uppercase leading-[1.02]" style="--d:.07s">
+          A 48-Foot Playground <span class="block">For <span class="outline-amber">Light &amp; Shadow</span></span>
+        </h2>
+        <p class="reveal mt-7 max-w-xl text-[15px] leading-relaxed text-fog" style="--d:.14s">
+          Our flagship studio in Al Quoz is built for photo and video shoots of every scale — with professional
+          lighting, cameras and production gear available on-site, plus fully equipped podcast setups.
+        </p>
+
+        <div class="reveal mt-9 grid grid-cols-1 gap-3 sm:grid-cols-2" style="--d:.2s">
+          <div class="glass flex items-center gap-3.5 rounded-xl px-4 py-4">
+            <svg class="h-3 w-3 shrink-0 text-amber" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 1 22 6.5 22 17.5 12 23 2 17.5 2 6.5"/></svg>
+            <div>
+              <p class="font-mono text-[12px] font-medium uppercase tracking-[.08em] text-ink">48FT / 14.5M</p>
+              <p class="mt-1 font-mono text-[9px] uppercase tracking-[.26em] text-fog">Studio Length</p>
+            </div>
+          </div>
+          <div class="glass flex items-center gap-3.5 rounded-xl px-4 py-4">
+            <svg class="h-3 w-3 shrink-0 text-amber" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 1 22 6.5 22 17.5 12 23 2 17.5 2 6.5"/></svg>
+            <div>
+              <p class="font-mono text-[12px] font-medium uppercase tracking-[.08em] text-ink">Pro Lighting &amp; Camera Gear</p>
+              <p class="mt-1 font-mono text-[9px] uppercase tracking-[.26em] text-fog">Available On-Site</p>
+            </div>
+          </div>
+          <div class="glass flex items-center gap-3.5 rounded-xl px-4 py-4">
+            <svg class="h-3 w-3 shrink-0 text-amber" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 1 22 6.5 22 17.5 12 23 2 17.5 2 6.5"/></svg>
+            <div>
+              <p class="font-mono text-[12px] font-medium uppercase tracking-[.08em] text-ink">Podcast Ready</p>
+              <p class="mt-1 font-mono text-[9px] uppercase tracking-[.26em] text-fog">Fully Equipped Setups</p>
+            </div>
+          </div>
+          <div class="glass flex items-center gap-3.5 rounded-xl px-4 py-4">
+            <svg class="h-3 w-3 shrink-0 text-amber" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 1 22 6.5 22 17.5 12 23 2 17.5 2 6.5"/></svg>
+            <div>
+              <p class="font-mono text-[12px] font-medium uppercase tracking-[.08em] text-ink">Photo &amp; Video</p>
+              <p class="mt-1 font-mono text-[9px] uppercase tracking-[.26em] text-fog">Built for Any Production</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal mt-10 flex flex-wrap items-center gap-4" style="--d:.26s">
+          <a href="#contact" class="btn-amber">Book the Studio</a>
+          <a href="tel:+971523185135" class="btn-glass">
+            <svg class="h-3.5 w-3.5 text-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            +971 52 318 5135
+          </a>
+        </div>
+      </div>
+
+      <!-- Image composition -->
+      <div class="reveal relative" style="--d:.12s">
+        <div class="floaty" style="--r:-2deg">
+          <div class="tilt glass rounded-[2rem] p-2.5 shadow-2xl shadow-black/60" data-cursor>
+            <div class="relative overflow-hidden rounded-[1.65rem]">
+              <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/1f74456bbbd3.jpg" alt="Cinema-grade studio lighting setup inside the Trelix Hive flagship studio" loading="lazy" decoding="async" class="h-[380px] w-full object-cover md:h-[480px]">
+              <div class="absolute inset-0 bg-gradient-to-t from-void/60 via-transparent to-transparent" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating 48FT stat card -->
+        <div class="floaty absolute -bottom-9 -left-3 z-20" style="--r:2deg; --fd:-3s">
+          <div class="tilt glass rounded-2xl px-6 py-5 shadow-2xl shadow-black/70" data-cursor>
+            <p class="font-display text-5xl leading-none"><span class="text-amber">48</span>FT</p>
+            <p class="mt-2.5 font-mono text-[9.5px] uppercase tracking-[.3em] text-fog">Flagship Studio</p>
+          </div>
+        </div>
+
+        <!-- Amber chip -->
+        <div class="floaty absolute -top-5 right-5 z-20" style="--r:-2deg; --fd:-5s">
+          <span class="inline-flex items-center gap-2 rounded-full bg-amber px-4 py-2 font-mono text-[9.5px] font-bold uppercase tracking-[.25em] text-void shadow-[0_10px_30px_rgba(255,184,0,.4)]">Al Quoz • Dubai</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 6 · CLIENTS ============================ -->
+<section class="relative border-t border-white/5 py-20 md:py-28" aria-label="Trusted by brands worldwide">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8">
+    <p class="eyebrow reveal text-center">— Trusted by Brands Worldwide</p>
+  </div>
+
+  <div class="reveal mt-12 space-y-7" style="--d:.1s">
+    <!-- Row 1 -->
+    <div class="marquee marquee-mask">
+      <div class="marquee-track" style="--mq-speed:46s">
+        <div class="mq-group">
+          <div class="flex shrink-0 items-center"><span class="cursor-default whitespace-nowrap px-7 font-display text-3xl uppercase text-white/20 transition-colors duration-300 hover:text-amber md:px-9 md:text-5xl">Toyota</span><svg class="h-3 w-3 shrink-0 text-amber/50 md:h-3.5 md:w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 1 22 6.5 22 17.5 12 23 2 17.5 2 6.5"/></svg></div>
+          <div class="flex shrink-0 items-center"><span class="cursor-default whitespace-nowrap px-7 font-display text-3xl uppercase text-white/20 transition-colors duration-300 hover:text-amber md:px-9 md:text-5xl">Malabar Gold &amp; Diamonds</span><svg class="h-3 w-3 shrink-0 text-amber/50 md:h-3.5 md:w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 1 22 6.5 22 17.5 12 23 2 17.5 2 6.5"/></svg></div>
+          <div class="flex shrink-0 items-center"><span class="cursor-default whitespace-nowrap px-7 font-display text-3xl uppercase text-white/20 transition-colors duration-300 hover:text-amber md:px-9 md:text-5xl">FIFA World Cup Qatar 2022</span><svg class="h-3 w-3 shrink-0 text-amber/50 md:h-3.5 md:w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 1 22 6.5 22 17.5 12 23 2 17.5 2 6.5"/></svg></div>
+          <div class="flex shrink-0 items-center"><span class="cursor-default whitespace-nowrap px-7 font-display text-3xl uppercase text-white/20 transition-colors duration-300 hover:text-amber md:px-9 md:text-5xl">Jetour</span><svg class="h-3 w-3 shrink-0 text-amber/50 md:h-3.5 md:w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 1 22 6.5 22 17.5 12 23 2 17.5 2 6.5"/></svg></div>
+          <div class="flex shrink-0 items-center"><span class="cursor-default whitespace-nowrap px-7 font-display text-3xl uppercase text-white/20 transition-colors duration-300 hover:text-amber md:px-9 md:text-5xl">Clikon</span><svg class="h-3 w-3 shrink-0 text-amber/50 md:h-3.5 md:w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 1 22 6.5 22 17.5 12 23 2 17.5 2 6.5"/></svg></div>
+          <div class="flex shrink-0 items-center"><span class="cursor-default whitespace-nowrap px-7 font-display text-3xl uppercase text-white/20 transition-colors duration-300 hover:text-amber md:px-9 md:text-5xl">Ariston</span><svg class="h-3 w-3 shrink-0 text-amber/50 md:h-3.5 md:w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 1 22 6.5 22 17.5 12 23 2 17.5 2 6.5"/></svg></div>
+        </div>
+        <div class="mq-group" aria-hidden="true">
+          <div class="flex shrink-0 items-center"><span class="whitespace-nowrap px-7 font-display text-3xl uppercase text-white/20 md:px-9 md:text-5xl">Toyota</span><svg class="h-3 w-3 shrink-0 text-amber/50 md:h-3.5 md:w-3.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 1 22 6.5 22 17.5 12 23 2 17.5 2 6.5"/></svg></div>
+          <div class="flex shrink-0 items-center"><span class="whitespace-nowrap px-7 font-display text-3xl uppercase text-white/20 md:px-9 md:text-5xl">Malabar Gold &amp; Diamonds</span><svg class="h-3 w-3 shrink-0 text-amber/50 md:h-3.5 md:w-3.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 1 22 6.5 22 17.5 12 23 2 17.5 2 6.5"/></svg></div>
+          <div class="flex shrink-0 items-center"><span class="whitespace-nowrap px-7 font-display text-3xl uppercase text-white/20 md:px-9 md:text-5xl">FIFA World Cup Qatar 2022</span><svg class="h-3 w-3 shrink-0 text-amber/50 md:h-3.5 md:w-3.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 1 22 6.5 22 17.5 12 23 2 17.5 2 6.5"/></svg></div>
+          <div class="flex shrink-0 items-center"><span class="whitespace-nowrap px-7 font-display text-3xl uppercase text-white/20 md:px-9 md:text-5xl">Jetour</span><svg class="h-3 w-3 shrink-0 text-amber/50 md:h-3.5 md:w-3.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 1 22 6.5 22 17.5 12 23 2 17.5 2 6.5"/></svg></div>
+          <div class="flex shrink-0 items-center"><span class="whitespace-nowrap px-7 font-display text-3xl uppercase text-white/20 md:px-9 md:text-5xl">Clikon</span><svg class="h-3 w-3 shrink-0 text-amber/50 md:h-3.5 md:w-3.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 1 22 6.5 22 17.5 12 23 2 17.5 2 6.5"/></svg></div>
+          <div class="flex shrink-0 items-center"><span class="whitespace-nowrap px-7 font-display text-3xl uppercase text-white/20 md:px-9 md:text-5xl">Ariston</span><svg class="h-3 w-3 shrink-0 text-amber/50 md:h-3.5 md:w-3.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 1 22 6.5 22 17.5 12 23 2 17.5 2 6.5"/></svg></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 2 (reverse) -->
+    <div class="marquee marquee-mask marquee-reverse">
+      <div class="marquee-track" style="--mq-speed:54s">
+        <div class="mq-group">
+          <div class="flex shrink-0 items-center"><span class="cursor-default whitespace-nowrap px-7 font-display text-3xl uppercase text-white/20 transition-colors duration-300 hover:text-amber md:px-9 md:text-5xl">Al Wasl Water</span><svg class="h-3 w-3 shrink-0 text-amber/50 md:h-3.5 md:w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 1 22 6.5 22 17.5 12 23 2 17.5 2 6.5"/></svg></div>
+          <div class="flex shrink-0 items-center"><span class="cursor-default whitespace-nowrap px-7 font-display text-3xl uppercase text-white/20 transition-colors duration-300 hover:text-amber md:px-9 md:text-5xl">KMM Group</span><svg class="h-3 w-3 shrink-0 text-amber/50 md:h-3.5 md:w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 1 22 6.5 22 17.5 12 23 2 17.5 2 6.5"/></svg></div>
+          <div class="flex shrink-0 items-center"><span class="cursor-default whitespace-nowrap px-7 font-display text-3xl uppercase text-white/20 transition-colors duration-300 hover:text-amber md:px-9 md:text-5xl">Bake Al Arab</span><svg class="h-3 w-3 shrink-0 text-amber/50 md:h-3.5 md:w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 1 22 6.5 22 17.5 12 23 2 17.5 2 6.5"/></svg></div>
+          <div class="flex shrink-0 items-center"><span class="cursor-default whitespace-nowrap px-7 font-display text-3xl uppercase text-white/20 transition-colors duration-300 hover:text-amber md:px-9 md:text-5xl">ACIX Middle East</span><svg class="h-3 w-3 shrink-0 text-amber/50 md:h-3.5 md:w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 1 22 6.5 22 17.5 12 23 2 17.5 2 6.5"/></svg></div>
+          <div class="flex shrink-0 items-center"><span class="cursor-default whitespace-nowrap px-7 font-display text-3xl uppercase text-white/20 transition-colors duration-300 hover:text-amber md:px-9 md:text-5xl">Laspinas</span><svg class="h-3 w-3 shrink-0 text-amber/50 md:h-3.5 md:w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 1 22 6.5 22 17.5 12 23 2 17.5 2 6.5"/></svg></div>
+        </div>
+        <div class="mq-group" aria-hidden="true">
+          <div class="flex shrink-0 items-center"><span class="whitespace-nowrap px-7 font-display text-3xl uppercase text-white/20 md:px-9 md:text-5xl">Al Wasl Water</span><svg class="h-3 w-3 shrink-0 text-amber/50 md:h-3.5 md:w-3.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 1 22 6.5 22 17.5 12 23 2 17.5 2 6.5"/></svg></div>
+          <div class="flex shrink-0 items-center"><span class="whitespace-nowrap px-7 font-display text-3xl uppercase text-white/20 md:px-9 md:text-5xl">KMM Group</span><svg class="h-3 w-3 shrink-0 text-amber/50 md:h-3.5 md:w-3.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 1 22 6.5 22 17.5 12 23 2 17.5 2 6.5"/></svg></div>
+          <div class="flex shrink-0 items-center"><span class="whitespace-nowrap px-7 font-display text-3xl uppercase text-white/20 md:px-9 md:text-5xl">Bake Al Arab</span><svg class="h-3 w-3 shrink-0 text-amber/50 md:h-3.5 md:w-3.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 1 22 6.5 22 17.5 12 23 2 17.5 2 6.5"/></svg></div>
+          <div class="flex shrink-0 items-center"><span class="whitespace-nowrap px-7 font-display text-3xl uppercase text-white/20 md:px-9 md:text-5xl">ACIX Middle East</span><svg class="h-3 w-3 shrink-0 text-amber/50 md:h-3.5 md:w-3.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 1 22 6.5 22 17.5 12 23 2 17.5 2 6.5"/></svg></div>
+          <div class="flex shrink-0 items-center"><span class="whitespace-nowrap px-7 font-display text-3xl uppercase text-white/20 md:px-9 md:text-5xl">Laspinas</span><svg class="h-3 w-3 shrink-0 text-amber/50 md:h-3.5 md:w-3.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 1 22 6.5 22 17.5 12 23 2 17.5 2 6.5"/></svg></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 7 · BLOG ============================ -->
+<section id="blog" class="relative border-t border-white/5 py-24 md:py-32" aria-label="Blog">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8">
+
+    <div class="max-w-2xl">
+      <p class="eyebrow reveal">— From the Blog</p>
+      <h2 class="reveal mt-5 font-display text-[clamp(2.1rem,4.4vw,3.8rem)] uppercase leading-[1.02]" style="--d:.07s">Insights from the Hive</h2>
+    </div>
+
+    <div class="mt-14 grid gap-5 md:grid-cols-3">
+
+      <!-- Blog card 1 -->
+      <div class="reveal" style="--d:0s">
+        <article class="tilt glass group h-full overflow-visible rounded-2xl transition-colors duration-300 hover:border-amber/40" data-cursor>
+          <div class="relative h-52 overflow-hidden rounded-t-2xl">
+            <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c3819bd72b34.jpg" alt="Production floor prepared for a camera movement heavy shoot" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.07]">
+            <div class="absolute inset-0 bg-gradient-to-t from-void/50 to-transparent" aria-hidden="true"></div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center gap-3 font-mono text-[9px] uppercase tracking-[.22em]">
+              <span class="text-fog">May 31, 2024</span>
+              <span class="h-1 w-1 rounded-full bg-amber" aria-hidden="true"></span>
+              <span class="text-amber">Production</span>
+            </div>
+            <h3 class="mt-4 font-display text-[1.25rem] uppercase leading-snug">Camera Movement's Significance in Video Production</h3>
+            <a href="#blog" class="arrow-link mt-6">Read Article <span class="arr" aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Blog card 2 -->
+      <div class="reveal" style="--d:.08s">
+        <article class="tilt glass group h-full overflow-visible rounded-2xl transition-colors duration-300 hover:border-amber/40" data-cursor>
+          <div class="relative h-52 overflow-hidden rounded-t-2xl">
+            <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/766316475249.jpg" alt="Studio monitors displaying footage captured during a UAE film shoot" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.07]">
+            <div class="absolute inset-0 bg-gradient-to-t from-void/50 to-transparent" aria-hidden="true"></div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center gap-3 font-mono text-[9px] uppercase tracking-[.22em]">
+              <span class="text-fog">May 22, 2024</span>
+              <span class="h-1 w-1 rounded-full bg-amber" aria-hidden="true"></span>
+              <span class="text-amber">Film Permits</span>
+            </div>
+            <h3 class="mt-4 font-display text-[1.25rem] uppercase leading-snug">The Ultimate Guide to Filming in UAE: Everything You Need to Know</h3>
+            <a href="#blog" class="arrow-link mt-6">Read Article <span class="arr" aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Blog card 3 -->
+      <div class="reveal" style="--d:.16s">
+        <article class="tilt glass group h-full overflow-visible rounded-2xl transition-colors duration-300 hover:border-amber/40" data-cursor>
+          <div class="relative h-52 overflow-hidden rounded-t-2xl">
+            <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/f12955f0cde7.jpg" alt="Edit bay where corporate video production trends come to life" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.07]">
+            <div class="absolute inset-0 bg-gradient-to-t from-void/50 to-transparent" aria-hidden="true"></div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center gap-3 font-mono text-[9px] uppercase tracking-[.22em]">
+              <span class="text-fog">May 10, 2024</span>
+              <span class="h-1 w-1 rounded-full bg-amber" aria-hidden="true"></span>
+              <span class="text-amber">Corporate</span>
+            </div>
+            <h3 class="mt-4 font-display text-[1.25rem] uppercase leading-snug">Top 10 Corporate Video Production Trends of 2024</h3>
+            <a href="#blog" class="arrow-link mt-6">Read Article <span class="arr" aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 8 · CTA ============================ -->
+<section id="contact" class="relative py-24 md:py-28" aria-label="Contact and booking">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8">
+    <div class="reveal relative overflow-hidden rounded-[2.5rem] bg-amber">
+
+      <!-- Textures & decorations -->
+      <div class="cta-noise" aria-hidden="true"></div>
+      <svg class="absolute -left-16 -top-20 h-64 w-64 -rotate-12 text-void/10 md:h-80 md:w-80" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><polygon points="50 3 92 26.5 92 73.5 50 97 8 73.5 8 26.5"/></svg>
+      <svg class="absolute -bottom-24 left-1/3 h-56 w-64 rotate-6 text-void/10 md:h-72 md:w-80" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><polygon points="50 3 92 26.5 92 73.5 50 97 8 73.5 8 26.5"/></svg>
+
+      <!-- Spinning film reel -->
+      <div class="absolute -right-[70px] top-1/2 hidden -translate-y-1/2 md:block lg:-right-[50px]" aria-hidden="true">
+        <svg class="spin-reel h-[300px] w-[300px] text-void/10 xl:h-[380px] xl:w-[380px]" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="100" cy="100" r="95"/>
+          <circle cx="100" cy="100" r="26"/>
+          <circle cx="100" cy="100" r="5" fill="currentColor" stroke="none"/>
+          <circle cx="100" cy="30" r="10"/>
+          <circle cx="160.6" cy="65" r="10"/>
+          <circle cx="160.6" cy="135" r="10"/>
+          <circle cx="100" cy="170" r="10"/>
+          <circle cx="39.4" cy="135" r="10"/>
+          <circle cx="39.4" cy="65" r="10"/>
+        </svg>
+      </div>
+
+      <div class="relative z-10 p-10 md:p-16 lg:p-20">
+        <h2 class="font-display text-[clamp(2.4rem,5.5vw,5rem)] uppercase leading-[.98] text-void">
+          Need a Video?<br>
+          <span class="outline-black">Book Studio?</span>
+        </h2>
+        <p class="mt-6 max-w-md text-base font-medium leading-relaxed text-void/75">
+          Schedule a discovery call with our video experts — reserve your date.
+        </p>
+        <div class="mt-10 flex flex-wrap items-center gap-4">
+          <a href="mailto:info@Trelixhive.ae" class="btn-black">Get a Quote</a>
+          <a href="tel:+971523185135" class="btn-white">Book Now</a>
+          <a href="tel:+971523185135" class="inline-flex items-center gap-2.5 rounded-full border-2 border-void/30 px-5 py-3 font-mono text-[11px] font-bold tracking-[.18em] text-void transition-all duration-300 hover:bg-void hover:text-white">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            +971 52 318 5135
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================ FOOTER ============================ -->
+<footer class="border-t border-white/5 bg-[#08080B]">
+  <div class="mx-auto max-w-7xl px-5 py-16 sm:px-8 md:py-20">
+    <div class="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.35fr_1fr_1fr_1.25fr]">
+
+      <!-- Brand -->
+      <div class="reveal">
+        <a href="#home" class="flex items-center gap-3" aria-label="Trelix Hive — back to top">
+          <svg width="30" height="34" viewBox="0 0 34 38" aria-hidden="true"><polygon points="17,1 33,10 33,28 17,37 1,28 1,10" fill="#FFB800"/><polygon points="13,12.5 25.5,19 13,25.5" fill="#050507"/></svg>
+          <span class="font-display text-[1.35rem] uppercase leading-none tracking-[.06em]">Trelix<span class="text-amber">Hive</span></span>
+        </a>
+        <p class="mt-6 max-w-xs text-sm leading-relaxed text-fog">
+          High-quality visual content for brands, businesses and creators — complete production solutions under one hive in Al Quoz, Dubai.
+        </p>
+        <div class="mt-7 flex gap-3">
+          <a href="#" aria-label="Trelix Hive on Facebook" class="grid h-10 w-10 place-items-center rounded-full border border-white/10 text-fog transition-all duration-300 hover:-translate-y-1 hover:border-amber/60 hover:text-amber">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="#" aria-label="Trelix Hive on X" class="grid h-10 w-10 place-items-center rounded-full border border-white/10 text-fog transition-all duration-300 hover:-translate-y-1 hover:border-amber/60 hover:text-amber">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
+          </a>
+          <a href="#" aria-label="Trelix Hive on Instagram" class="grid h-10 w-10 place-items-center rounded-full border border-white/10 text-fog transition-all duration-300 hover:-translate-y-1 hover:border-amber/60 hover:text-amber">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#" aria-label="Trelix Hive on LinkedIn" class="grid h-10 w-10 place-items-center rounded-full border border-white/10 text-fog transition-all duration-300 hover:-translate-y-1 hover:border-amber/60 hover:text-amber">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4V8h4v2a6 6 0 0 1 2-2z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+          <a href="#" aria-label="Trelix Hive on YouTube" class="grid h-10 w-10 place-items-center rounded-full border border-white/10 text-fog transition-all duration-300 hover:-translate-y-1 hover:border-amber/60 hover:text-amber">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick links -->
+      <nav class="reveal" style="--d:.08s" aria-label="Footer quick links">
+        <h3 class="font-mono text-[10px] uppercase tracking-[.3em] text-fog">Quick Links</h3>
+        <ul class="mt-6 space-y-2">
+          <li><a class="footer-link" href="#home">Home</a></li>
+          <li><a class="footer-link" href="#about">About</a></li>
+          <li><a class="footer-link" href="#studios">Studios</a></li>
+          <li><a class="footer-link" href="#services">Services</a></li>
+          <li><a class="footer-link" href="#work">Work</a></li>
+          <li><a class="footer-link" href="#blog">Blog</a></li>
+          <li><a class="footer-link" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Services -->
+      <div class="reveal" style="--d:.16s">
+        <h3 class="font-mono text-[10px] uppercase tracking-[.3em] text-fog">Services</h3>
+        <ul class="mt-6 space-y-3.5">
+          <li class="flex items-center gap-2.5 text-sm text-fog"><svg class="h-2.5 w-2.5 shrink-0 text-amber" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 1 22 6.5 22 17.5 12 23 2 17.5 2 6.5"/></svg>Content Creation</li>
+          <li class="flex items-center gap-2.5 text-sm text-fog"><svg class="h-2.5 w-2.5 shrink-0 text-amber" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 1 22 6.5 22 17.5 12 23 2 17.5 2 6.5"/></svg>Video Production</li>
+          <li class="flex items-center gap-2.5 text-sm text-fog"><svg class="h-2.5 w-2.5 shrink-0 text-amber" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 1 22 6.5 22 17.5 12 23 2 17.5 2 6.5"/></svg>Post Production</li>
+          <li class="flex items-center gap-2.5 text-sm text-fog"><svg class="h-2.5 w-2.5 shrink-0 text-amber" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 1 22 6.5 22 17.5 12 23 2 17.5 2 6.5"/></svg>Virtual Video Production</li>
+          <li class="flex items-center gap-2.5 text-sm text-fog"><svg class="h-2.5 w-2.5 shrink-0 text-amber" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 1 22 6.5 22 17.5 12 23 2 17.5 2 6.5"/></svg>Podcast Production</li>
+          <li class="flex items-center gap-2.5 text-sm text-fog"><svg class="h-2.5 w-2.5 shrink-0 text-amber" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 1 22 6.5 22 17.5 12 23 2 17.5 2 6.5"/></svg>Studio &amp; Equipment Rental</li>
+        </ul>
+      </div>
+
+      <!-- Get in touch -->
+      <div class="reveal" style="--d:.24s">
+        <h3 class="font-mono text-[10px] uppercase tracking-[.3em] text-fog">Get in Touch</h3>
+        <ul class="mt-6 space-y-4">
+          <li class="flex gap-3 text-base leading-relaxed text-fog">
+            <svg class="mt-0.5 h-4 w-4 shrink-0 text-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <address class="font-medium relative -mt-1 leading-tight" style="font-style: normal;">
+              Trelix Hive Studio, Al Quoz Industrial Area 3, Dubai, UAE
+            </address>
+          </li>
+          <li>
+            <a href="tel:+971523185135" class="flex gap-3 text-base font-medium text-fog transition-colors hover:text-amber">
+              <svg class="mt-0.5 h-4 w-4 shrink-0 text-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              +971 52 318 5135
+            </a>
+          </li>
+          <li>
+            <a href="mailto:info@Trelixhive.ae" class="flex gap-3 text-base font-medium text-fog transition-colors hover:text-amber">
+              <svg class="mt-0.5 h-4 w-4 shrink-0 text-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
+              info@Trelixhive.ae
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="border-t border-white/5">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-5 py-6 sm:flex-row sm:px-8">
+      <p class="text-xs text-fog">© 2026 Trelix Hive. All Rights Reserved.</p>
+      <p class="font-mono text-[9.5px] uppercase tracking-[.28em] text-fog/70">DESIGN & DEVELOPEDBY - <a href="https://suvop.netlify.app/" target="_blank">SHUVRODEB</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<button id="back-to-top" type="button" aria-label="Back to top">
+  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<!-- ============================ APP SCRIPT ============================ -->
+<script>
+(function () {
+  'use strict';
+
+  var doc = document;
+  function qs(s, c) { return (c || doc).querySelector(s); }
+  function qsa(s, c) { return Array.prototype.slice.call((c || doc).querySelectorAll(s)); }
+
+  var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ===== 1. Custom cursor (amber dot + trailing ring, pointer:fine only) ===== */
+  var cursorDot = qs('#cursor-dot');
+  var cursorRing = qs('#cursor-ring');
+  if (finePointer && cursorDot && cursorRing) {
+    doc.documentElement.classList.add('has-cursor');
+    var mx = window.innerWidth / 2;
+    var my = window.innerHeight / 2;
+    var rx = mx;
+    var ry = my;
+    var cursorSeen = false;
+
+    window.addEventListener('mousemove', function (e) {
+      mx = e.clientX;
+      my = e.clientY;
+      if (!cursorSeen) {
+        cursorSeen = true;
+        cursorDot.style.opacity = '1';
+        cursorRing.style.opacity = '1';
+      }
+      cursorDot.style.transform = 'translate(' + mx + 'px, ' + my + 'px)';
+    }, { passive: true });
+
+    doc.addEventListener('mouseleave', function () {
+      cursorSeen = false;
+      cursorDot.style.opacity = '0';
+      cursorRing.style.opacity = '0';
+    });
+
+    (function ringLoop() {
+      rx += (mx - rx) * 0.16;
+      ry += (my - ry) * 0.16;
+      cursorRing.style.transform = 'translate(' + rx.toFixed(2) + 'px, ' + ry.toFixed(2) + 'px)';
+      requestAnimationFrame(ringLoop);
+    })();
+
+    var HOVERABLE = 'a, button, [data-cursor]';
+    doc.addEventListener('mouseover', function (e) {
+      if (e.target.closest(HOVERABLE)) cursorRing.classList.add('cursor-on');
+    });
+    doc.addEventListener('mouseout', function (e) {
+      if (e.target.closest(HOVERABLE)) cursorRing.classList.remove('cursor-on');
+    });
+    doc.addEventListener('mousedown', function () { cursorDot.classList.add('cursor-down'); });
+    doc.addEventListener('mouseup', function () { cursorDot.classList.remove('cursor-down'); });
+  }
+
+  /* ===== 2. Scroll: progress bar, navbar state, topbar collapse, back-to-top ===== */
+  var progressBar = qs('#scroll-progress');
+  var navbar = qs('#navbar');
+  var topbar = qs('#topbar');
+  var backToTop = qs('#back-to-top');
+  var scrollTicking = false;
+
+  function onScrollFrame() {
+    var y = window.scrollY || doc.documentElement.scrollTop || 0;
+    var max = doc.documentElement.scrollHeight - window.innerHeight;
+    if (progressBar) progressBar.style.width = (max > 0 ? Math.min(y / max, 1) * 100 : 0) + '%';
+    if (navbar) navbar.classList.toggle('nav-scrolled', y > 40);
+    if (topbar) topbar.classList.toggle('topbar-hidden', y > 40);
+    if (backToTop) backToTop.classList.toggle('show', y > 600);
+    scrollTicking = false;
+  }
+
+  window.addEventListener('scroll', function () {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      requestAnimationFrame(onScrollFrame);
+    }
+  }, { passive: true });
+  onScrollFrame();
+
+  if (backToTop) {
+    backToTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+  }
+
+  /* ===== 3. Mobile menu (closes on link click) ===== */
+  var menuBtn = qs('#menu-toggle');
+  var mobileMenu = qs('#mobile-menu');
+
+  function closeMobileMenu() {
+    if (!mobileMenu || !menuBtn) return;
+    mobileMenu.classList.remove('open');
+    menuBtn.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    mobileMenu.setAttribute('aria-hidden', 'true');
+    doc.body.classList.remove('menu-open');
+  }
+
+  if (menuBtn && mobileMenu) {
+    menuBtn.addEventListener('click', function () {
+      var open = mobileMenu.classList.toggle('open');
+      menuBtn.classList.toggle('open', open);
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      mobileMenu.setAttribute('aria-hidden', open ? 'false' : 'true');
+      doc.body.classList.toggle('menu-open', open);
+    });
+    qsa('a', mobileMenu).forEach(function (link) {
+      link.addEventListener('click', closeMobileMenu);
+    });
+  }
+
+  /* ===== 4. Scroll reveal (IntersectionObserver + staggered --d delays) ===== */
+  var revealEls = qsa('.reveal');
+  if ('IntersectionObserver' in window && revealEls.length) {
+    var revealIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          revealIO.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -36px 0px' });
+    revealEls.forEach(function (el) { revealIO.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('in-view'); });
+  }
+
+  /* ===== 5. Animated counters (ease-out, ~1.6s) ===== */
+  function animateCounter(el) {
+    var target = parseFloat(el.getAttribute('data-count')) || 0;
+    if (reduceMotion) { el.textContent = String(target); return; }
+    var duration = 1600;
+    var start = null;
+    function step(now) {
+      if (start === null) start = now;
+      var p = Math.min((now - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = String(Math.round(target * eased));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  var counterEls = qsa('[data-count]');
+  if ('IntersectionObserver' in window && counterEls.length) {
+    var counterIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          counterIO.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.6 });
+    counterEls.forEach(function (el) { counterIO.observe(el); });
+  } else {
+    counterEls.forEach(animateCounter);
+  }
+
+  /* ===== 6. 3D tilt cards (max 10deg, spring back — pointer devices only) ===== */
+  if (finePointer) {
+    qsa('.tilt').forEach(function (card) {
+      card.addEventListener('mousemove', function (e) {
+        var rect = card.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        var px = (e.clientX - rect.left) / rect.width - 0.5;
+        var py = (e.clientY - rect.top) / rect.height - 0.5;
+        var maxTilt = 10;
+        card.style.transition = 'transform .16s cubic-bezier(.22,1,.36,1)';
+        card.style.transform =
+          'perspective(1000px) rotateX(' + (-py * maxTilt).toFixed(2) +
+          'deg) rotateY(' + (px * maxTilt).toFixed(2) + 'deg)';
+      });
+      card.addEventListener('mouseleave', function () {
+        card.style.transition = 'transform .8s cubic-bezier(.22,1,.36,1)';
+        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
+      });
+    });
+  }
+
+  /* ===== 7. Works filter ===== */
+  var filterBtns = qsa('.filter-btn');
+  var workCards = qsa('.work-card');
+
+  if (filterBtns.length && workCards.length) {
+    filterBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        filterBtns.forEach(function (b) {
+          b.classList.remove('filter-active');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.add('filter-active');
+        btn.setAttribute('aria-pressed', 'true');
+
+        var cat = btn.getAttribute('data-filter') || 'all';
+        var visibleIndex = 0;
+        workCards.forEach(function (card) {
+          var matches = cat === 'all' || card.getAttribute('data-cat') === cat;
+          if (matches) {
+            card.classList.remove('work-hide', 'work-in');
+            card.style.transform = '';
+            card.style.animationDelay = (visibleIndex * 55) + 'ms';
+            void card.offsetWidth;
+            card.classList.add('work-in');
+            visibleIndex++;
+          } else {
+            card.classList.add('work-hide');
+          }
+        });
+      });
+    });
+  }
+
+  /* ===== 8. Hero mouse parallax (depth factors via [data-parallax], rAF-lerped) ===== */
+  var hero = qs('#home');
+  var parallaxEls = qsa('[data-parallax]');
+
+  if (finePointer && hero && parallaxEls.length) {
+    var targetX = 0;
+    var targetY = 0;
+    var currentX = 0;
+    var currentY = 0;
+    var parallaxRAF = null;
+
+    function parallaxTick() {
+      currentX += (targetX - currentX) * 0.07;
+      currentY += (targetY - currentY) * 0.07;
+      parallaxEls.forEach(function (el) {
+        var amp = parseFloat(el.getAttribute('data-parallax')) || 0;
+        el.style.transform =
+          'translate3d(' + (-currentX * amp).toFixed(2) + 'px, ' +
+          (-currentY * amp).toFixed(2) + 'px, 0)';
+      });
+      if (Math.abs(targetX - currentX) > 0.001 || Math.abs(targetY - currentY) > 0.001) {
+        parallaxRAF = requestAnimationFrame(parallaxTick);
+      } else {
+        parallaxRAF = null;
+      }
+    }
+
+    function parallaxKick() {
+      if (parallaxRAF === null) parallaxRAF = requestAnimationFrame(parallaxTick);
+    }
+
+    hero.addEventListener('mousemove', function (e) {
+      var rect = hero.getBoundingClientRect();
+      targetX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+      targetY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+      parallaxKick();
+    }, { passive: true });
+
+    hero.addEventListener('mouseleave', function () {
+      targetX = 0;
+      targetY = 0;
+      parallaxKick();
+    });
+  }
+})();
+</script>
+</body>
+</html>
