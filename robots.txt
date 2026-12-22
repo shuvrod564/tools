@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Block private or utility folders if applicable
+# Disallow: /admin/
+# Disallow: /private/
+
+# Point crawlers to your sitemap
+Sitemap: https://suvop.netlify.app/sitemap.xml

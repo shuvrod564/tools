@@ -1,0 +1,11 @@
+# Your Site Name
+
+> A concise, one-sentence summary of what your site does and who it serves.
+
+## Core Pages
+- [Home](https://yourdomain.com): Main overview, core features, and entry point.
+- [About](https://yourdomain.com): Background, mission, and team details.
+- [Contact](https://yourdomain.com): Ways to get in touch or request support.
+
+## Key Resources
+- [Documentation / Guides](https://yourdomain.com): Detailed tutorials and reference material.
